@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sample Invoice - ImageLover</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 40px;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.5;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 3px solid #e5322d;
+      padding-bottom: 24px;
+      margin-bottom: 30px;
+    }
+    h1 {
+      color: #e5322d;
+      margin: 0 0 6px 0;
+      font-size: 26px;
+      letter-spacing: -0.5px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+    }
+    th {
+      background: #f8fafc;
+      color: #475569;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+    }
+    .total-row {
+      font-weight: 700;
+      background: #fef2f2;
+    }
+    .footer {
+      margin-top: 50px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>ImageLover Pro Statement</h1>
+      <p class="meta">Invoice: <strong>#INV-2026-0891</strong> &bull; Date: October 31, 2026</p>
+      <span class="badge">Paid in Full</span>
+    </div>
+    <div style="text-align: right;">
+      <p class="meta"><strong>Client:</strong> Enterprise Partner Corp.</p>
+      <p class="meta">Account: ACCT-7741 &bull; Region: Global</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Service Description</th>
+        <th>Hours / Units</th>
+        <th>Rate</th>
+        <th>Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Full-Stack High-Fidelity PDF Engine Optimization</td>
+        <td>40 hrs</td>
+        <td>$125.00</td>
+        <td>$5,000.00</td>
+      </tr>
+      <tr>
+        <td>Stirling-PDF & FastAPI Microservice Pipeline</td>
+        <td>25 hrs</td>
+        <td>$140.00</td>
+        <td>$3,500.00</td>
+      </tr>
+      <tr>
+        <td>Vector HTML to PDF Conversion & Quality Assurance</td>
+        <td>15 hrs</td>
+        <td>$110.00</td>
+        <td>$1,650.00</td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="3" style="text-align: right;">Total Amount:</td>
+        <td style="color: #e5322d; font-size: 16px;">$10,150.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    Generated automatically by ImageLover Suite &bull; FastAPI Backend &amp; Stirling-PDF Engine
+  </div>
+</body>
+</html>

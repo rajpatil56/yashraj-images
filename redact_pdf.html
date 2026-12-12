@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redact PDF Online Free | Permanently Black Out Text &amp; Areas | Yashraj Images</title>
+  <meta name="description" content="Permanently scrub confidential text, names, numbers, or rectangular regions from PDFs with Manual Redaction or Automatic phrase search.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    .redact-editor-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .redact-page-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid #dcdfe6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      box-sizing: border-box;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .redact-canvas-stage {
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+      touch-action: none;
+    }
+    .redact-canvas-stage canvas {
+      display: block;
+      background: #ffffff;
+    }
+    .redact-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+    }
+    .redact-box {
+      position: absolute;
+      background: rgba(0, 0, 0, 0.88);
+      border: 2px dashed #ef4444;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .redact-box:hover {
+      background: rgba(220, 38, 38, 0.92);
+    }
+    .redact-box-del {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 20px;
+      height: 20px;
+      background: #ef4444;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    .redact-draw-ghost {
+      position: absolute;
+      background: rgba(239, 68, 68, 0.35);
+      border: 2px dashed #dc2626;
+      box-sizing: border-box;
+      pointer-events: none;
+      display: none;
+    }
+    .redact-mode-tab {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #dcdfe6;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: #475569;
+      transition: all 0.2s;
+    }
+    .redact-mode-tab:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+    .redact-mode-tab:last-child {
+      border-radius: 0 6px 6px 0;
+      border-left: none;
+    }
+    .redact-mode-tab.active {
+      background: #e5322d;
+      color: #ffffff;
+      border-color: #e5322d;
+    }
+    .redact-stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.6;
+    }
+  </style>
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="http://localhost:8000/redact-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Redact PDF Online Free | Permanently Black Out Text &amp; Areas | Yashraj Images">
+  <meta property="og:description" content="Permanently scrub confidential text, names, numbers, or rectangular regions from PDFs with Manual Redaction or Automatic phrase search.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/redact-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Redact PDF Online Free | Permanently Black Out Text &amp; Areas | Yashraj Images">
+  <meta name="twitter:description" content="Permanently scrub confidential text, names, numbers, or rectangular regions from PDFs with Manual Redaction or Automatic phrase search.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Redact PDF - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/redact-pdf.html",
+      "description": "Permanently scrub confidential text, names, numbers, or rectangular regions from PDFs with Manual Redaction or Automatic phrase search.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Redact PDF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can someone copy text hidden underneath a redaction box?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Redact PDF removes the underlying redacted content rather than merely placing a visual cover."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I automatically redact every occurrence of a client name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use Automatic / Bulk mode, enter the name or phrase, preview matches, and apply across All Pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I keep a backup of the unredacted original?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, redaction is permanent on the output PDF, so keep your original file safely stored."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I also add password protection after redacting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, open Protect PDF to encrypt the redacted document."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab ">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab ">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html">Merge PDF</a></li>
+      <li><a href="split-pdf.html">Split PDF</a></li>
+      <li><a href="compress-pdf.html">Compress PDF</a></li>
+      <li><a href="compress-image.html">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html">Photo Editor</a></li>
+      
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="header-badge-group">
+      <span class="badge-offline-pill" style="background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9;">FastAPI Backend Engine</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Redact PDF</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">Redact PDF</h1>
+        <h2 class="tool__header__subtitle">Permanently black out and scrub sensitive text, names, numbers, or rectangular areas.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d;">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" style="display:none;">
+        <button id="selectBtn" class="uploader__btn btn-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select PDF file</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop PDF here</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d);">Try with sample PDF document</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5; display:flex; flex-direction:column; overflow:auto; padding:20px;">
+        <div class="workspace-top-bar" style="position:relative; top:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; box-sizing:border-box;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changePdfBtn" class="btn-tool-action">
+              <span>&larr;</span> Change PDF
+            </button>
+          </div>
+          <div id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#ffffff; border:1px solid #dcdfe6; border-radius:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+            Document: sample.pdf
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="clearCurrentPageBtn" class="btn-tool-action" title="Clear redactions on this page" style="color:#e5322d;">Clear Page Redactions</button>
+            <button id="clearAllPagesBtn" class="btn-tool-action" title="Clear all redactions">Clear All</button>
+          </div>
+        </div>
+
+        <!-- Editor View -->
+        <div class="redact-editor-container">
+          <!-- Page Navigator Toolbar -->
+          <div class="redact-page-toolbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button id="prevPageBtn" class="btn-tool-action" style="padding:5px 12px;">◀ Previous</button>
+              <span id="pageIndicator" style="font-size:13px; font-weight:700; color:#1e293b; min-width:110px; text-align:center;">Page 1 of 1</span>
+              <button id="nextPageBtn" class="btn-tool-action" style="padding:5px 12px;">Next ▶</button>
+            </div>
+            <div style="font-size:12px; color:#64748b; display:flex; align-items:center; gap:6px;">
+              <span id="pageRedactionCountBadge" style="background:#fee2e2; color:#b91c1c; font-weight:700; padding:3px 8px; border-radius:12px;">0 redactions on this page</span>
+            </div>
+          </div>
+
+          <!-- Interactive Page Canvas Stage with Drag-to-Redact Overlay -->
+          <div class="redact-canvas-stage" id="redactCanvasStage">
+            <canvas id="pageCanvas"></canvas>
+            <div class="redact-overlay" id="redactOverlay">
+              <!-- Committed Redaction Boxes Rendered Here -->
+              <div class="redact-draw-ghost" id="drawGhost"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">Redact PDF</h2>
+          <p>Permanently remove sensitive data</p>
+        </div>
+        <div class="sidebar-content">
+          <!-- Mode Tabs -->
+          <div style="display:flex; width:100%; margin-bottom:16px;">
+            <button class="redact-mode-tab active" id="modeManualBtn">Manual Redaction</button>
+            <button class="redact-mode-tab" id="modeBulkBtn">Automatic / Bulk</button>
+          </div>
+
+          <!-- Mode A: Manual Redaction Panel -->
+          <div id="panelManual">
+            <div style="font-size:12px; font-weight:600; color:#1e293b; margin-bottom:6px;">Manual Area Selection</div>
+            <p style="font-size:12px; color:#64748b; line-height:1.5;">
+              Click and drag anywhere on the PDF page above to draw redaction boxes over sensitive text, numbers, or images.
+            </p>
+            <div class="redact-stat-card">
+              <div style="font-weight:700; margin-bottom:4px; color:#0f172a;">Manual Redactions Summary:</div>
+              <div id="manualSummaryStats">No redaction boxes drawn yet.</div>
+            </div>
+          </div>
+
+          <!-- Mode B: Automatic / Bulk Redaction Panel -->
+          <div id="panelBulk" style="display:none;">
+            <div class="option-group">
+              <label for="bulkTextInput">Text / Phrases to Redact</label>
+              <textarea id="bulkTextInput" rows="3" style="width:100%; padding:8px 10px; font-size:12px; border:1px solid #dcdfe6; border-radius:6px; box-sizing:border-box; resize:vertical;" placeholder="e.g. Confidential, John Doe, 987-654-3210 (separate multiple terms with commas)"></textarea>
+            </div>
+
+            <div class="option-group" style="margin-top:12px;">
+              <label>Redaction Scope</label>
+              <div style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:#334155;">
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="radio" name="bulkScope" value="all" checked> All Pages Throughout Document
+                </label>
+                <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+                  <input type="radio" name="bulkScope" value="current"> Current Page Only
+                </label>
+              </div>
+            </div>
+
+            <button id="findMatchesBtn" class="btn-tool-action" style="width:100%; margin-top:10px; padding:8px; font-weight:600; color:#e5322d; border-color:#e5322d;">
+              🔍 Preview Matching Text
+            </button>
+
+            <div class="redact-stat-card" id="bulkMatchStatusCard" style="display:none;">
+              <div style="font-weight:700; color:#0f172a;" id="bulkMatchTitle">Matches Detected</div>
+              <div id="bulkMatchDesc" style="font-size:11.5px; color:#475569; margin-top:2px;"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px; padding:10px; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; font-size:11.5px; color:#991b1b; line-height:1.4;">
+            <strong>Security Notice:</strong> Redactions are permanently applied to the document's binary structure via FastAPI (PyMuPDF sanitization engine). The underlying text and vectors are deleted and cannot be extracted or uncovered.
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>Redact PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    <div id="processingModal" class="processing-modal">
+      <div class="processing-modal__content">
+        <div class="processing-modal__spinner"></div>
+        <h3 id="processingTitle">Applying Redactions...</h3>
+        <p id="processingSubtitle">Permanently scrubbing text &amp; vectors in FastAPI Backend Engine...</p>
+        <div class="processing-progress-bar">
+          <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+        </div>
+        <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+      </div>
+    </div>
+
+    <!-- State 4: Success Screen -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-screen__card">
+        <div class="success-screen__check">✓</div>
+        <h2>PDF Redacted Successfully!</h2>
+        <p id="successMessage">Sensitive information has been permanently removed from your document.</p>
+        <div class="success-screen__actions">
+          <a id="downloadResultBtn" href="#" download="redacted_document.pdf" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e;">
+            Download Redacted PDF
+          </a>
+          <button id="restartBtn" class="btn btn--lg btn--secondary">Redact Another PDF</button>
+        </div>
+        <div class="success-screen__meta">
+          <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Permanently scrubbed via FastAPI Backend</span></span>
+        </div>
+      </div>
+    </div>
+  
+    <section class="seo-tool-section" aria-label="About Redact PDF">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Redact PDF and How Does It Work?</h2>
+          <p>Redact PDF permanently removes sensitive names, account numbers, SSNs, or graphic blocks from PDF documents so hidden text cannot be copied or recovered underneath. Choose interactive manual boxes or bulk automatic text/phrase redaction across all pages.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Two modes: Manual Redaction boxes and Automatic / Bulk phrase matching.</li><li>Preview Matching Text before committing permanent redaction.</li><li>Scope control across Current Page Only or All Pages Throughout Document.</li><li>Actually scrubs underlying PDF text rather than drawing a removable black rectangle.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> FastAPI Backend</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: PDF (.pdf)</span><span class="seo-format-badge">Output: Redacted PDF (.pdf)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Removing SSNs, phone numbers, and banking details before public records release.</li><li>Sanitizing client contracts or medical records prior to external audits.</li><li>Blocking proprietary pricing lines on shared sample proposals.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Redact PDF Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Upload PDF File</strong>Select the sensitive PDF document you want to sanitize.</li><li><strong>Mark Regions or Phrases</strong>Draw manual redaction boxes or enter confidential keywords/phrases and click Preview Matching Text.</li><li><strong>Choose Scope</strong>Apply redactions to the current page or throughout the whole PDF.</li><li><strong>Apply &amp; Download</strong>Click Redact PDF to permanently burn redactions and download the safe copy.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Can someone copy text hidden underneath a redaction box?</h3><p>No. Redact PDF removes the underlying redacted content rather than merely placing a visual cover.</p></div><div class="seo-faq-item"><h3>Can I automatically redact every occurrence of a client name?</h3><p>Yes. Use Automatic / Bulk mode, enter the name or phrase, preview matches, and apply across All Pages.</p></div><div class="seo-faq-item"><h3>Should I keep a backup of the unredacted original?</h3><p>Yes, redaction is permanent on the output PDF, so keep your original file safely stored.</p></div><div class="seo-faq-item"><h3>Can I also add password protection after redacting?</h3><p>Yes, open Protect PDF to encrypt the redacted document.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="protect-pdf.html"><span class="seo-related-card__title">Protect PDF</span><span class="seo-related-card__desc">Secure sensitive PDF files with password encryption to block unauthorized viewing.</span></a><a class="seo-related-card" href="compare-pdf.html"><span class="seo-related-card__title">Compare PDF</span><span class="seo-related-card__desc">Compare two PDF document versions side by side or generate an automated diff report highlighting additions, deletions, and changes.</span></a><a class="seo-related-card" href="blur-face.html"><span class="seo-related-card__title">Blur Face</span><span class="seo-related-card__desc">Protect privacy in photos by drawing manual rectangular boxes and applying Gaussian Blur, Pixelate Mosaic, or Black Box locally in browser.</span></a><a class="seo-related-card" href="watermark-pdf.html"><span class="seo-related-card__title">Watermark PDF</span><span class="seo-related-card__desc">Stamp custom text watermarks across PDF pages with adjustable opacity and 45-degree diagonal or horizontal placement.</span></a><a class="seo-related-card" href="edit-pdf.html"><span class="seo-related-card__title">Edit PDF</span><span class="seo-related-card__desc">Add custom text, images, shapes, and freehand drawings directly onto PDF pages in your browser.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand" style="margin-bottom:24px;">
+        <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+          <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+        </a>
+        <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+          The premier open-access PDF and image workbench powered by Python FastAPI &amp; Stirling engines.
+        </p>
+      </div>
+
+      <div class="footer__bottom" style="margin-top:20px; padding-top:16px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div class="copyright" style="font-size:13px; color:#a0aec0;">
+          &copy; 2026 Yashraj Images. All rights reserved.
+        </div>
+        <div style="font-size:13px; color:#a0aec0;">
+          FastAPI Engine &bull; Zero Data Leaks &bull; Free &amp; Open
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script type="module">
+    import * as pdfjsLib from './assets/vendor/pdf.min.mjs';
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = './assets/vendor/pdf.worker.min.mjs';
+    } catch(e) {}
+    window.pdfjsLib = pdfjsLib;
+  </script>
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE = 'assets/sample/sample-document.pdf';
+
+    let currentPdfBlob = null;
+    let fileName = 'document.pdf';
+    let pdfBytes = null;
+    let pdfDoc = null;
+    let totalPages = 1;
+    let currentPage = 1;
+
+    // Redaction store: pageIndex -> array of { x0, y0, x1, y1, is_normalized: true }
+    // Coordinates are stored as normalized fractions [0..1]
+    const pageRedactions = {};
+
+    let currentMode = 'manual'; // 'manual' or 'bulk'
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const changePdfBtn = document.getElementById('changePdfBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const pageRedactionCountBadge = document.getElementById('pageRedactionCountBadge');
+    const clearCurrentPageBtn = document.getElementById('clearCurrentPageBtn');
+    const clearAllPagesBtn = document.getElementById('clearAllPagesBtn');
+
+    const modeManualBtn = document.getElementById('modeManualBtn');
+    const modeBulkBtn = document.getElementById('modeBulkBtn');
+    const panelManual = document.getElementById('panelManual');
+    const panelBulk = document.getElementById('panelBulk');
+    const manualSummaryStats = document.getElementById('manualSummaryStats');
+    const bulkTextInput = document.getElementById('bulkTextInput');
+    const findMatchesBtn = document.getElementById('findMatchesBtn');
+    const bulkMatchStatusCard = document.getElementById('bulkMatchStatusCard');
+    const bulkMatchTitle = document.getElementById('bulkMatchTitle');
+    const bulkMatchDesc = document.getElementById('bulkMatchDesc');
+
+    const canvasStage = document.getElementById('redactCanvasStage');
+    const pageCanvas = document.getElementById('pageCanvas');
+    const redactOverlay = document.getElementById('redactOverlay');
+    const drawGhost = document.getElementById('drawGhost');
+
+    function completeTask(blob, outFileName, statsHtml) {
+      const blobUrl = URL.createObjectURL(blob);
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      if (statsHtml) {
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = statsHtml;
+      }
+
+      downloadResultBtn.href = blobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => {
+        showToast('Download started!', 'success');
+      };
+    }
+
+    async function handleFile(fileOrUrl) {
+      try {
+        if (typeof fileOrUrl === 'string') {
+          const res = await fetch(fileOrUrl);
+          currentPdfBlob = await res.blob();
+          fileName = fileOrUrl.split('/').pop() || 'sample-document.pdf';
+        } else {
+          currentPdfBlob = fileOrUrl;
+          fileName = fileOrUrl.name || 'document.pdf';
+        }
+
+        pdfBytes = await currentPdfBlob.arrayBuffer();
+
+        // Clear previous redactions
+        for (const k in pageRedactions) delete pageRedactions[k];
+        currentPage = 1;
+
+        if (window.pdfjsLib) {
+          const loadingTask = window.pdfjsLib.getDocument({ data: pdfBytes.slice(0) });
+          pdfDoc = await loadingTask.promise;
+          totalPages = pdfDoc.numPages;
+        } else if (window.PDFLib) {
+          const libDoc = await PDFLib.PDFDocument.load(new Uint8Array(pdfBytes), { ignoreEncryption: true });
+          totalPages = libDoc.getPageCount();
+        } else {
+          totalPages = 1;
+        }
+
+        document.getElementById('docInfoBadge').textContent = `${fileName} (${PDFCore.formatBytes(currentPdfBlob.size)} • ${totalPages} ${totalPages === 1 ? 'page' : 'pages'})`;
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+
+        await renderCurrentPage();
+        updateSummaryStats();
+        showToast(`PDF loaded: ${totalPages} page(s) ready for redaction`, 'success');
+      } catch (err) {
+        console.error('File load error:', err);
+        showToast('Error loading PDF: ' + err.message, 'error');
+      }
+    }
+
+    async function renderCurrentPage() {
+      pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
+      prevPageBtn.disabled = (currentPage <= 1);
+      nextPageBtn.disabled = (currentPage >= totalPages);
+
+      const targetWidth = Math.min(760, window.innerWidth - 380);
+
+      if (pdfDoc) {
+        try {
+          const page = await pdfDoc.getPage(currentPage);
+          const baseViewport = page.getViewport({ scale: 1.0 });
+          const scale = targetWidth / baseViewport.width;
+          const viewport = page.getViewport({ scale: Math.max(0.7, scale) });
+
+          pageCanvas.width = viewport.width;
+          pageCanvas.height = viewport.height;
+          canvasStage.style.width = viewport.width + 'px';
+          canvasStage.style.height = viewport.height + 'px';
+
+          const ctx = pageCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        } catch (err) {
+          console.warn('Page render fallback:', err);
+          renderFallbackCanvas(targetWidth, 680);
+        }
+      } else {
+        renderFallbackCanvas(targetWidth, 680);
+      }
+
+      renderPageRedactionBoxes();
+      updatePageRedactionCount();
+    }
+
+    function renderFallbackCanvas(w, h) {
+      pageCanvas.width = w;
+      pageCanvas.height = h;
+      canvasStage.style.width = w + 'px';
+      canvasStage.style.height = h + 'px';
+      const ctx = pageCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#e5322d';
+      ctx.fillRect(24, 24, 60, 6);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 18px sans-serif';
+      ctx.fillText(fileName.slice(0, 24), 24, 60);
+      ctx.fillStyle = '#cbd5e1';
+      for (let i = 0; i < 14; i++) {
+        const lineW = (i % 3 === 0) ? w * 0.45 : w * 0.8;
+        ctx.fillRect(24, 90 + i * 28, lineW, 10);
+      }
+    }
+
+    function renderPageRedactionBoxes() {
+      // Clear all existing box elements except drawGhost
+      const oldBoxes = redactOverlay.querySelectorAll('.redact-box');
+      oldBoxes.forEach(b => b.remove());
+
+      const boxes = pageRedactions[currentPage] || [];
+      const stageW = canvasStage.clientWidth;
+      const stageH = canvasStage.clientHeight;
+
+      boxes.forEach((b, idx) => {
+        const boxEl = document.createElement('div');
+        boxEl.className = 'redact-box';
+
+        const leftPx = b.x0 * stageW;
+        const topPx = b.y0 * stageH;
+        const widthPx = (b.x1 - b.x0) * stageW;
+        const heightPx = (b.y1 - b.y0) * stageH;
+
+        boxEl.style.left = leftPx + 'px';
+        boxEl.style.top = topPx + 'px';
+        boxEl.style.width = widthPx + 'px';
+        boxEl.style.height = heightPx + 'px';
+        boxEl.title = `Redaction #${idx + 1} (Page ${currentPage}) - Click × to remove`;
+
+        boxEl.innerHTML = `
+          <span>REDACTED</span>
+          <div class="redact-box-del" title="Remove redaction" onclick="event.stopPropagation(); window.removeRedactionBox(${currentPage}, ${idx})">✕</div>
+        `;
+
+        redactOverlay.appendChild(boxEl);
+      });
+    }
+
+    window.removeRedactionBox = (pageNum, idx) => {
+      if (pageRedactions[pageNum]) {
+        pageRedactions[pageNum].splice(idx, 1);
+        if (pageRedactions[pageNum].length === 0) {
+          delete pageRedactions[pageNum];
+        }
+      }
+      renderPageRedactionBoxes();
+      updatePageRedactionCount();
+      updateSummaryStats();
+      showToast('Redaction area removed', 'info');
+    };
+
+    function updatePageRedactionCount() {
+      const count = (pageRedactions[currentPage] || []).length;
+      pageRedactionCountBadge.textContent = `${count} ${count === 1 ? 'redaction' : 'redactions'} on this page`;
+      if (count > 0) {
+        pageRedactionCountBadge.style.background = '#fee2e2';
+        pageRedactionCountBadge.style.color = '#b91c1c';
+      } else {
+        pageRedactionCountBadge.style.background = '#f1f5f9';
+        pageRedactionCountBadge.style.color = '#64748b';
+      }
+    }
+
+    function updateSummaryStats() {
+      let totalBoxes = 0;
+      const pagesWithRedactions = [];
+      for (const p in pageRedactions) {
+        if (pageRedactions[p] && pageRedactions[p].length > 0) {
+          totalBoxes += pageRedactions[p].length;
+          pagesWithRedactions.push(`P.${p} (${pageRedactions[p].length})`);
+        }
+      }
+
+      if (totalBoxes === 0) {
+        manualSummaryStats.innerHTML = 'No redactions drawn yet.<br><span style="color:#94a3b8;">Drag on page to mark areas to redact.</span>';
+      } else {
+        manualSummaryStats.innerHTML = `
+          <strong>${totalBoxes} area(s) marked</strong> across ${pagesWithRedactions.length} page(s):<br>
+          <span style="color:#b91c1c; font-weight:600;">${pagesWithRedactions.join(', ')}</span>
+        `;
+      }
+    }
+
+    // Interactive Drag-to-Draw Redaction Area
+    let isDrawing = false;
+    let startX = 0;
+    let startY = 0;
+
+    function getStageCoords(e) {
+      const rect = canvasStage.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+      return { x, y, width: rect.width, height: rect.height };
+    }
+
+    redactOverlay.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.redact-box-del')) return;
+      isDrawing = true;
+      const pos = getStageCoords(e);
+      startX = pos.x;
+      startY = pos.y;
+      drawGhost.style.display = 'block';
+      drawGhost.style.left = startX + 'px';
+      drawGhost.style.top = startY + 'px';
+      drawGhost.style.width = '0px';
+      drawGhost.style.height = '0px';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const pos = getStageCoords(e);
+      const curX = pos.x;
+      const curY = pos.y;
+
+      const left = Math.min(startX, curX);
+      const top = Math.min(startY, curY);
+      const width = Math.abs(curX - startX);
+      const height = Math.abs(curY - startY);
+
+      drawGhost.style.left = left + 'px';
+      drawGhost.style.top = top + 'px';
+      drawGhost.style.width = width + 'px';
+      drawGhost.style.height = height + 'px';
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      drawGhost.style.display = 'none';
+
+      const pos = getStageCoords(e);
+      const curX = pos.x;
+      const curY = pos.y;
+
+      const leftPx = Math.min(startX, curX);
+      const topPx = Math.min(startY, curY);
+      const widthPx = Math.abs(curX - startX);
+      const heightPx = Math.abs(curY - startY);
+
+      // Minimum box size of 8x8 pixels
+      if (widthPx >= 8 && heightPx >= 8 && pos.width > 0 && pos.height > 0) {
+        if (!pageRedactions[currentPage]) {
+          pageRedactions[currentPage] = [];
+        }
+
+        const boxNorm = {
+          page: currentPage,
+          x0: leftPx / pos.width,
+          y0: topPx / pos.height,
+          x1: (leftPx + widthPx) / pos.width,
+          y1: (topPx + heightPx) / pos.height,
+          is_normalized: true
+        };
+
+        pageRedactions[currentPage].push(boxNorm);
+        renderPageRedactionBoxes();
+        updatePageRedactionCount();
+        updateSummaryStats();
+      }
+    });
+
+    // Touch Support
+    redactOverlay.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.redact-box-del')) return;
+      isDrawing = true;
+      const pos = getStageCoords(e);
+      startX = pos.x;
+      startY = pos.y;
+      drawGhost.style.display = 'block';
+      drawGhost.style.left = startX + 'px';
+      drawGhost.style.top = startY + 'px';
+      drawGhost.style.width = '0px';
+      drawGhost.style.height = '0px';
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!isDrawing) return;
+      const pos = getStageCoords(e);
+      const curX = pos.x;
+      const curY = pos.y;
+      const left = Math.min(startX, curX);
+      const top = Math.min(startY, curY);
+      drawGhost.style.left = left + 'px';
+      drawGhost.style.top = top + 'px';
+      drawGhost.style.width = Math.abs(curX - startX) + 'px';
+      drawGhost.style.height = Math.abs(curY - startY) + 'px';
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      drawGhost.style.display = 'none';
+
+      const touch = e.changedTouches ? e.changedTouches[0] : (e.touches ? e.touches[0] : null);
+      if (touch) {
+        const pos = getStageCoords(touch);
+        const curX = pos.x;
+        const curY = pos.y;
+        const leftPx = Math.min(startX, curX);
+        const topPx = Math.min(startY, curY);
+        const widthPx = Math.abs(curX - startX);
+        const heightPx = Math.abs(curY - startY);
+
+        if (widthPx >= 8 && heightPx >= 8 && pos.width > 0 && pos.height > 0) {
+          if (!pageRedactions[currentPage]) {
+            pageRedactions[currentPage] = [];
+          }
+          const boxNorm = {
+            page: currentPage,
+            x0: leftPx / pos.width,
+            y0: topPx / pos.height,
+            x1: (leftPx + widthPx) / pos.width,
+            y1: (topPx + heightPx) / pos.height,
+            is_normalized: true
+          };
+          pageRedactions[currentPage].push(boxNorm);
+        }
+      }
+
+      renderPageRedactionBoxes();
+      updatePageRedactionCount();
+      updateSummaryStats();
+    });
+
+    // Page Switching
+    prevPageBtn.onclick = async () => {
+      if (currentPage > 1) {
+        currentPage--;
+        await renderCurrentPage();
+      }
+    };
+
+    nextPageBtn.onclick = async () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        await renderCurrentPage();
+      }
+    };
+
+    clearCurrentPageBtn.onclick = () => {
+      if (pageRedactions[currentPage] && pageRedactions[currentPage].length > 0) {
+        delete pageRedactions[currentPage];
+        renderPageRedactionBoxes();
+        updatePageRedactionCount();
+        updateSummaryStats();
+        showToast(`Cleared redactions on Page ${currentPage}`, 'info');
+      } else {
+        showToast(`No redactions on Page ${currentPage}`, 'info');
+      }
+    };
+
+    clearAllPagesBtn.onclick = () => {
+      for (const k in pageRedactions) delete pageRedactions[k];
+      renderPageRedactionBoxes();
+      updatePageRedactionCount();
+      updateSummaryStats();
+      showToast('Cleared all redaction boxes', 'info');
+    };
+
+    // Mode Switching
+    modeManualBtn.onclick = () => {
+      currentMode = 'manual';
+      modeManualBtn.classList.add('active');
+      modeBulkBtn.classList.remove('active');
+      panelManual.style.display = 'block';
+      panelBulk.style.display = 'none';
+      renderPageRedactionBoxes();
+    };
+
+    modeBulkBtn.onclick = () => {
+      currentMode = 'bulk';
+      modeBulkBtn.classList.add('active');
+      modeManualBtn.classList.remove('active');
+      panelBulk.style.display = 'block';
+      panelManual.style.display = 'none';
+    };
+
+    // Bulk Mode Text Matching & Preview
+    findMatchesBtn.onclick = async () => {
+      const text = bulkTextInput.value.trim();
+      if (!text) {
+        showToast('Please enter text or terms to redact.', 'error');
+        return;
+      }
+
+      const terms = text.split(',').map(t => t.trim().toLowerCase()).filter(t => t.length > 0);
+      if (terms.length === 0) return;
+
+      showToast('Searching document for matching text...', 'info');
+
+      let totalMatches = 0;
+      let matchedPages = 0;
+
+      if (pdfDoc) {
+        try {
+          for (let p = 1; p <= totalPages; p++) {
+            const page = await pdfDoc.getPage(p);
+            const textContent = await page.getTextContent();
+            let pageMatches = 0;
+
+            textContent.items.forEach(item => {
+              const str = (item.str || '').toLowerCase();
+              terms.forEach(term => {
+                if (str.includes(term)) {
+                  pageMatches++;
+                  totalMatches++;
+                }
+              });
+            });
+
+            if (pageMatches > 0) matchedPages++;
+          }
+        } catch (e) {
+          console.warn('Text search note:', e);
+        }
+      }
+
+      bulkMatchStatusCard.style.display = 'block';
+      bulkMatchTitle.textContent = totalMatches > 0 ? `Found ${totalMatches} occurrence(s)` : 'Ready to Redact';
+      bulkMatchDesc.textContent = totalMatches > 0 
+        ? `Found ${totalMatches} instances across ${matchedPages} page(s). All matches will be permanently scrubbed.`
+        : `Terms: "${terms.join(', ')}". Matching text across all selected pages will be genuinely scrubbed in FastAPI.`;
+
+      showToast(`Bulk preview: Ready to redact ${terms.length} term(s)`, 'success');
+    };
+
+    // Uploader Events
+    selectBtn.onclick = () => fileInput.click();
+    document.getElementById('uploadDisk').onclick = () => fileInput.click();
+    trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) handleFile(e.target.files[0]);
+    };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    };
+
+    changePdfBtn.onclick = () => {
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    restartBtn.onclick = () => {
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+      for (const k in pageRedactions) delete pageRedactions[k];
+    };
+
+    // Process Redaction via FastAPI Backend
+    processTaskBtn.onclick = async () => {
+      if (!currentPdfBlob) {
+        showToast('Please select a PDF document first.', 'error');
+        return;
+      }
+
+      // Collect manual boxes
+      const allBoxes = [];
+      for (const p in pageRedactions) {
+        (pageRedactions[p] || []).forEach(b => allBoxes.push(b));
+      }
+
+      const bulkText = bulkTextInput.value.trim();
+      const scopeRadio = document.querySelector('input[name="bulkScope"]:checked');
+      const scopeVal = scopeRadio ? scopeRadio.value : 'all';
+      const pagesParam = (scopeVal === 'current') ? String(currentPage) : 'all';
+
+      if (currentMode === 'manual' && allBoxes.length === 0) {
+        showToast('Please drag on the page to mark at least one redaction box, or switch to Automatic mode.', 'error');
+        return;
+      }
+
+      if (currentMode === 'bulk' && !bulkText) {
+        showToast('Please enter text or words to redact in the sidebar.', 'error');
+        return;
+      }
+
+      processingModal.classList.add('active');
+      const pBar = document.getElementById('processingProgressFill');
+      const pTxt = document.getElementById('processingPercentText');
+      if (pBar) pBar.style.width = '30%';
+      if (pTxt) pTxt.textContent = '30%';
+
+      try {
+        const fd = new FormData();
+        fd.append('file', currentPdfBlob, fileName || 'document.pdf');
+        fd.append('files', currentPdfBlob, fileName || 'document.pdf');
+        fd.append('mode', currentMode);
+
+        if (currentMode === 'manual') {
+          fd.append('boxes', JSON.stringify(allBoxes));
+        } else {
+          fd.append('target_text', bulkText);
+          fd.append('pages', pagesParam);
+          if (allBoxes.length > 0) {
+            fd.append('boxes', JSON.stringify(allBoxes));
+          }
+        }
+
+        if (pBar) pBar.style.width = '65%';
+        if (pTxt) pTxt.textContent = '65%';
+
+        const apiRes = await ApiClient.callApi('/api/pdf/redact-pdf', fd);
+        if (apiRes && apiRes.blob) {
+          if (pBar) pBar.style.width = '100%';
+          if (pTxt) pTxt.textContent = '100%';
+
+          const stem = (fileName || 'document').replace(/\.pdf$/i, '');
+          const outName = apiRes.filename || `redacted_${stem}.pdf`;
+
+          completeTask(
+            apiRes.blob,
+            outName,
+            `<span>Redaction applied permanently via <strong>FastAPI Backend Engine</strong> (${PDFCore.formatBytes(apiRes.blob.size)})</span>`
+          );
+          return;
+        }
+        throw new Error('No redacted document returned by server');
+      } catch (err) {
+        console.error('Redact process error:', err);
+        processingModal.classList.remove('active');
+        showToast('Redaction failed: ' + (err.message || 'Server error'), 'error');
+      }
+    };
+  </script>
+</body>
+</html>

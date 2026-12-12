@@ -1,0 +1,317 @@
+{
+  "split_pdf": {
+    "tool": "split",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Split PDF",
+    "defaultOptions": {
+      "split_mode": null,
+      "fixed_range": 1,
+      "merge_after_ranges": false,
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_split"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 1
+    }
+  },
+  "compress_pdf": {
+    "tool": "compress",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Compress PDF",
+    "defaultOptions": {
+      "compression_level": "recommended",
+      "isDefault": null,
+      "output_filename": "{filename}_compressed",
+      "packaged_filename": "ilovepdf_compressed"
+    },
+    "fileLimits": {
+      "mb": 200,
+      "files": 2
+    }
+  },
+  "pdf_to_word": {
+    "tool": "pdfoffice",
+    "action": "tool",
+    "subtool": "pdfword",
+    "toolText": "Convert to WORD",
+    "defaultOptions": {
+      "convert_to": "docx",
+      "ocr": 0,
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_converted"
+    },
+    "fileLimits": {
+      "mb": 15,
+      "files": 1
+    }
+  },
+  "word_to_pdf": {
+    "tool": "officepdf",
+    "action": "tool",
+    "subtool": "wordpdf",
+    "toolText": "Convert to PDF",
+    "defaultOptions": {
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_converted"
+    },
+    "fileLimits": {
+      "mb": 15,
+      "files": 1
+    }
+  },
+  "pdf_to_powerpoint": {
+    "tool": "pdfoffice",
+    "action": "tool",
+    "subtool": "pdfpowerpoint",
+    "toolText": "Convert to PPTX",
+    "defaultOptions": {
+      "convert_to": "pptx",
+      "ocr": 0,
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_converted"
+    },
+    "fileLimits": {
+      "mb": 15,
+      "files": 1
+    }
+  },
+  "powerpoint_to_pdf": {
+    "tool": "officepdf",
+    "action": "tool",
+    "subtool": "powerpointpdf",
+    "toolText": "Convert to PDF",
+    "defaultOptions": {
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_converted"
+    },
+    "fileLimits": {
+      "mb": 15,
+      "files": 1
+    }
+  },
+  "pdf_to_excel": {
+    "tool": "pdfoffice",
+    "action": "tool",
+    "subtool": "pdfexcel",
+    "toolText": "Convert to EXCEL",
+    "defaultOptions": {
+      "convert_to": "xlsx",
+      "ocr": 0,
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_converted"
+    },
+    "fileLimits": {
+      "mb": 15,
+      "files": 1
+    }
+  },
+  "excel_to_pdf": {
+    "tool": "officepdf",
+    "action": "tool",
+    "subtool": "excelpdf",
+    "toolText": "Convert to PDF",
+    "defaultOptions": {
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_converted"
+    },
+    "fileLimits": {
+      "mb": 15,
+      "files": 1
+    }
+  },
+  "pdf_to_jpg": {
+    "tool": "pdfjpg",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Convert to JPG",
+    "defaultOptions": {
+      "pdfjpg_mode": "pages",
+      "dpi": "150",
+      "isDefault": null,
+      "output_filename": "{filename}_page",
+      "packaged_filename": "ilovepdf_pages-to-jpg"
+    },
+    "fileLimits": {
+      "mb": 25,
+      "files": 2
+    }
+  },
+  "jpg_to_pdf": {
+    "tool": "imagepdf",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Convert to PDF",
+    "defaultOptions": {
+      "orientation": "portrait",
+      "pagesize": "A4",
+      "margin": 0,
+      "merge_after": true,
+      "isDefault": null,
+      "output_filename": "{filename}",
+      "packaged_filename": "ilovepdf_jpg-to-pdf"
+    },
+    "fileLimits": {
+      "mb": 40,
+      "files": 20
+    }
+  },
+  "watermark_pdf": {
+    "tool": "watermark",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Add watermark",
+    "defaultOptions": {
+      "mode": "image",
+      "pages": "all",
+      "starting_number": 1,
+      "vertical_position": "bottom",
+      "horizontal_position": "center",
+      "vertical_position_adjustment": "0",
+      "horizontal_position_adjustment": "0",
+      "mosaic": false,
+      "rotation": 0,
+      "font_family": "Arial Unicode MS",
+      "font_style": "Regular",
+      "font_size": "14",
+      "font_color": "#000000",
+      "text": "iLovePDF",
+      "transparency": "100",
+      "layer": "above",
+      "image_resize": "1",
+      "image_url": null,
+      "isDefault": null,
+      "output_filename": "{filename}_watermark",
+      "packaged_filename": "ilovepdf_watermark"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 2
+    }
+  },
+  "rotate_pdf": {
+    "tool": "rotate",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Rotate PDF",
+    "defaultOptions": {
+      "output_filename": "{filename}_rotated",
+      "packaged_filename": "ilovepdf_rotated"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 20
+    }
+  },
+  "html_to_pdf": {
+    "tool": "htmlpdf",
+    "action": "tool",
+    "subtool": "htmlpdf",
+    "toolText": "Convert to PDF",
+    "defaultOptions": [],
+    "fileLimits": null
+  },
+  "unlock_pdf": {
+    "tool": "unlock",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Unlock PDF",
+    "defaultOptions": {
+      "output_filename": "{filename}_unlocked",
+      "packaged_filename": "ilovepdf_unlocked"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 2
+    }
+  },
+  "protect_pdf": {
+    "tool": "protect",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Protect PDF",
+    "defaultOptions": {
+      "protect_password": null,
+      "isDefault": null,
+      "output_filename": "{filename}_protected",
+      "packaged_filename": "ilovepdf_protected"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 2
+    }
+  },
+  "organize_pdf": {
+    "tool": "organize",
+    "action": "tool",
+    "subtool": "organize",
+    "toolText": "Organize",
+    "defaultOptions": {
+      "output_filename": "{filename}",
+      "packaged_filename": "organized"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 5
+    }
+  },
+  "pdf_to_pdfa": {
+    "tool": "pdfa",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Convert to PDF/A",
+    "defaultOptions": {
+      "conformance": "pdfa-2b",
+      "allow_pdfa_downgrade": 1,
+      "isDefault": null
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 1
+    }
+  },
+  "repair_pdf": {
+    "tool": "repair",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Repair PDF",
+    "defaultOptions": {
+      "output_filename": "{filename}_repaired",
+      "packaged_filename": "ilovepdf_repaired"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 1
+    }
+  },
+  "page_numbers": {
+    "tool": "pagenumber",
+    "action": "tool",
+    "subtool": null,
+    "toolText": "Add page numbers",
+    "defaultOptions": {
+      "facing_pages": false,
+      "first_cover": false,
+      "pages": "all",
+      "starting_number": 1,
+      "vertical_position": "top",
+      "horizontal_position": "center",
+      "vertical_position_adjustment": "0",
+      "horizontal_position_adjustment": "0",
+      "font_family": "Arial Unicode MS",
+      "font_style": "Regular",
+      "font_size": "14",
+      "font_color": "#000000",
+      "text": "{n}",
+      "isDefault": null,
+      "output_filename": "{filename}_pagenumber",
+      "packaged_filename": "ilovepdf_pagenumber"
+    },
+    "fileLimits": {
+      "mb": 100,
+      "files": 2
+    }
+  }
+}

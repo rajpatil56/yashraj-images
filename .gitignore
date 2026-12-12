@@ -1,0 +1,23 @@
+# Environment & Secrets
+.env
+*.env.local
+
+# Python cache & virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+env/
+.venv/
+
+# Temp processing files
+backend/temp_storage/
+temp/
+*.tmp
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

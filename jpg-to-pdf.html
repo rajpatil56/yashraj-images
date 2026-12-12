@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JPG to PDF Converter Free | Preserve Image Selection Order | Yashraj Images</title>
+  <meta name="description" content="Convert JPG, PNG, WebP, GIF, and BMP images into one PDF in your exact selection sequence. Reorder cards, rotate, and pick A4 or Letter.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/jpg-to-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="JPG to PDF Converter Free | Preserve Image Selection Order | Yashraj Images">
+  <meta property="og:description" content="Convert JPG, PNG, WebP, GIF, and BMP images into one PDF in your exact selection sequence. Reorder cards, rotate, and pick A4 or Letter.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/jpg-to-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JPG to PDF Converter Free | Preserve Image Selection Order | Yashraj Images">
+  <meta name="twitter:description" content="Convert JPG, PNG, WebP, GIF, and BMP images into one PDF in your exact selection sequence. Reorder cards, rotate, and pick A4 or Letter.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "JPG to PDF - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/jpg-to-pdf.html",
+      "description": "Convert JPG, PNG, WebP, GIF, and BMP images into one PDF in your exact selection sequence. Reorder cards, rotate, and pick A4 or Letter.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "JPG to PDF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does JPG to PDF keep the order I selected images in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Sequential uploads append in exact click order, and you can reorder any card with Move Left/Right or drag-and-drop before creating the PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What image formats can I combine into a PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can combine JPG, JPEG, PNG, WebP, GIF, and BMP files together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my photos uploaded to an external server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. PDF creation runs entirely inside your browser via local PDF-Lib."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I reduce the size of an image-heavy PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run your generated file through Compress PDF, or optimize photos first using Compress IMAGE."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo (Pure Logo, No Redundant Text) & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab " style="">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab ">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html" class="">Merge PDF</a></li>
+      <li><a href="split-pdf.html" class="">Split PDF</a></li>
+      <li><a href="compress-pdf.html" class="">Compress PDF</a></li>
+      <li><a href="compress-image.html" class="">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html" class="">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">â–¼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges (No Login/Signup/Pricing) -->
+    <div class="header-badge-group">
+      <span class="badge-offline-pill" style="background:#eef2ff; color:#4338ca; border:1px solid #c7d2fe; display:inline-flex; align-items:center;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>100% Local Client Engine (Zero Server Uploads)</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">JPG to PDF</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">JPG to PDF</h1>
+        <h2 class="tool__header__subtitle">Convert JPG, PNG, or GIF images to PDF in seconds. Easily adjust orientation and margins.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d;">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/*,.jpg,.jpeg,.png,.webp,.bmp,.gif" style="display:none;" multiple>
+        <button id="selectBtn" class="uploader__btn btn-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select JPG / Images</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop PDFs here</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d);">Try with sample PDF document</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5;">
+        <div class="workspace-top-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changeImgBtn" class="btn-tool-action">
+              <span>&larr;</span> Change PDF
+            </button>
+            <button id="addMorePdfsBtn" class="btn-tool-action" style="color:#e5322d;">
+              <span>+</span> Add more files
+            </button>
+          </div>
+          <div id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#ffffff; border:1px solid #dcdfe6; border-radius:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+            Document: sample.pdf
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="btnOrderAZ" class="btn-tool-action" title="Sort A-Z">Order A-Z</button>
+            <button id="btnRotAll" class="btn-tool-action" title="Rotate all pages">â†» Rotate All</button>
+          </div>
+        </div>
+
+        <!-- Document Preview Canvas / Interactive Page Grid Container -->
+        <div class="canvas-wrapper" id="canvasWrapper" style="padding:24px 20px; background:none; box-shadow:none; width:100%; box-sizing:border-box;">
+          <div id="pdfWorkspaceContent" style="display:flex; flex-direction:column; align-items:center; width:100%;">
+            <div id="pdfPagesGrid" class="pdf-pages-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:20px; width:100%; max-width:980px; margin:0 auto;">
+              <!-- Dynamic Real PDF Page / Document Cards Rendered Here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">JPG to PDF</h2>
+          <p>Customize your PDF options below</p>
+        </div>
+        <div class="sidebar-content">
+          
+      <div class="option-group">
+        <label>Page Orientation</label>
+        <div class="option-tabs">
+          <button class="option-tab active" id="btnPort">Portrait</button>
+          <button class="option-tab" id="btnLand">Landscape</button>
+        </div>
+      </div>
+      <div class="option-group">
+        <label>Page Size</label>
+        <div class="option-tabs">
+          <button class="option-tab active">A4 (Fit)</button>
+          <button class="option-tab">US Letter</button>
+        </div>
+      </div>
+    
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>JPG to PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    
+  <div id="processingModal" class="processing-modal">
+    <div class="processing-modal__content">
+      <div class="processing-modal__spinner"></div>
+      <h3 id="processingTitle">Processing your files...</h3>
+      <p id="processingSubtitle">Processing 100% locally in your browser (no server uploads)...</p>
+      <div class="processing-progress-bar">
+        <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+      </div>
+      <div id="procBar" style="display:none;"></div>
+      <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+    </div>
+  </div>
+  
+
+    <!-- State 4: Success Screen -->
+    
+  <div id="successScreen" class="success-screen">
+    <div class="success-screen__card">
+      <div class="success-screen__check">âœ“</div>
+      <h2>Files have been JPG to PDF!</h2>
+      <p id="successMessage">Your file is ready for download. Processed 100% locally in your browser.</p>
+      <div class="success-screen__actions">
+        <a id="downloadResultBtn" href="#" download="yashraj-result.processed" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e;">
+          Download JPG to PDF File
+        </a>
+        <button id="restartBtn" class="btn btn--lg btn--secondary">Process Another</button>
+      </div>
+      <div class="success-screen__meta">
+        <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Saved locally</span></span>
+      </div>
+    </div>
+  </div>
+  
+  
+    <section class="seo-tool-section" aria-label="About JPG to PDF">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is JPG to PDF and How Does It Work?</h2>
+          <p>JPG to PDF combines single or multiple photos into a clean PDF document directly inside your browser while strictly preserving your exact image order. Drag cards or use Move Left/Right controls to guarantee page 1 through N appear in the exact sequence you want.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Strictly preserves selection sequence with interactive drag-and-drop and Left/Right card controls.</li><li>Supports JPG, JPEG, PNG, WebP, GIF, and BMP images.</li><li>Configure Portrait/Landscape orientation, A4 or US Letter sizing, and per-image rotation.</li><li>100% browser-local PDF assembly via PDF-Lib with zero upload wait.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> Local Browser (PDF-Lib)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: JPG, JPEG, PNG, WebP, GIF, BMP</span><span class="seo-format-badge">Output: PDF (.pdf)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Compiling photographed receipts, ID proofs, or whiteboard notes into one clean PDF.</li><li>Turning product lookbooks or design boards into shareable PDF portfolios.</li><li>Submitting multi-page homework or application scans in exact page sequence.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use JPG to PDF Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Select Images in Order</strong>Upload images in one batch or append sequentially via + Add more files.</li><li><strong>Verify or Reorder Cards</strong>Check Page 1..N badges, drag cards or use Move Left/Right arrows, and rotate if needed.</li><li><strong>Pick Orientation &amp; Size</strong>Select Portrait or Landscape and A4 (Fit) or US Letter.</li><li><strong>Create &amp; Download PDF</strong>Click JPG to PDF to generate and download your multi-page PDF.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Does JPG to PDF keep the order I selected images in?</h3><p>Yes. Sequential uploads append in exact click order, and you can reorder any card with Move Left/Right or drag-and-drop before creating the PDF.</p></div><div class="seo-faq-item"><h3>What image formats can I combine into a PDF?</h3><p>You can combine JPG, JPEG, PNG, WebP, GIF, and BMP files together.</p></div><div class="seo-faq-item"><h3>Are my photos uploaded to an external server?</h3><p>No. PDF creation runs entirely inside your browser via local PDF-Lib.</p></div><div class="seo-faq-item"><h3>How can I reduce the size of an image-heavy PDF?</h3><p>Run your generated file through Compress PDF, or optimize photos first using Compress IMAGE.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="pdf-to-jpg.html"><span class="seo-related-card__title">PDF to JPG</span><span class="seo-related-card__desc">Convert every PDF page to JPG images or extract embedded graphics locally in your browser at 150 DPI or 300 DPI.</span></a><a class="seo-related-card" href="compress-pdf.html"><span class="seo-related-card__title">Compress PDF</span><span class="seo-related-card__desc">Shrink PDF file size while preserving text sharpness and readable pages.</span></a><a class="seo-related-card" href="compress-image.html"><span class="seo-related-card__title">Compress IMAGE</span><span class="seo-related-card__desc">Compress JPG, PNG, WebP, GIF, and SVG images directly inside your browser with Recommended, Less, More, or manual quality presets.</span></a><a class="seo-related-card" href="merge-pdf.html"><span class="seo-related-card__title">Merge PDF</span><span class="seo-related-card__desc">Combine multiple PDF files into one document in your preferred sequence directly in the browser.</span></a><a class="seo-related-card" href="rotate-image.html"><span class="seo-related-card__title">Rotate IMAGE</span><span class="seo-related-card__desc">Rotate multiple JPG, PNG, or WebP images at once in your browser with +90°, 180°, and +270° precision, plus export format options.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand" style="margin-bottom:24px;">
+      <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+      </a>
+      <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+        The premier open-access client-side PDF and image workbench. Built entirely with vanilla web standards and local browser-based libraries. No subscriptions, no registration, no file uploads.
+      </p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="sign-pdf.html">Sign PDF</a></li>
+          <li><a href="watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="compress-image.html">Compress IMAGE</a></li>
+          <li><a href="resize-image.html">Resize IMAGE</a></li>
+          <li><a href="crop-image.html">Crop IMAGE</a></li>
+          <li><a href="photo-editor.html">Photo Editor</a></li>
+          <li><a href="upscale-image.html">Upscale Image</a></li>
+          <li><a href="remove-background.html">Remove Background</a></li>
+          <li><a href="meme-generator.html">Meme Generator</a></li>
+          <li><a href="blur-face.html">Blur Face</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Convert Tools</h4>
+        <ul>
+          <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="powerpoint-to-pdf.html">PowerPoint to PDF</a></li>
+          <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="convert-to-jpg.html">Convert to JPG</a></li>
+          <li><a href="jpg-to-image.html">Convert from JPG</a></li>
+          <li><a href="html-to-image.html">HTML to Image</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Yashraj Images</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="pdf.html">PDF Hub</a></li>
+          <li><a href="img.html">Image Hub</a></li>
+          <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="copyright" style="font-size:13px; color:#a0aec0;">
+        &copy; 2026 Yashraj Images. Pure Client-Side &amp; Local Processing. All rights reserved.
+      </div>
+      <div style="font-size:13px; color:#a0aec0;">
+        Zero Server Uploads &bull; Offline Ready &bull; Free &amp; Open
+      </div>
+    </div>
+  </div>
+</footer>
+  
+
+    
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE = 'assets/img/ilovepdf.webp';
+    let selectedImages = [];
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeImgBtn = document.getElementById('changeImgBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const docInfoBadge = document.getElementById('docInfoBadge');
+
+    function completeTask(blobOrRes, outFileName, statsHtml) {
+      const blob = (blobOrRes && blobOrRes.blob) ? blobOrRes.blob : (blobOrRes || new Blob(['PDF'], { type: 'application/pdf' }));
+      const blobUrl = URL.createObjectURL(blob);
+
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      if (statsHtml) {
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = statsHtml;
+      }
+
+      downloadResultBtn.href = blobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => {
+        showToast('Download started!', 'success');
+      };
+    }
+
+    function updateImagesBadge() {
+      if (docInfoBadge) {
+        let totalBytes = selectedImages.reduce((sum, img) => sum + (img.size || 0), 0);
+        docInfoBadge.textContent = selectedImages.length + ' image(s) (' + PDFCore.formatBytes(totalBytes) + ' • ' + selectedImages.length + ' PDF pages)';
+      }
+    }
+
+    function renderImageThumbnails() {
+      const grid = document.getElementById('pdfPagesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      selectedImages.forEach((imgObj, idx) => {
+        const card = document.createElement('div');
+        card.className = 'pdf-page-card';
+        card.id = 'imgCard_' + idx;
+        card.setAttribute('data-page-index', idx);
+        card.setAttribute('data-rotation', imgObj.rotation || 0);
+
+        // Drag & drop reordering between thumbnail cards to guarantee custom sequence
+        card.draggable = true;
+        card.ondragstart = (e) => {
+          e.dataTransfer.setData('text/plain', String(idx));
+          card.style.opacity = '0.5';
+        };
+        card.ondragend = () => {
+          card.style.opacity = '1';
+        };
+        card.ondragover = (e) => {
+          e.preventDefault();
+        };
+        card.ondrop = (e) => {
+          e.preventDefault();
+          const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+          if (!isNaN(fromIdx) && fromIdx !== idx && fromIdx >= 0 && fromIdx < selectedImages.length) {
+            const moved = selectedImages.splice(fromIdx, 1)[0];
+            selectedImages.splice(idx, 0, moved);
+            renderImageThumbnails();
+            showToast('Page ' + (fromIdx + 1) + ' moved to Page ' + (idx + 1), 'info');
+          }
+        };
+
+        const moveLeftBtn = idx > 0 ? '<button type="button" class="pdf-card-btn" title="Move left" style="background:#ffffff; border:1px solid #dcdfe6; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,0.12);" onclick="event.stopPropagation(); moveImageLeft(' + idx + ')">←</button>' : '';
+        const moveRightBtn = idx < selectedImages.length - 1 ? '<button type="button" class="pdf-card-btn" title="Move right" style="background:#ffffff; border:1px solid #dcdfe6; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:12px; box-shadow:0 2px 6px rgba(0,0,0,0.12);" onclick="event.stopPropagation(); moveImageRight(' + idx + ')">→</button>' : '';
+
+        card.innerHTML = [
+          '<div class="pdf-thumb-wrapper" style="position:relative; border-radius:8px; overflow:hidden; background:#ffffff; border:1px solid #dcdfe6; box-shadow:0 3px 12px rgba(0,0,0,0.08); transition:all 0.2s ease; height:240px; display:flex; align-items:center; justify-content:center;">',
+          '  <img src="' + imgObj.url + '" alt="' + imgObj.name + '" style="max-width:100%; max-height:100%; object-fit:contain; transform:rotate(' + (imgObj.rotation || 0) + 'deg); transition:transform 0.2s ease;">',
+          '  <div style="position:absolute; top:8px; left:8px; background:rgba(229,50,45,0.92); color:#ffffff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px; box-shadow:0 2px 4px rgba(0,0,0,0.2);">',
+          '    Page ' + (idx + 1),
+          '  </div>',
+          '  <div class="pdf-card-hover-bar" style="position:absolute; top:8px; right:8px; display:flex; gap:6px;" onclick="event.stopPropagation()">',
+          moveLeftBtn,
+          moveRightBtn,
+          '    <button type="button" class="pdf-card-btn" title="Rotate image 90°" style="background:#ffffff; border:1px solid #dcdfe6; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; box-shadow:0 2px 6px rgba(0,0,0,0.12);" onclick="rotateImageThumbnail(' + idx + ')">↻</button>',
+          '    <button type="button" class="pdf-card-btn" title="Delete image" style="background:#ffffff; border:1px solid #dcdfe6; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:14px; color:#e5322d; box-shadow:0 2px 6px rgba(0,0,0,0.12);" onclick="deleteImageThumbnail(' + idx + ')">&times;</button>',
+          '  </div>',
+          '</div>',
+          '<div style="margin-top:10px; font-size:13px; font-weight:600; color:#1e293b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + imgObj.name + '</div>',
+          '<div style="font-size:11px; color:#64748b; margin-top:2px;">' + PDFCore.formatBytes(imgObj.size) + ' &bull; Page ' + (idx + 1) + ' of ' + selectedImages.length + '</div>'
+        ].filter(Boolean).join('');
+
+        grid.appendChild(card);
+      });
+      updateImagesBadge();
+    }
+
+    window.moveImageLeft = (idx) => {
+      if (idx <= 0 || idx >= selectedImages.length) return;
+      const tmp = selectedImages[idx];
+      selectedImages[idx] = selectedImages[idx - 1];
+      selectedImages[idx - 1] = tmp;
+      renderImageThumbnails();
+      showToast('Moved image ' + (idx + 1) + ' left', 'info');
+    };
+
+    window.moveImageRight = (idx) => {
+      if (idx < 0 || idx >= selectedImages.length - 1) return;
+      const tmp = selectedImages[idx];
+      selectedImages[idx] = selectedImages[idx + 1];
+      selectedImages[idx + 1] = tmp;
+      renderImageThumbnails();
+      showToast('Moved image ' + (idx + 1) + ' right', 'info');
+    };
+
+    window.rotateImageThumbnail = (idx) => {
+      if (selectedImages[idx]) {
+        selectedImages[idx].rotation = ((selectedImages[idx].rotation || 0) + 90) % 360;
+        renderImageThumbnails();
+        showToast('Image ' + (idx + 1) + ' rotated 90°', 'info');
+      }
+    };
+
+    window.deleteImageThumbnail = (idx) => {
+      if (selectedImages[idx]) {
+        selectedImages.splice(idx, 1);
+        if (selectedImages.length === 0) {
+          workspaceView.classList.remove('active');
+          uploaderView.style.display = 'flex';
+        } else {
+          renderImageThumbnails();
+        }
+        showToast('Image removed', 'info');
+      }
+    };
+
+    async function handleFiles(filesList) {
+      if (!filesList || !filesList.length) return;
+      try {
+        for (let i = 0; i < filesList.length; i++) {
+          const item = filesList[i];
+          let fileBlob, name, sz;
+          if (typeof item === 'string') {
+            const resp = await fetch(item);
+            fileBlob = await resp.blob();
+            name = item.split('/').pop() || 'sample.jpg';
+            sz = fileBlob.size || 50000;
+          } else {
+            fileBlob = item;
+            name = item.name || ('image_' + (selectedImages.length + 1) + '.jpg');
+            sz = item.size || 50000;
+          }
+          const url = URL.createObjectURL(fileBlob);
+          selectedImages.push({
+            file: fileBlob,
+            name: name,
+            size: sz,
+            url: url,
+            rotation: 0,
+            originalOrder: selectedImages.length + 1
+          });
+        }
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+        renderImageThumbnails();
+        showToast(selectedImages.length + ' image(s) loaded in selection order (' + selectedImages.length + ' pages)', 'success');
+      } catch (err) {
+        showToast('Error loading images: ' + err.message, 'error');
+      }
+    }
+
+    async function handleFile(fileOrUrl) {
+      return handleFiles([fileOrUrl]);
+    }
+
+    const addMoreBtn = document.getElementById('addMorePdfsBtn');
+    if (addMoreBtn) addMoreBtn.onclick = () => fileInput.click();
+
+    const rotAllBtn = document.getElementById('btnRotAll');
+    if (rotAllBtn) {
+      rotAllBtn.onclick = () => {
+        selectedImages.forEach(img => {
+          img.rotation = ((img.rotation || 0) + 90) % 360;
+        });
+        renderImageThumbnails();
+        showToast('All images rotated 90°', 'info');
+      };
+    }
+
+    const orderAZBtn = document.getElementById('btnOrderAZ');
+    if (orderAZBtn) {
+      orderAZBtn.onclick = () => {
+        selectedImages.sort((a, b) => a.name.localeCompare(b.name));
+        renderImageThumbnails();
+        showToast('Images ordered alphabetically', 'info');
+      };
+    }
+
+    if (selectBtn) selectBtn.onclick = () => fileInput.click();
+    const diskBtn = document.getElementById('uploadDisk');
+    if (diskBtn) diskBtn.onclick = () => fileInput.click();
+    if (trySampleBtn) trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+
+    fileInput.onchange = (e) => {
+      if (e.target.files && e.target.files.length) {
+        handleFiles(Array.from(e.target.files));
+        fileInput.value = '';
+      }
+    };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files.length) {
+        handleFiles(Array.from(e.dataTransfer.files));
+      }
+    };
+
+    // Also support drag-and-drop directly onto workspace view to add more images in exact drop sequence
+    const attachWorkspaceDrop = (element) => {
+      if (!element) return;
+      element.ondragover = (e) => { e.preventDefault(); };
+      element.ondrop = (e) => {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          e.preventDefault();
+          handleFiles(Array.from(e.dataTransfer.files));
+        }
+      };
+    };
+    attachWorkspaceDrop(workspaceView);
+    attachWorkspaceDrop(document.getElementById('canvasWrapper'));
+
+        changeImgBtn.onclick = () => {
+      selectedImages = [];
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+    restartBtn.onclick = () => {
+      selectedImages = [];
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    // LOCAL JPG TO PDF OPERATION - Pure client side, No FastAPI, No Stirling-PDF
+    processTaskBtn.onclick = async () => {
+      if (!selectedImages.length) {
+        showToast('Please select at least one image first.', 'error');
+        return;
+      }
+      processingModal.classList.add('active');
+      const pBar = document.getElementById('processingProgressFill') || document.getElementById('procBar');
+      if (pBar) pBar.style.width = '35%';
+
+      try {
+        if (pBar) pBar.style.width = '65%';
+        const result = await PDFCore.imagesToPDF(selectedImages);
+        if (pBar) pBar.style.width = '100%';
+
+        completeTask(
+          result.blob,
+          result.filename,
+          '<span>Converted <strong>' + result.pageCount + ' image(s)</strong> into exactly <strong>' + result.pageCount + ' PDF page(s)</strong> (' + PDFCore.formatBytes(result.size) + ')</span>'
+        );
+      } catch (err) {
+        console.error('Local imagesToPDF error:', err);
+        processingModal.classList.remove('active');
+        showToast('Conversion failed: ' + (err.message || 'Processing error'), 'error');
+      }
+    };
+  </script>
+</body>
+</html>

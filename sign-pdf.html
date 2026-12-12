@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign PDF Online Free | Draw, Type, or Upload Signature | Yashraj Images</title>
+  <meta name="description" content="Sign PDF documents digitally by drawing your signature, typing in 4 script fonts, or uploading a signature image. Fast and private.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+    <style>
+      .sig-tab-group {
+        display: flex;
+        border: 1px solid #dcdfe6;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 16px;
+      }
+      .sig-tab-btn {
+        flex: 1;
+        padding: 9px 8px;
+        background: #f8fafc;
+        border: none;
+        font-size: 13px;
+        font-weight: 600;
+        color: #475569;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .sig-tab-btn.active {
+        background: #e5322d;
+        color: #ffffff;
+      }
+      .sig-pad-box {
+        border: 1.5px dashed #cbd5e1;
+        border-radius: 8px;
+        background: #ffffff;
+        position: relative;
+        touch-action: none;
+        user-select: none;
+      }
+      .sig-overlay-box {
+        position: absolute;
+        border: 2px dashed #0284c7;
+        background: rgba(14, 165, 233, 0.08);
+        border-radius: 6px;
+        cursor: move;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        user-select: none;
+        z-index: 15;
+      }
+      .sig-overlay-box img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .sig-overlay-badge {
+        position: absolute;
+        top: -12px;
+        left: 8px;
+        background: #0284c7;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 10px;
+        pointer-events: none;
+      }
+      .pos-preset-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        cursor: pointer;
+        color: #334155;
+      }
+      .pos-preset-btn:hover {
+        background: #e2e8f0;
+      }
+    </style>
+    
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/sign-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Sign PDF Online Free | Draw, Type, or Upload Signature | Yashraj Images">
+  <meta property="og:description" content="Sign PDF documents digitally by drawing your signature, typing in 4 script fonts, or uploading a signature image. Fast and private.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/sign-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sign PDF Online Free | Draw, Type, or Upload Signature | Yashraj Images">
+  <meta name="twitter:description" content="Sign PDF documents digitally by drawing your signature, typing in 4 script fonts, or uploading a signature image. Fast and private.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sign PDF - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/sign-pdf.html",
+      "description": "Sign PDF documents digitally by drawing your signature, typing in 4 script fonts, or uploading a signature image. Fast and private.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sign PDF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I type my signature instead of drawing with a mouse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch to the Type tab, enter your full name, and pick from four script font styles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I upload a PNG photo of my handwritten signature?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use the Upload method inside the signature panel to embed an existing signature image."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add initials or extra form text alongside my signature?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, use Edit PDF before or after signing to insert dates, checkmarks, and typed fields."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I lock a signed PDF against edits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Protect PDF to add a password or PDF to PDF/A for standardized archiving."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head><body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo (Pure Logo, No Redundant Text) & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab " style="">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab ">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html" class="">Merge PDF</a></li>
+      <li><a href="split-pdf.html" class="">Split PDF</a></li>
+      <li><a href="compress-pdf.html" class="">Compress PDF</a></li>
+      <li><a href="compress-image.html" class="">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html" class="">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges (No Login/Signup/Pricing) -->
+    <div class="header-badge-group">
+      <span class="badge-cloud-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>FastAPI Backend Engine</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+
+  
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Sign PDF</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">Sign PDF</h1>
+        <h2 class="tool__header__subtitle">Draw, type, or upload your signature and embed it securely onto your PDF.</h2>
+        <div style="display:inline-block; margin-top:8px; margin-bottom:14px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; padding:5px 14px; border-radius:20px; font-size:13px; font-weight:600;"><span style="color:#15803d; font-weight:bold;">⚡ Server Engine:</span> Processed via FastAPI Backend with High-Fidelity Signature Embedding</div>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d; cursor:pointer;">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" style="display:none;" multiple>
+        <button id="selectBtn" class="uploader__btn btn-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select PDF files</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop PDFs here</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d);">Try with sample PDF document</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5; display:flex; flex-direction:column; overflow:auto;">
+        <div class="workspace-top-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; width:100%; box-sizing:border-box;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changeImgBtn" class="btn-tool-action">
+              <span>&larr;</span> Change PDF
+            </button>
+            <span id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#ffffff; border:1px solid #dcdfe6; border-radius:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+              Document: sample.pdf
+            </span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="prevPageBtn" class="btn-tool-action">&larr; Prev Page</button>
+            <span id="pageNavIndicator" style="font-size:13px; font-weight:700; color:#1e293b; padding:0 8px;">Page 1 of 1</span>
+            <button id="nextPageBtn" class="btn-tool-action">Next Page &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Document Preview Canvas Container with Drag-Positioned Signature Overlay -->
+        <div class="canvas-wrapper" id="canvasWrapper" style="padding:24px 20px; flex:1; display:flex; justify-content:center; align-items:center;">
+          <div id="previewContainer" style="position:relative; background:#ffffff; box-shadow:0 8px 30px rgba(0,0,0,0.12); border-radius:6px; overflow:hidden;">
+            <canvas id="pdfPreviewCanvas" style="display:block; max-width:100%; height:auto;"></canvas>
+            
+            <!-- Draggable Interactive Visual Signature Overlay -->
+            <div id="signatureOverlay" class="sig-overlay-box" style="width:180px; height:60px; left:65%; top:80%;">
+              <div class="sig-overlay-badge">Signature Placement</div>
+              <img id="sigPreviewImg" alt="Signature preview" style="display:none;" />
+              <div id="sigPlaceholder" style="font-size:12px; color:#0284c7; font-weight:600; text-align:center;">
+                Draw / Type signature
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel" style="width:380px;">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">Sign PDF Settings</h2>
+          <p>Create and position your signature</p>
+        </div>
+        <div class="sidebar-content" style="padding:20px;">
+
+          <!-- Mode Tabs: Draw / Type / Upload -->
+          <label style="font-size:13px; font-weight:700; color:#1e293b; display:block; margin-bottom:8px;">Signature Method</label>
+          <div class="sig-tab-group">
+            <button id="tabBtnDraw" class="sig-tab-btn active" type="button">✍️ Draw</button>
+            <button id="tabBtnType" class="sig-tab-btn" type="button">⌨️ Type</button>
+            <button id="tabBtnUpload" class="sig-tab-btn" type="button">📁 Upload</button>
+          </div>
+
+          <!-- Section 1: Draw Mode -->
+          <div id="panelDraw" style="display:block;">
+            <div class="sig-pad-box" style="padding:4px;">
+              <canvas id="sigPad" width="330" height="130" style="display:block; width:100%; height:130px; background:#ffffff; cursor:crosshair; border-radius:4px;"></canvas>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span style="font-size:12px; color:#64748b;">Color:</span>
+                <button type="button" class="btn-color-pick" data-color="#0033a0" style="width:20px; height:20px; border-radius:50%; background:#0033a0; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer;" title="Blue"></button>
+                <button type="button" class="btn-color-pick" data-color="#111827" style="width:20px; height:20px; border-radius:50%; background:#111827; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer;" title="Black"></button>
+                <button type="button" class="btn-color-pick" data-color="#e5322d" style="width:20px; height:20px; border-radius:50%; background:#e5322d; border:2px solid #fff; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer;" title="Red"></button>
+              </div>
+              <button id="btnClearSig" type="button" class="btn-tool-action" style="font-size:11px; padding:4px 10px;">Clear Pad</button>
+            </div>
+          </div>
+
+          <!-- Section 2: Type Mode -->
+          <div id="panelType" style="display:none;">
+            <label style="font-size:12px; color:#475569;">Your Full Name:</label>
+            <input type="text" id="typeSigInput" class="form-control" placeholder="e.g. Raj Patil" value="Raj Patil" style="width:100%; box-sizing:border-box; padding:9px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; margin-bottom:10px;">
+            <label style="font-size:12px; color:#475569;">Font Script Style:</label>
+            <select id="typeSigFont" class="form-control" style="width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; margin-bottom:12px;">
+              <option value="cursive">Classic Cursive</option>
+              <option value="'Brush Script MT', cursive">Brush Script</option>
+              <option value="'Segoe Script', cursive">Elegant Flow</option>
+              <option value="italic serif">Formal Italic Serif</option>
+            </select>
+          </div>
+
+          <!-- Section 3: Upload Mode -->
+          <div id="panelUpload" style="display:none;">
+            <div style="border:1.5px dashed #cbd5e1; border-radius:8px; padding:16px; text-align:center; background:#f8fafc; cursor:pointer;" onclick="document.getElementById('sigImgFileInput').click()">
+              <input type="file" id="sigImgFileInput" accept="image/png,image/jpeg,image/webp,image/*" style="display:none;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" style="margin-bottom:6px;"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <div style="font-size:13px; font-weight:600; color:#1e293b;">Click to upload signature image</div>
+              <div style="font-size:11px; color:#64748b; margin-top:2px;">PNG (transparent recommended) or JPG</div>
+            </div>
+          </div>
+
+          <hr style="margin:18px 0; border:none; border-top:1px solid #f1f5f9;">
+
+          <!-- Pages Option: Current Page vs All Pages -->
+          <div class="option-group" style="margin-bottom:16px;">
+            <label style="font-size:13px; font-weight:700; color:#1e293b; display:block; margin-bottom:6px;">Apply Signature To</label>
+            <div style="display:flex; gap:16px;">
+              <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:#1e293b; cursor:pointer;">
+                <input type="radio" name="sigPagesMode" value="selected" checked> Selected Page (<span id="curPageLabel">1</span>)
+              </label>
+              <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:#1e293b; cursor:pointer;">
+                <input type="radio" name="sigPagesMode" value="all"> All Pages
+              </label>
+            </div>
+          </div>
+
+          <!-- Position Preset Buttons -->
+          <div class="option-group" style="margin-bottom:16px;">
+            <label style="font-size:13px; font-weight:700; color:#1e293b; display:block; margin-bottom:6px;">Placement Preset</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="pos-preset-btn" data-pos="bottom-right">Bottom-Right</button>
+              <button type="button" class="pos-preset-btn" data-pos="bottom-left">Bottom-Left</button>
+              <button type="button" class="pos-preset-btn" data-pos="top-right">Top-Right</button>
+              <button type="button" class="pos-preset-btn" data-pos="center">Center</button>
+            </div>
+            <div style="font-size:11px; color:#64748b; margin-top:6px;">💡 You can also drag the signature box directly on the page!</div>
+          </div>
+
+          <!-- Size Control Slider -->
+          <div class="option-group" style="margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label style="font-size:13px; font-weight:700; color:#1e293b;">Signature Size</label>
+              <span id="sigSizeVal" style="font-size:12px; font-weight:600; color:#475569;">180 pt</span>
+            </div>
+            <input type="range" id="sigSizeSlider" min="90" max="320" value="180" step="10" style="width:100%; cursor:pointer;">
+          </div>
+
+          <!-- Signer Identity -->
+          <div class="option-group" style="margin-bottom:10px;">
+            <label style="font-size:12px; color:#64748b;">Signer Name (Verification metadata)</label>
+            <input type="text" id="signerIdentity" class="form-control" value="Raj Patil" style="width:100%; box-sizing:border-box; padding:7px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px;">
+          </div>
+
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>Sign &amp; Download PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    <div id="processingModal" class="processing-modal">
+      <div class="processing-modal__content">
+        <div class="processing-modal__spinner"></div>
+        <h3 id="processingTitle">Embedding Digital Signature</h3>
+        <p id="processingSubtitle">Processing document via FastAPI backend...</p>
+        <div class="processing-modal__progress-bar">
+          <div id="processingProgressFill" class="processing-modal__progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- State 4: Success Screen -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-card">
+        <div class="success-icon-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2>PDF Signed Successfully!</h2>
+        <p id="successMessage">Your signature has been embedded into the PDF.</p>
+        
+        <div class="success-actions">
+          <a id="downloadResultBtn" href="#" class="btn-primary" download="signed_document.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download Signed PDF
+          </a>
+          <button id="restartBtn" class="btn-secondary">
+            Sign Another Document
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <section class="seo-tool-section" aria-label="About Sign PDF">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Sign PDF and How Does It Work?</h2>
+          <p>Sign PDF lets you place a clean personal signature onto contracts, consent forms, and approvals without printing and scanning paper. Draw smoothly on the signature pad, type your name in four calligraphic script styles, or upload an existing transparent signature image.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Three signature creation methods: Draw Pad, Type (4 script font styles), or Upload Image.</li><li>Choose exactly which PDF page receives your signature stamp.</li><li>Clear preview before embedding into the final document.</li><li>Works immediately without creating accounts or paid eSign subscriptions.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> FastAPI Backend</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: PDF (.pdf), Signature Images (PNG/JPG)</span><span class="seo-format-badge">Output: PDF (.pdf)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Signing lease agreements, NDAs, and freelance contracts remotely.</li><li>Authorizing school permission slips, HR onboarding forms, and invoices.</li><li>Completing paperwork cleanly without owning a printer or scanner.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Sign PDF Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Upload PDF Document</strong>Select or drop the PDF agreement or form you need to sign.</li><li><strong>Create Your Signature</strong>Choose Draw, Type (with Classic Cursive, Brush Script, Elegant Flow, or Formal Italic Serif), or Upload.</li><li><strong>Position &amp; Configure</strong>Select the target page and placement for your signature.</li><li><strong>Sign &amp; Download PDF</strong>Click Sign PDF to embed your signature and download the signed copy.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Can I type my signature instead of drawing with a mouse?</h3><p>Yes. Switch to the Type tab, enter your full name, and pick from four script font styles.</p></div><div class="seo-faq-item"><h3>Can I upload a PNG photo of my handwritten signature?</h3><p>Yes. Use the Upload method inside the signature panel to embed an existing signature image.</p></div><div class="seo-faq-item"><h3>Can I add initials or extra form text alongside my signature?</h3><p>Yes, use Edit PDF before or after signing to insert dates, checkmarks, and typed fields.</p></div><div class="seo-faq-item"><h3>How can I lock a signed PDF against edits?</h3><p>Use Protect PDF to add a password or PDF to PDF/A for standardized archiving.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="edit-pdf.html"><span class="seo-related-card__title">Edit PDF</span><span class="seo-related-card__desc">Add custom text, images, shapes, and freehand drawings directly onto PDF pages in your browser.</span></a><a class="seo-related-card" href="protect-pdf.html"><span class="seo-related-card__title">Protect PDF</span><span class="seo-related-card__desc">Secure sensitive PDF files with password encryption to block unauthorized viewing.</span></a><a class="seo-related-card" href="watermark-pdf.html"><span class="seo-related-card__title">Watermark PDF</span><span class="seo-related-card__desc">Stamp custom text watermarks across PDF pages with adjustable opacity and 45-degree diagonal or horizontal placement.</span></a><a class="seo-related-card" href="pdf-to-pdfa.html"><span class="seo-related-card__title">PDF to PDF/A</span><span class="seo-related-card__desc">Convert regular PDF documents into ISO-standardized PDF/A-1b or PDF/A-2b format for long-term legal and compliance archiving.</span></a><a class="seo-related-card" href="merge-pdf.html"><span class="seo-related-card__title">Merge PDF</span><span class="seo-related-card__desc">Combine multiple PDF files into one document in your preferred sequence directly in the browser.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer__container">
+      <div class="footer__brand" style="margin-bottom:24px;">
+        <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+          <img src="assets/img/logo.png" alt="ImageLover" class="brand-logo-img" width="230" height="60">
+        </a>
+        <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+          Enterprise document processing powered by FastAPI backend gateway and Stirling-PDF processing engine.
+        </p>
+      </div>
+      <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div class="copyright" style="font-size:13px; color:#a0aec0;">
+          &copy; 2026 ImageLover. Enterprise PDF &amp; Document Suite. Powered by FastAPI &amp; Stirling-PDF.
+        </div>
+        <div style="font-size:13px; color:#a0aec0;">
+          FastAPI Gateway &bull; Stirling-PDF Engine &bull; Enterprise Processing
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+
+  <script>
+    const DEFAULT_SAMPLE = 'assets/sample/sample-document.pdf';
+    let currentPdf = null;
+    let originalSize = 2500000;
+    let fileName = 'sample-document.pdf';
+    let totalPages = 1;
+    let currentPageIndex = 0;
+    let pdfDocInstance = null;
+
+    // Signature state
+    let activeSigMode = 'draw'; // 'draw' | 'type' | 'upload'
+    let currentSigBlob = null;
+    let penColor = '#0033a0';
+    let posX_pct = 0.65;
+    let posY_pct = 0.80;
+    let width_pt = 180;
+    let height_pt = 60;
+
+    // DOM Elements
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeImgBtn = document.getElementById('changeImgBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const docInfoBadge = document.getElementById('docInfoBadge');
+    
+    const pdfPreviewCanvas = document.getElementById('pdfPreviewCanvas');
+    const previewContainer = document.getElementById('previewContainer');
+    const signatureOverlay = document.getElementById('signatureOverlay');
+    const sigPreviewImg = document.getElementById('sigPreviewImg');
+    const sigPlaceholder = document.getElementById('sigPlaceholder');
+
+    // Navigation elements
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const pageNavIndicator = document.getElementById('pageNavIndicator');
+    const curPageLabel = document.getElementById('curPageLabel');
+
+    // Drawing Pad Setup with robust PointerEvents (mouse, touch, stylus)
+    const sigPad = document.getElementById('sigPad');
+    const sigCtx = sigPad.getContext('2d');
+    let isDrawing = false;
+    let hasDrawn = false;
+
+    function initDrawingPad() {
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+      sigCtx.lineWidth = 2.5;
+      sigCtx.strokeStyle = penColor;
+
+      function getPos(e) {
+        const rect = sigPad.getBoundingClientRect();
+        const scaleX = sigPad.width / rect.width;
+        const scaleY = sigPad.height / rect.height;
+        return {
+          x: (e.clientX - rect.left) * scaleX,
+          y: (e.clientY - rect.top) * scaleY
+        };
+      }
+
+      sigPad.addEventListener('pointerdown', (e) => {
+        isDrawing = true;
+        hasDrawn = true;
+        sigPad.setPointerCapture(e.pointerId);
+        const pos = getPos(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(pos.x, pos.y);
+      });
+
+      sigPad.addEventListener('pointermove', (e) => {
+        if (!isDrawing) return;
+        const pos = getPos(e);
+        sigCtx.lineTo(pos.x, pos.y);
+        sigCtx.stroke();
+      });
+
+      const stopDrawing = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        updateSignatureFromDraw();
+      };
+
+      sigPad.addEventListener('pointerup', stopDrawing);
+      sigPad.addEventListener('pointercancel', stopDrawing);
+    }
+
+    function clearDrawingPad() {
+      sigCtx.clearRect(0, 0, sigPad.width, sigPad.height);
+      hasDrawn = false;
+      currentSigBlob = null;
+      updateVisualOverlay();
+    }
+
+    document.getElementById('btnClearSig').onclick = clearDrawingPad;
+
+    // Color picker
+    document.querySelectorAll('.btn-color-pick').forEach(btn => {
+      btn.onclick = () => {
+        penColor = btn.getAttribute('data-color');
+        sigCtx.strokeStyle = penColor;
+      };
+    });
+
+    function updateSignatureFromDraw() {
+      if (!hasDrawn) return;
+      sigPad.toBlob((blob) => {
+        currentSigBlob = blob;
+        updateVisualOverlay();
+      }, 'image/png');
+    }
+
+    // Type Signature
+    const typeSigInput = document.getElementById('typeSigInput');
+    const typeSigFont = document.getElementById('typeSigFont');
+
+    function updateSignatureFromType() {
+      const text = typeSigInput.value.trim() || 'Signature';
+      const font = typeSigFont.value;
+
+      const tCanvas = document.createElement('canvas');
+      tCanvas.width = 400;
+      tCanvas.height = 120;
+      const tCtx = tCanvas.getContext('2d');
+      tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
+      tCtx.font = '36px ' + font;
+      tCtx.fillStyle = penColor;
+      tCtx.textBaseline = 'middle';
+      tCtx.fillText(text, 20, 60);
+
+      tCanvas.toBlob((blob) => {
+        currentSigBlob = blob;
+        updateVisualOverlay();
+      }, 'image/png');
+    }
+
+    typeSigInput.addEventListener('input', updateSignatureFromType);
+    typeSigFont.addEventListener('change', updateSignatureFromType);
+
+    // Upload Signature
+    const sigImgFileInput = document.getElementById('sigImgFileInput');
+    sigImgFileInput.onchange = (e) => {
+      if (e.target.files && e.target.files.length) {
+        currentSigBlob = e.target.files[0];
+        updateVisualOverlay();
+        showToast('Signature image uploaded', 'success');
+      }
+    };
+
+    // Mode Tabs Switching
+    const tabBtnDraw = document.getElementById('tabBtnDraw');
+    const tabBtnType = document.getElementById('tabBtnType');
+    const tabBtnUpload = document.getElementById('tabBtnUpload');
+    const panelDraw = document.getElementById('panelDraw');
+    const panelType = document.getElementById('panelType');
+    const panelUpload = document.getElementById('panelUpload');
+
+    function setSigMode(mode) {
+      activeSigMode = mode;
+      tabBtnDraw.classList.toggle('active', mode === 'draw');
+      tabBtnType.classList.toggle('active', mode === 'type');
+      tabBtnUpload.classList.toggle('active', mode === 'upload');
+
+      panelDraw.style.display = mode === 'draw' ? 'block' : 'none';
+      panelType.style.display = mode === 'type' ? 'block' : 'none';
+      panelUpload.style.display = mode === 'upload' ? 'block' : 'none';
+
+      if (mode === 'draw') {
+        if (hasDrawn) updateSignatureFromDraw();
+        else currentSigBlob = null;
+      } else if (mode === 'type') {
+        updateSignatureFromType();
+      } else if (mode === 'upload') {
+        if (sigImgFileInput.files && sigImgFileInput.files.length) {
+          currentSigBlob = sigImgFileInput.files[0];
+        } else {
+          currentSigBlob = null;
+        }
+      }
+      updateVisualOverlay();
+    }
+
+    tabBtnDraw.onclick = () => setSigMode('draw');
+    tabBtnType.onclick = () => setSigMode('type');
+    tabBtnUpload.onclick = () => setSigMode('upload');
+
+    // Visual overlay update
+    function updateVisualOverlay() {
+      if (currentSigBlob) {
+        const url = URL.createObjectURL(currentSigBlob);
+        sigPreviewImg.src = url;
+        sigPreviewImg.style.display = 'block';
+        sigPlaceholder.style.display = 'none';
+      } else {
+        sigPreviewImg.style.display = 'none';
+        sigPlaceholder.style.display = 'block';
+      }
+
+      // Update size
+      signatureOverlay.style.width = width_pt + 'px';
+      signatureOverlay.style.height = height_pt + 'px';
+
+      // Update position
+      signatureOverlay.style.left = (posX_pct * 100) + '%';
+      signatureOverlay.style.top = (posY_pct * 100) + '%';
+    }
+
+    // Interactive Dragging of the Signature Box
+    let isDraggingSig = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    signatureOverlay.addEventListener('pointerdown', (e) => {
+      isDraggingSig = true;
+      signatureOverlay.setPointerCapture(e.pointerId);
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      const cRect = previewContainer.getBoundingClientRect();
+      const sRect = signatureOverlay.getBoundingClientRect();
+      startLeft = sRect.left - cRect.left;
+      startTop = sRect.top - cRect.top;
+      e.stopPropagation();
+    });
+
+    signatureOverlay.addEventListener('pointermove', (e) => {
+      if (!isDraggingSig) return;
+      const cRect = previewContainer.getBoundingClientRect();
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      let newLeft = startLeft + dx;
+      let newTop = startTop + dy;
+
+      newLeft = Math.max(0, Math.min(cRect.width - width_pt, newLeft));
+      newTop = Math.max(0, Math.min(cRect.height - height_pt, newTop));
+
+      posX_pct = newLeft / cRect.width;
+      posY_pct = newTop / cRect.height;
+
+      signatureOverlay.style.left = (posX_pct * 100) + '%';
+      signatureOverlay.style.top = (posY_pct * 100) + '%';
+    });
+
+    const stopSigDrag = () => { isDraggingSig = false; };
+    signatureOverlay.addEventListener('pointerup', stopSigDrag);
+    signatureOverlay.addEventListener('pointercancel', stopSigDrag);
+
+    // Preset Position buttons
+    document.querySelectorAll('.pos-preset-btn').forEach(btn => {
+      btn.onclick = () => {
+        const pos = btn.getAttribute('data-pos');
+        if (pos === 'bottom-right') { posX_pct = 0.65; posY_pct = 0.80; }
+        else if (pos === 'bottom-left') { posX_pct = 0.08; posY_pct = 0.80; }
+        else if (pos === 'top-right') { posX_pct = 0.65; posY_pct = 0.10; }
+        else if (pos === 'center') { posX_pct = 0.35; posY_pct = 0.45; }
+        updateVisualOverlay();
+      };
+    });
+
+    // Size slider
+    const sigSizeSlider = document.getElementById('sigSizeSlider');
+    const sigSizeVal = document.getElementById('sigSizeVal');
+    sigSizeSlider.oninput = (e) => {
+      width_pt = parseInt(e.target.value);
+      height_pt = Math.round(width_pt / 3.0);
+      sigSizeVal.textContent = width_pt + ' pt';
+      updateVisualOverlay();
+    };
+
+    // PDF Preview Rendering on Canvas
+    async function renderPagePreview(pageNum) {
+      if (!pdfDocInstance) return;
+      currentPageIndex = Math.max(0, Math.min(totalPages - 1, pageNum));
+      pageNavIndicator.textContent = `Page ${currentPageIndex + 1} of ${totalPages}`;
+      curPageLabel.textContent = `${currentPageIndex + 1}`;
+
+      const page = pdfDocInstance.getPages()[currentPageIndex];
+      const sz = page.getSize();
+      
+      const aspect = sz.width / sz.height;
+      const displayW = 500;
+      const displayH = Math.round(displayW / aspect);
+
+      pdfPreviewCanvas.width = displayW;
+      pdfPreviewCanvas.height = displayH;
+      previewContainer.style.width = displayW + 'px';
+      previewContainer.style.height = displayH + 'px';
+
+      const ctx = pdfPreviewCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, displayW, displayH);
+
+      // Light page structure simulation
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(20, 20, displayW - 40, displayH - 40);
+      ctx.fillStyle = '#e2e8f0';
+      for (let i = 0; i < 12; i++) {
+        const w = (i % 3 === 0) ? displayW * 0.5 : displayW * 0.75;
+        ctx.fillRect(36, 40 + i * 26, w, 10);
+      }
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px sans-serif';
+      ctx.fillText(`Page ${currentPageIndex + 1}`, 36, displayH - 30);
+
+      updateVisualOverlay();
+    }
+
+    prevPageBtn.onclick = () => { if (currentPageIndex > 0) renderPagePreview(currentPageIndex - 1); };
+    nextPageBtn.onclick = () => { if (currentPageIndex < totalPages - 1) renderPagePreview(currentPageIndex + 1); };
+
+    // File loading
+    async function handleFile(fileOrUrl) {
+      try {
+        let pdfBytes;
+        if (typeof fileOrUrl === 'string') {
+          const res = await fetch(fileOrUrl);
+          currentPdf = await res.blob();
+          pdfBytes = await currentPdf.arrayBuffer();
+          originalSize = currentPdf.size || 2600;
+          fileName = fileOrUrl.split('/').pop() || 'sample-document.pdf';
+        } else {
+          currentPdf = fileOrUrl;
+          pdfBytes = await fileOrUrl.arrayBuffer();
+          originalSize = fileOrUrl.size || 2500000;
+          fileName = fileOrUrl.name || 'document.pdf';
+        }
+
+        if (window.PDFLib) {
+          try {
+            pdfDocInstance = await PDFLib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+            totalPages = pdfDocInstance.getPageCount();
+          } catch (e) {
+            totalPages = 1;
+          }
+        }
+
+        docInfoBadge.textContent = fileName + ' (' + PDFCore.formatBytes(originalSize) + ' • ' + totalPages + (totalPages === 1 ? ' page' : ' pages') + ')';
+        await renderPagePreview(0);
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+        showToast('PDF loaded: ' + totalPages + ' pages ready to sign', 'success');
+      } catch (err) {
+        showToast('Error loading PDF: ' + err.message, 'error');
+      }
+    }
+
+    // Uploader click bindings
+    if (selectBtn) selectBtn.onclick = () => fileInput.click();
+    const diskBtn = document.getElementById('uploadDisk');
+    if (diskBtn) diskBtn.onclick = () => fileInput.click();
+    if (trySampleBtn) trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+
+    if (dropZone) {
+      dropZone.style.cursor = 'pointer';
+      dropZone.onclick = (e) => {
+        if (e.target && (e.target.closest('#trySampleBtn') || e.target.closest('.sample-try-btn'))) return;
+        fileInput.click();
+      };
+    }
+    if (fileInput) {
+      fileInput.onclick = () => { fileInput.value = ''; };
+      fileInput.onchange = (e) => {
+        if (e.target.files && e.target.files.length) handleFile(e.target.files[0]);
+      };
+    }
+
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', (e) => e.preventDefault());
+
+    changeImgBtn.onclick = () => {
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+    restartBtn.onclick = () => {
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    function completeTask(blob, outFileName) {
+      const blobUrl = URL.createObjectURL(blob);
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      downloadResultBtn.href = blobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => {
+        showToast('Download started!', 'success');
+      };
+    }
+
+    // Process Task (FastAPI Backend Embedding)
+    processTaskBtn.onclick = async () => {
+      if (!currentPdf) {
+        showToast('Please select a PDF document first.', 'error');
+        return;
+      }
+
+      // If user is in type mode or draw mode and hasn't triggered update
+      if (activeSigMode === 'type' && !currentSigBlob) {
+        updateSignatureFromType();
+      } else if (activeSigMode === 'draw' && hasDrawn && !currentSigBlob) {
+        updateSignatureFromDraw();
+      }
+
+      processingModal.classList.add('active');
+      const pBar = document.getElementById('processingProgressFill');
+      if (pBar) pBar.style.width = '30%';
+
+      try {
+        const pagesMode = document.querySelector('input[name="sigPagesMode"]:checked')?.value || 'selected';
+        const targetPagesParam = pagesMode === 'all' ? 'all' : String(currentPageIndex + 1);
+        const signer = document.getElementById('signerIdentity')?.value?.trim() || 'Raj Patil';
+
+        const fd = new FormData();
+        fd.append('file', currentPdf, fileName || 'document.pdf');
+        fd.append('signature_pages', targetPagesParam);
+        fd.append('pos_x_pct', String(posX_pct));
+        fd.append('pos_y_pct', String(posY_pct));
+        fd.append('width_pt', String(width_pt));
+        fd.append('height_pt', String(height_pt));
+        fd.append('signer_name', signer);
+
+        if (currentSigBlob) {
+          fd.append('signature_image', currentSigBlob, 'signature.png');
+        }
+
+        if (pBar) pBar.style.width = '65%';
+        const apiRes = await ApiClient.callApi('/api/pdf/sign-pdf', fd);
+        if (apiRes && apiRes.blob) {
+          if (pBar) pBar.style.width = '100%';
+          const outName = 'signed_' + (fileName || 'document.pdf');
+          completeTask(apiRes.blob, outName);
+          return;
+        }
+        throw new Error('Server returned empty artifact');
+      } catch (err) {
+        console.error('Sign process error:', err);
+        processingModal.classList.remove('active');
+        showToast('Signing failed: ' + (err.message || 'Server error'), 'error');
+      }
+    };
+
+    // Initialize drawing pad
+    initDrawingPad();
+  </script>
+</body>
+</html>

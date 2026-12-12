@@ -1,0 +1,137 @@
+version: '3.8'
+
+services:
+  # Internal Stirling-PDF Processing Engine (Headless / Not publicly mapped)
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    container_name: imagelover_stirling_pdf
+    restart: unless-stopped
+    environment:
+      - DOCKER_ENABLE_SECURITY=false
+      - SECURITY_ENABLE_LOGIN=false
+      - SYSTEM_DEFAULTLOCALE=en-GB
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/v1/info/status || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    volumes:
+      - stirling_trainingData:/usr/share/tessdata
+      - stirling_extraConfigs:/configs
+
+  # Redis In-Memory Broker & Shared Job State Store
+  redis:
+    image: redis:7-alpine
+    container_name: imagelover_redis
+    restart: unless-stopped
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+    volumes:
+      - redis_data:/data
+
+  # FastAPI Web Application Gateway
+  web:
+    build: .
+    container_name: imagelover_fastapi
+    restart: unless-stopped
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 4
+    environment:
+      - STIRLING_URL=http://stirling-pdf:8080
+      - STIRLING_API_KEY=${STIRLING_API_KEY:-}
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - CORS_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      stirling-pdf:
+        condition: service_started
+    volumes:
+      - .:/app
+      - shared_temp_storage:/app/backend/temp_storage
+
+  # Celery Worker: Lightweight Tasks (Merge, Split, Rotate, Watermark, Protect, Unlock, etc.)
+  worker_lightweight:
+    build: .
+    container_name: imagelover_worker_lightweight
+    restart: unless-stopped
+    command: celery -A backend.celery_app worker -Q lightweight_queue --concurrency=4 -l info
+    healthcheck:
+      disable: true
+    environment:
+      - STIRLING_URL=http://stirling-pdf:8080
+      - STIRLING_API_KEY=${STIRLING_API_KEY:-}
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+      stirling-pdf:
+        condition: service_started
+    volumes:
+      - .:/app
+      - shared_temp_storage:/app/backend/temp_storage
+
+  # Celery Worker: Conversion Tasks (Word, Excel, PowerPoint, JPG, HTML conversions)
+  worker_conversions:
+    build: .
+    container_name: imagelover_worker_conversions
+    restart: unless-stopped
+    command: celery -A backend.celery_app worker -Q conversions_queue --concurrency=2 -l info
+    healthcheck:
+      disable: true
+    environment:
+      - STIRLING_URL=http://stirling-pdf:8080
+      - STIRLING_API_KEY=${STIRLING_API_KEY:-}
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+      stirling-pdf:
+        condition: service_started
+    volumes:
+      - .:/app
+      - shared_temp_storage:/app/backend/temp_storage
+
+  # Celery Worker: Heavy Processing (Compression, OCR, Compare, Redaction, Repair)
+  worker_heavy:
+    build: .
+    container_name: imagelover_worker_heavy
+    restart: unless-stopped
+    command: celery -A backend.celery_app worker -Q heavy_queue --concurrency=2 -l info
+    healthcheck:
+      disable: true
+    environment:
+      - STIRLING_URL=http://stirling-pdf:8080
+      - STIRLING_API_KEY=${STIRLING_API_KEY:-}
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+      stirling-pdf:
+        condition: service_started
+    volumes:
+      - .:/app
+      - shared_temp_storage:/app/backend/temp_storage
+
+volumes:
+  shared_temp_storage:
+  redis_data:
+  stirling_trainingData:
+  stirling_extraConfigs:

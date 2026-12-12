@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500">
+  <rect width="600" height="500" fill="#2b2d42"/>
+  <!-- Console / Device -->
+  <rect x="60" y="50" width="480" height="200" rx="16" fill="#8d99ae"/>
+  <!-- Button 1 -->
+  <ellipse cx="180" cy="150" rx="75" ry="45" fill="#ef233c"/>
+  <ellipse cx="180" cy="143" rx="65" ry="38" fill="#d90429"/>
+  <text x="180" y="148" font-family="sans-serif" font-weight="bold" font-size="16" fill="#fff" text-anchor="middle">OPTION 1</text>
+  <!-- Button 2 -->
+  <ellipse cx="420" cy="150" rx="75" ry="45" fill="#ef233c"/>
+  <ellipse cx="420" cy="143" rx="65" ry="38" fill="#d90429"/>
+  <text x="420" y="148" font-family="sans-serif" font-weight="bold" font-size="16" fill="#fff" text-anchor="middle">OPTION 2</text>
+  <!-- Character sweating -->
+  <circle cx="300" cy="380" r="90" fill="#ffe0bd"/>
+  <circle cx="270" cy="360" r="12" fill="#fff"/>
+  <circle cx="270" cy="360" r="6" fill="#111"/>
+  <circle cx="330" cy="360" r="12" fill="#fff"/>
+  <circle cx="330" cy="360" r="6" fill="#111"/>
+  <!-- Sweat drop -->
+  <path d="M350 310 Q370 330 355 340 Q340 330 350 310 Z" fill="#00b4d8"/>
+  <!-- Stressed mouth -->
+  <path d="M275 420 Q300 405 325 420" stroke="#333" stroke-width="4" fill="none"/>
+  <!-- Hand reaching -->
+  <path d="M220 480 Q250 280 220 200" stroke="#ffe0bd" stroke-width="32" stroke-linecap="round" fill="none"/>
+</svg>

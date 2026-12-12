@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatic QR Code Scanner for Photos &amp; Images Free | Yashraj Images</title>
+  <meta name="description" content="Upload a JPG or PNG image containing a QR code to automatically scan, detect small or corner QR codes, and decode text or links.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/scan-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Automatic QR Code Scanner for Photos &amp; Images Free | Yashraj Images">
+  <meta property="og:description" content="Upload a JPG or PNG image containing a QR code to automatically scan, detect small or corner QR codes, and decode text or links.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/scan-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Automatic QR Code Scanner for Photos &amp; Images Free | Yashraj Images">
+  <meta name="twitter:description" content="Upload a JPG or PNG image containing a QR code to automatically scan, detect small or corner QR codes, and decode text or links.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Scan to PDF / QR Scanner - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/scan-pdf.html",
+      "description": "Upload a JPG or PNG image containing a QR code to automatically scan, detect small or corner QR codes, and decode text or links.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Scan to PDF / QR Scanner"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need to crop tightly around the QR code before uploading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The detection pipeline scans the whole image automatically, including small or corner QR codes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which image formats work with this scanner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload JPG, JPEG, or PNG images."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I want to convert photos into a PDF document instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use our JPG to PDF tool to combine JPG and PNG images into a multi-page PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I want to make a scanned PDF searchable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use OCR PDF to recognize text inside scanned PDF documents."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo (Pure Logo, No Redundant Text) & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab " style="">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab ">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html" class="">Merge PDF</a></li>
+      <li><a href="split-pdf.html" class="">Split PDF</a></li>
+      <li><a href="compress-pdf.html" class="">Compress PDF</a></li>
+      <li><a href="compress-image.html" class="">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html" class="">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges (No Login/Signup/Pricing) -->
+    <div class="header-badge-group">
+      <span class="badge-offline-pill" style="background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9;">Cloud Backend Engine</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+
+      <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Scan to PDF / QR Scanner</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">Scan to PDF (Automatic QR Code Scanner)</h1>
+        <h2 class="tool__header__subtitle">Upload any photograph or image containing a QR code. Automatically scans the entire image, detects small or corner QR codes, and decodes content without manual cropping.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d;">
+        <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" style="display:none;">
+        <button id="selectBtn" class="uploader__btn btn-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select Photo or Image (JPG, PNG)</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload image from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop any photo containing a QR code here (no cropping needed)</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d);">Try with sample QR code image</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5;">
+        <div class="workspace-top-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changeImgBtn" class="btn-tool-action">
+              <span>&larr;</span> Change Image
+            </button>
+          </div>
+          <div id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#ffffff; border:1px solid #dcdfe6; border-radius:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+            Image: sample.png
+          </div>
+          <div style="font-size:12px; font-weight:700; color:#15803d; background:#dcfce7; padding:4px 12px; border-radius:12px;">
+            OpenCV Multi-Scale Engine Ready
+          </div>
+        </div>
+
+        <!-- Document Preview Canvas / Interactive Page Grid Container -->
+        <div class="canvas-wrapper" id="canvasWrapper" style="padding:24px 20px; background:none; box-shadow:none; width:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center;">
+          
+          <!-- Inline Error Banner (shown if no QR code detected after all strategies) -->
+          <div id="qrErrorAlert" style="display:none; width:100%; max-width:560px; margin-bottom:16px; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; border-radius:10px; padding:14px 18px; text-align:left; box-shadow:0 2px 8px rgba(185,28,28,0.08);">
+            <div style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:14px;">
+              <span>⚠️</span>
+              <span>No QR Code Detected</span>
+            </div>
+            <p id="qrErrorAlertMsg" style="font-size:13px; margin:6px 0 0 0; color:#991b1b; line-height:1.45;">
+              No readable QR code was found across the photograph. Please upload a clearer photograph with visible QR code patterns and try again.
+            </p>
+          </div>
+
+          <!-- Image Preview Card -->
+          <div id="imageCard" style="max-width:560px; width:100%; background:#ffffff; border:1px solid #dcdfe6; border-radius:12px; padding:18px; box-shadow:0 4px 16px rgba(0,0,0,0.08); text-align:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:13px; font-weight:700; color:#1e293b;">Uploaded Photograph</span>
+              <span id="imgDimensionsBadge" style="font-size:11px; font-weight:600; color:#64748b; background:#f1f5f9; padding:3px 8px; border-radius:8px;"></span>
+            </div>
+            <div style="position:relative; width:100%; min-height:220px; max-height:420px; overflow:hidden; border-radius:8px; border:1px solid #e2e8f0; background:#f8fafc; display:flex; justify-content:center; align-items:center;">
+              <img id="uploadedImagePreview" src="" alt="QR Image Preview" style="max-width:100%; max-height:420px; object-fit:contain; display:block;">
+            </div>
+            <div style="margin-top:12px; font-size:13px; color:#64748b; line-height:1.45;">
+              Full image loaded. Our OpenCV engine will scan the entire photograph automatically.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">Automatic QR Scanner</h2>
+          <p>Scan full photos without cropping</p>
+        </div>
+        <div class="sidebar-content">
+          <div class="option-group">
+            <label>Automatic Detection Pipeline</label>
+            <div style="font-size:13px; color:#1e293b; font-weight:700; margin-bottom:6px;">
+              Python OpenCV + Multi-Scale Analysis
+            </div>
+            <ul style="font-size:12px; color:#64748b; line-height:1.5; margin:0; padding-left:18px;">
+              <li>Scans entire image at multiple scales.</li>
+              <li>Detects corner, edge, or center QR codes.</li>
+              <li>Auto-applies CLAHE, thresholding, and perspective correction.</li>
+              <li>Zero manual cropping required.</li>
+            </ul>
+          </div>
+
+          <div class="option-group">
+            <label>Security &amp; Privacy</label>
+            <div style="font-size:12px; color:#64748b; line-height:1.4; background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px;">
+              🛡️ <strong>Safe Navigation:</strong> External links require your explicit confirmation before opening. Images are cleaned up immediately after processing.
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>Scan QR Code</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    <div id="processingModal" class="processing-modal">
+      <div class="processing-modal__content">
+        <div class="processing-modal__spinner"></div>
+        <h3 id="processingTitle">Scanning Full Photograph...</h3>
+        <p id="processingSubtitle">Running OpenCV multi-scale QR detector, quadrant analysis, and perspective correction...</p>
+        <div class="processing-progress-bar">
+          <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 50%"></div>
+        </div>
+        <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">Analyzing image...</span>
+      </div>
+    </div>
+
+    <!-- State 4: Success Screen -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-screen__card" style="max-width:780px; width:95%; box-sizing:border-box;">
+        <div class="success-screen__check">✓</div>
+        <h2>QR Code Decoded Successfully!</h2>
+        <p id="successMessage" style="color:#64748b; font-size:14px; margin-bottom:16px;">
+          Automatically detected and extracted via Python OpenCV backend engine.
+        </p>
+
+        <!-- Automatically Extracted QR Code Thumbnail Box -->
+        <div id="qrThumbContainer" style="display:none; margin:0 auto 16px auto; max-width:480px; background:#ffffff; border:1px solid #cbd5e1; border-radius:10px; padding:12px 18px; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+          <div style="text-align:left;">
+            <span style="font-size:11px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.5px; display:block;">Automatically Extracted Region</span>
+            <span style="font-size:12px; color:#15803d; font-weight:700;">✓ Isolated from photograph background</span>
+          </div>
+          <div style="border:2px solid #22c55e; border-radius:8px; overflow:hidden; background:#f8fafc; flex-shrink:0;">
+            <img id="detectedQrThumbImg" src="" alt="Extracted QR Region" style="max-width:85px; max-height:85px; display:block; object-fit:contain;">
+          </div>
+        </div>
+
+        <!-- Multi-QR Code Selector (if multiple QR codes detected) -->
+        <div id="multiQrSection" style="display:none; margin-bottom:16px; text-align:left;">
+          <div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:8px;">Multiple QR codes found in this image:</div>
+          <div id="multiQrList" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+        </div>
+
+        <!-- Dynamic Content Type Badge -->
+        <div id="qrTypeBadgeContainer" style="margin-bottom:16px; display:flex; justify-content:center;">
+          <!-- Dynamically inserted: PDF URL, Document URL, Website URL, or Plain Text -->
+        </div>
+
+        <!-- Encoded Content Display Box -->
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:18px; margin-bottom:18px; text-align:left;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:12px; font-weight:700; color:#475569; text-transform:uppercase; letter-spacing:0.5px;">Encoded Content</span>
+            <button type="button" id="copyContentBtn" class="btn-tool-action" style="padding:4px 12px; font-size:12px; display:inline-flex; align-items:center; gap:4px; font-weight:600;">
+              <span>📋 Copy Content</span>
+            </button>
+          </div>
+          <div id="qrContentDisplay" style="background:#ffffff; border:1px solid #cbd5e1; border-radius:8px; padding:14px; font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; font-size:14px; color:#0f172a; word-break:break-all; max-height:180px; overflow-y:auto; line-height:1.5;"></div>
+        </div>
+
+        <!-- Security Notice & Confirmation for External URLs -->
+        <div id="urlConfirmationSection" style="display:none; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:14px 18px; margin-bottom:20px; text-align:left;">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="font-size:22px; line-height:1;">⚠️</span>
+            <div>
+              <div style="font-size:13px; font-weight:700; color:#92400e;">Security Notice: External Destination</div>
+              <p style="font-size:12px; color:#b45309; margin:4px 0 0 0; line-height:1.45;">
+                This QR code links to an external destination (<strong id="targetDomainSpan"></strong>). Click below to confirm and navigate safely in a new tab.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="success-screen__actions" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <!-- Open Link Button (displayed only for HTTP/HTTPS URLs) -->
+          <button type="button" id="openLinkBtn" class="btn btn--lg btn--danger" style="display:none; background:#22c55e; border-color:#22c55e; align-items:center; gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span id="openLinkBtnText">Open Link</span>
+          </button>
+          
+          <button type="button" id="restartBtn" class="btn btn--lg btn--secondary">Scan Another Image</button>
+        </div>
+
+        <div class="success-screen__meta" style="margin-top:22px;">
+          <span id="outputStatsBadge" class="badge-stat"><span>Verified with OpenCV cv2.QRCodeDetector</span></span>
+        </div>
+      </div>
+    </div>
+  
+    <section class="seo-tool-section" aria-label="About Scan to PDF / QR Scanner">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Scan to PDF / QR Scanner and How Does It Work?</h2>
+          <p>This Automatic QR Code Scanner detects and decodes QR codes embedded anywhere inside JPG or PNG photographs—even small or corner-placed codes—without requiring you to crop the image manually first. Copy the decoded text or open detected links with one click.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Automatic multi-scale detection locates QR codes anywhere in a full photo.</li><li>Decodes URLs, plain text, Wi-Fi payloads, and reference IDs cleanly.</li><li>Displays the extracted QR region preview alongside copy and open-link buttons.</li><li>Accepts standard JPG, JPEG, and PNG images.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> FastAPI Backend (QR Vision Engine)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: JPG, JPEG, PNG</span><span class="seo-format-badge">Output: Decoded QR Text / Link + Extracted Region Preview</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Reading QR codes from desktop screenshots, PDF exports, or product photos.</li><li>Decoding small corner QR codes on tickets, receipts, and posters.</li><li>Quickly extracting embedded links without picking up a mobile phone camera.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Scan to PDF / QR Scanner Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Select Photo or Image</strong>Upload a JPG or PNG image containing a QR code, or try the built-in sample QR image.</li><li><strong>Run Automatic Scan</strong>Click Scan QR Code to detect and decode the code without manual cropping.</li><li><strong>Inspect Extracted Region</strong>Review the detected QR region preview and decoded payload.</li><li><strong>Copy or Open Link</strong>Use Copy Content or Open Link to use the decoded result immediately.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Do I need to crop tightly around the QR code before uploading?</h3><p>No. The detection pipeline scans the whole image automatically, including small or corner QR codes.</p></div><div class="seo-faq-item"><h3>Which image formats work with this scanner?</h3><p>Upload JPG, JPEG, or PNG images.</p></div><div class="seo-faq-item"><h3>What if I want to convert photos into a PDF document instead?</h3><p>Use our JPG to PDF tool to combine JPG and PNG images into a multi-page PDF.</p></div><div class="seo-faq-item"><h3>What if I want to make a scanned PDF searchable?</h3><p>Use OCR PDF to recognize text inside scanned PDF documents.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="ocr-pdf.html"><span class="seo-related-card__title">OCR PDF</span><span class="seo-related-card__desc">Run Optical Character Recognition (OCR) on scanned PDFs to add selectable, searchable text layers.</span></a><a class="seo-related-card" href="jpg-to-pdf.html"><span class="seo-related-card__title">JPG to PDF</span><span class="seo-related-card__desc">Convert JPG, PNG, WebP, GIF, and BMP images into one PDF in your exact selection sequence.</span></a><a class="seo-related-card" href="pdf-to-jpg.html"><span class="seo-related-card__title">PDF to JPG</span><span class="seo-related-card__desc">Convert every PDF page to JPG images or extract embedded graphics locally in your browser at 150 DPI or 300 DPI.</span></a><a class="seo-related-card" href="crop-image.html"><span class="seo-related-card__title">Crop IMAGE</span><span class="seo-related-card__desc">Crop JPG, PNG, WebP, or GIF images using interactive visual handles, exact X/Y/Width/Height pixel boxes, or 1:1, 16:9, 4:3, and 3:4 presets.</span></a><a class="seo-related-card" href="upscale-image.html"><span class="seo-related-card__title">Upscale Image</span><span class="seo-related-card__desc">Enlarge images by 2x Ultra HD or 4x Super Res with Natural, Crisp, or Ultra edge sharpening.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  
+
+  
+
+  
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand" style="margin-bottom:24px;">
+      <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+      </a>
+      <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+        The premier open-access client-side PDF and image workbench. Built entirely with vanilla web standards and local browser-based libraries. Powered by local browser engines &amp; Python FastAPI processing. No subscriptions or sign-up.
+      </p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="sign-pdf.html">Sign PDF</a></li>
+          <li><a href="watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="compress-image.html">Compress IMAGE</a></li>
+          <li><a href="resize-image.html">Resize IMAGE</a></li>
+          <li><a href="crop-image.html">Crop IMAGE</a></li>
+          <li><a href="photo-editor.html">Photo Editor</a></li>
+          <li><a href="upscale-image.html">Upscale Image</a></li>
+          <li><a href="remove-background.html">Remove Background</a></li>
+          <li><a href="meme-generator.html">Meme Generator</a></li>
+          <li><a href="blur-face.html">Blur Face</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Convert Tools</h4>
+        <ul>
+          <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="powerpoint-to-pdf.html">PowerPoint to PDF</a></li>
+          <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="convert-to-jpg.html">Convert to JPG</a></li>
+          <li><a href="jpg-to-image.html">Convert from JPG</a></li>
+          <li><a href="html-to-image.html">HTML to Image</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Yashraj Images</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="pdf.html">PDF Hub</a></li>
+          <li><a href="img.html">Image Hub</a></li>
+          <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="copyright" style="font-size:13px; color:#a0aec0;">
+        &copy; 2026 Yashraj Images. Local Browser &amp; FastAPI Processing. All rights reserved.
+      </div>
+      <div style="font-size:13px; color:#a0aec0;">
+        Local Docker FastAPI &amp; Browser Suite &bull; Free &amp; Open
+      </div>
+    </div>
+  </div>
+</footer>
+  
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE = 'assets/sample/sample-qrcode.png';
+    let currentFile = null;
+    let fileName = 'sample-qrcode.png';
+    let decodedResult = null;
+    let selectedQrIndex = 0;
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeImgBtn = document.getElementById('changeImgBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const docInfoBadge = document.getElementById('docInfoBadge');
+    const imgDimensionsBadge = document.getElementById('imgDimensionsBadge');
+    const uploadedImagePreview = document.getElementById('uploadedImagePreview');
+    const qrErrorAlert = document.getElementById('qrErrorAlert');
+    const qrErrorAlertMsg = document.getElementById('qrErrorAlertMsg');
+
+    const qrThumbContainer = document.getElementById('qrThumbContainer');
+    const detectedQrThumbImg = document.getElementById('detectedQrThumbImg');
+    const multiQrSection = document.getElementById('multiQrSection');
+    const multiQrList = document.getElementById('multiQrList');
+    const qrTypeBadgeContainer = document.getElementById('qrTypeBadgeContainer');
+    const qrContentDisplay = document.getElementById('qrContentDisplay');
+    const copyContentBtn = document.getElementById('copyContentBtn');
+    const urlConfirmationSection = document.getElementById('urlConfirmationSection');
+    const targetDomainSpan = document.getElementById('targetDomainSpan');
+    const openLinkBtn = document.getElementById('openLinkBtn');
+    const openLinkBtnText = document.getElementById('openLinkBtnText');
+
+    function resetState() {
+      currentFile = null;
+      decodedResult = null;
+      selectedQrIndex = 0;
+      if (qrErrorAlert) qrErrorAlert.style.display = 'none';
+      if (qrThumbContainer) qrThumbContainer.style.display = 'none';
+      if (multiQrSection) multiQrSection.style.display = 'none';
+      if (urlConfirmationSection) urlConfirmationSection.style.display = 'none';
+      if (openLinkBtn) openLinkBtn.style.display = 'none';
+      workspaceView.classList.remove('active');
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    }
+
+    async function handleFile(fileOrUrl) {
+      if (qrErrorAlert) qrErrorAlert.style.display = 'none';
+      try {
+        if (typeof fileOrUrl === 'string') {
+          const res = await fetch(fileOrUrl);
+          const blob = await res.blob();
+          fileName = fileOrUrl.split('/').pop() || 'sample-qrcode.png';
+          currentFile = new File([blob], fileName, { type: blob.type || 'image/png' });
+        } else {
+          currentFile = fileOrUrl;
+          fileName = fileOrUrl.name || 'image.png';
+        }
+
+        // Validate image format
+        const ext = (fileName.split('.').pop() || '').toLowerCase();
+        if (!['jpg', 'jpeg', 'png', 'webp', 'bmp'].includes(ext)) {
+          showToast('Please upload a valid JPG, JPEG, or PNG photograph/image.', 'error');
+          return;
+        }
+
+        // Render image preview
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          uploadedImagePreview.src = e.target.result;
+          uploadedImagePreview.onload = function() {
+            const w = uploadedImagePreview.naturalWidth || 0;
+            const h = uploadedImagePreview.naturalHeight || 0;
+            if (imgDimensionsBadge) imgDimensionsBadge.textContent = w + ' × ' + h + ' px';
+            if (docInfoBadge) docInfoBadge.textContent = 'Image: ' + fileName + ' (' + PDFCore.formatBytes(currentFile.size) + ' • ' + w + ' × ' + h + 'px)';
+          };
+        };
+        reader.readAsDataURL(currentFile);
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+        showToast('Image loaded. Click Scan QR Code to detect automatically.', 'info');
+      } catch (err) {
+        showToast('Error loading image: ' + err.message, 'error');
+      }
+    }
+
+    selectBtn.onclick = () => fileInput.click();
+    document.getElementById('uploadDisk').onclick = () => fileInput.click();
+    trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+    fileInput.onchange = (e) => { if (e.target.files.length) handleFile(e.target.files[0]); };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    };
+
+    changeImgBtn.onclick = resetState;
+    restartBtn.onclick = resetState;
+
+    // Scan QR Code Action
+    processTaskBtn.onclick = async () => {
+      if (!currentFile) {
+        showToast('Please select an image first.', 'warning');
+        return;
+      }
+
+      if (qrErrorAlert) qrErrorAlert.style.display = 'none';
+      processingModal.classList.add('active');
+      const pBar = document.getElementById('processingProgressFill');
+      if (pBar) pBar.style.width = '35%';
+
+      try {
+        const fd = new FormData();
+        fd.append('file', currentFile, fileName);
+
+        if (pBar) pBar.style.width = '70%';
+
+        const response = await fetch('/api/pdf/scan-pdf', {
+          method: 'POST',
+          body: fd
+        });
+
+        const data = await response.json();
+        if (pBar) pBar.style.width = '100%';
+        processingModal.classList.remove('active');
+
+        if (!response.ok || !data.success) {
+          const errorMsg = data.message || 'No QR code detected in the uploaded image. Please ensure the photograph contains a visible, unblurred QR code and try again.';
+          if (qrErrorAlertMsg) qrErrorAlertMsg.textContent = errorMsg;
+          if (qrErrorAlert) qrErrorAlert.style.display = 'block';
+          showToast(errorMsg, 'error');
+          return;
+        }
+
+        // QR Code detected successfully!
+        decodedResult = data;
+        selectedQrIndex = 0;
+        renderSuccessScreen(data);
+      } catch (err) {
+        console.error('Scan error:', err);
+        processingModal.classList.remove('active');
+        const errTxt = err.message || 'Error communicating with server';
+        if (qrErrorAlertMsg) qrErrorAlertMsg.textContent = errTxt;
+        if (qrErrorAlert) qrErrorAlert.style.display = 'block';
+        showToast('Scan failed: ' + errTxt, 'error');
+      }
+    };
+
+    function displayActiveQrItem(item) {
+      if (!item) return;
+
+      // Display thumbnail if extracted
+      if (item.thumbnail) {
+        detectedQrThumbImg.src = item.thumbnail;
+        qrThumbContainer.style.display = 'flex';
+      } else {
+        qrThumbContainer.style.display = 'none';
+      }
+
+      // Display decoded content
+      qrContentDisplay.textContent = item.qr_data || '';
+
+      // Render Type Badge
+      let badgeHtml = '';
+      if (item.content_type === 'pdf') {
+        badgeHtml = '<div style="display:inline-flex; align-items:center; gap:6px; background:#fee2e2; color:#b91c1c; font-size:13px; font-weight:700; padding:5px 14px; border-radius:20px; border:1px solid #fecaca;">📄 PDF Document URL</div>';
+        openLinkBtnText.textContent = 'Open Linked PDF';
+      } else if (item.content_type === 'document') {
+        badgeHtml = '<div style="display:inline-flex; align-items:center; gap:6px; background:#e0f2fe; color:#0369a1; font-size:13px; font-weight:700; padding:5px 14px; border-radius:20px; border:1px solid #bae6fd;">📑 Document File URL</div>';
+        openLinkBtnText.textContent = 'Open Linked Document';
+      } else if (item.content_type === 'website') {
+        badgeHtml = '<div style="display:inline-flex; align-items:center; gap:6px; background:#dcfce7; color:#15803d; font-size:13px; font-weight:700; padding:5px 14px; border-radius:20px; border:1px solid #bbf7d0;">🌐 Website URL</div>';
+        openLinkBtnText.textContent = 'Open Website';
+      } else {
+        badgeHtml = '<div style="display:inline-flex; align-items:center; gap:6px; background:#f1f5f9; color:#475569; font-size:13px; font-weight:700; padding:5px 14px; border-radius:20px; border:1px solid #cbd5e1;">📝 Plain Text Content</div>';
+      }
+      qrTypeBadgeContainer.innerHTML = badgeHtml;
+
+      // Handle URL opening & confirmation
+      if (item.is_url && item.url) {
+        try {
+          const parsed = new URL(item.url);
+          targetDomainSpan.textContent = parsed.hostname;
+        } catch (_) {
+          targetDomainSpan.textContent = item.url;
+        }
+        urlConfirmationSection.style.display = 'block';
+        openLinkBtn.style.display = 'inline-flex';
+
+        openLinkBtn.onclick = function() {
+          const urlToOpen = item.url.trim();
+          // Strict HTTP/HTTPS validation before opening
+          if (!/^https?:\/\//i.test(urlToOpen)) {
+            showToast('Invalid or untrusted URL scheme. Only HTTP and HTTPS links can be opened.', 'error');
+            return;
+          }
+
+          // Open safely in a new tab without downloading
+          window.open(urlToOpen, '_blank', 'noopener,noreferrer');
+          showToast('Opening confirmed destination in new tab...', 'info');
+        };
+      } else {
+        urlConfirmationSection.style.display = 'none';
+        openLinkBtn.style.display = 'none';
+      }
+    }
+
+    function renderSuccessScreen(data) {
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      const allCodes = data.all_qr_codes || [{
+        qr_data: data.qr_data,
+        content_type: data.content_type,
+        type_label: data.type_label,
+        is_url: data.is_url,
+        url: data.url,
+        thumbnail: data.thumbnail
+      }];
+
+      // Multi-QR Code Selector
+      if (allCodes.length > 1) {
+        multiQrSection.style.display = 'block';
+        multiQrList.innerHTML = '';
+        allCodes.forEach(function(code, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-tool-action' + (idx === selectedQrIndex ? ' active' : '');
+          btn.style.cssText = 'padding:6px 12px; font-size:12px; font-weight:700; border-radius:8px;' + (idx === selectedQrIndex ? ' background:#e5322d; color:#ffffff; border-color:#e5322d;' : '');
+          btn.innerHTML = 'QR Code #' + (idx + 1) + ' (' + code.type_label + ')';
+          btn.onclick = function() {
+            selectedQrIndex = idx;
+            renderSuccessScreen(data);
+          };
+          multiQrList.appendChild(btn);
+        });
+      } else {
+        multiQrSection.style.display = 'none';
+      }
+
+      displayActiveQrItem(allCodes[selectedQrIndex] || allCodes[0]);
+
+      // Copy Content Button
+      copyContentBtn.onclick = function() {
+        const activeItem = allCodes[selectedQrIndex] || allCodes[0];
+        if (!activeItem || !activeItem.qr_data) return;
+        navigator.clipboard.writeText(activeItem.qr_data).then(() => {
+          showToast('Copied to clipboard!', 'success');
+        }).catch(() => {
+          showToast('Unable to copy to clipboard', 'warning');
+        });
+      };
+
+      showToast('QR code automatically detected and decoded!', 'success');
+    }
+  </script>
+</body>
+</html>

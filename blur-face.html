@@ -1,0 +1,944 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blur Face &amp; Censor Photos Free | Manual Selection Blur | Yashraj Images</title>
+  <meta name="description" content="Protect privacy in photos by drawing manual rectangular boxes and applying Gaussian Blur, Pixelate Mosaic, or Black Box locally in browser.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/blur-face.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Blur Face &amp; Censor Photos Free | Manual Selection Blur | Yashraj Images">
+  <meta property="og:description" content="Protect privacy in photos by drawing manual rectangular boxes and applying Gaussian Blur, Pixelate Mosaic, or Black Box locally in browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/blur-face.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blur Face &amp; Censor Photos Free | Manual Selection Blur | Yashraj Images">
+  <meta name="twitter:description" content="Protect privacy in photos by drawing manual rectangular boxes and applying Gaussian Blur, Pixelate Mosaic, or Black Box locally in browser.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Blur Face - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/blur-face.html",
+      "description": "Protect privacy in photos by drawing manual rectangular boxes and applying Gaussian Blur, Pixelate Mosaic, or Black Box locally in browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image Tools",
+          "item": "http://localhost:8000/img.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Blur Face"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Blur Face send my unblurred photo to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All rectangular masking and blurring happen locally inside your browser using ImageCore Canvas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose between smooth blur, mosaic pixelation, and solid black?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Switch freely between Gaussian Blur, Pixelate Mosaic, and Black Box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I draw multiple boxes on one photo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Drag as many selection boxes as needed, or click Clear All to start over."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you also have a permanent redaction tool for PDF documents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, use Redact PDF to permanently black out sensitive text and regions in PDFs."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo (Pure Logo, No Redundant Text) & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab " style="">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab ">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab active-img">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html" class="">Merge PDF</a></li>
+      <li><a href="split-pdf.html" class="">Split PDF</a></li>
+      <li><a href="compress-pdf.html" class="">Compress PDF</a></li>
+      <li><a href="compress-image.html" class="">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html" class="">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges (No Login/Signup/Pricing) -->
+    <div class="header-badge-group">
+      <span class="badge-offline-pill">Secure Server Processing</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="img.html">Image Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Blur Face</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title">Blur Face</h1>
+        <h2 class="tool__header__subtitle">Easily blur faces or sensitive areas on photos to protect privacy.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box">
+        <input type="file" id="fileInput" accept="image/*" style="display:none;" multiple>
+        <button id="selectBtn" class="uploader__btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select images</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop images here</div>
+        <button id="trySampleBtn" class="sample-try-btn">Try with a sample image</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea">
+        <div class="workspace-top-bar">
+          <button id="changeImgBtn" class="btn-tool-action">
+            <span>&larr;</span> Change image
+          </button>
+          <span id="imgDimensionsBadge" style="font-size:12px; font-weight:600; color:#555; padding:4px 10px; background:#f0f2f5; border-radius:4px;"></span>
+          <div class="zoom-controls">
+            <button id="zoomOutBtn" class="btn-tool-action" title="Zoom out">-</button>
+            <span id="zoomLevelDisplay">100%</span>
+            <button id="zoomInBtn" class="btn-tool-action" title="Zoom in">+</button>
+            <button id="zoomFitBtn" class="btn-tool-action" title="Fit to screen">Fit</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="mainCanvas" style="cursor:crosshair; touch-action:none;"></canvas>
+          <canvas id="previewCanvas" style="display:none;"></canvas>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header">
+          <h2>Blur Face</h2>
+          <p>Manual selection only — drag boxes on the image</p>
+        </div>
+        <div class="sidebar-content">
+          <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; font-size:12px; color:#1e40af; line-height:1.45; margin-bottom:14px;">
+            <strong>How to use:</strong> Drag on the image to draw a blur box. Click any box to move it, drag corners to resize, or delete individual boxes below.
+          </div>
+
+          <div class="option-group">
+            <label>Blur Mode</label>
+            <div class="option-tabs" id="blurModeTabs">
+              <button type="button" class="option-tab active" data-mode="blur">Gaussian Blur</button>
+              <button type="button" class="option-tab" data-mode="pixelate">Pixelate Mosaic</button>
+              <button type="button" class="option-tab" data-mode="blackbox">Black Box</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label for="blurRange" style="display:flex; justify-content:space-between;">
+              <span>Blur Intensity</span>
+              <span id="blurRangeVal">14 px</span>
+            </label>
+            <input type="range" id="blurRange" min="2" max="40" value="14" style="width:100%;">
+          </div>
+
+          <div class="option-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label style="margin:0;">Selection Boxes (<span id="boxCountLabel">0</span>)</label>
+              <button id="clearBoxesBtn" type="button" class="btn-tool-action" style="padding:3px 8px; font-size:11px; color:#dc2626; border-color:#fecaca; background:#fef2f2;">Clear All</button>
+            </div>
+            <div id="boxListEl" style="max-height:140px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; font-size:12px; color:#64748b;">
+              <span>No boxes selected yet — drag on the photo.</span>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" type="button" class="btn-process">
+            <span>Apply &amp; Download</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    
+  <div id="processingModal" class="processing-modal">
+    <div class="processing-modal__content">
+      <div class="processing-modal__spinner"></div>
+      <h3 id="processingTitle">Processing your files...</h3>
+      <h3 id="procTitle" style="display:none;"></h3>
+      <p id="processingSubtitle">Please wait while our secure server processes your image.</p>
+      <div class="processing-progress-bar">
+        <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+      </div>
+      <div id="procBar" style="display:none;"></div>
+      <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+    </div>
+  </div>
+  
+
+    <!-- State 4: Success Screen -->
+    
+  <div id="successScreen" class="success-screen">
+    <div class="success-screen__card" style="max-width:580px; margin:0 auto; padding:32px 24px; background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.08); text-align:center;">
+      <div class="success-screen__check" style="width:60px; height:60px; line-height:60px; font-size:30px; border-radius:50%; background:#22c55e; color:#fff; margin:0 auto 16px;">✓</div>
+      <h2 style="font-size:22px; font-weight:700; color:#1e293b; margin-bottom:6px;">Censored Image Successfully Ready!</h2>
+      <p id="successMessage" style="font-size:14px; color:#64748b; margin-bottom:20px;">Your processed image is ready for download. Processed 100% locally in your browser.</p>
+      
+      <!-- Actual Processed Image Preview -->
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:20px; display:flex; flex-direction:column; align-items:center;">
+        <div style="max-height:260px; max-width:100%; overflow:hidden; border-radius:6px; display:flex; align-items:center; justify-content:center; background:#ffffff; border:1px solid #e2e8f0; width:100%;">
+          <img id="processedImagePreview" src="" alt="Processed Image Preview" style="max-height:250px; max-width:100%; object-fit:contain; display:block;">
+        </div>
+        <div id="processedImageMeta" style="margin-top:10px; font-size:13px; font-weight:600; color:#1e293b; word-break:break-all;">-</div>
+      </div>
+
+      <!-- Metrics Card Grid -->
+      <div id="imageResultsGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:20px; text-align:center;">
+        <div>
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Original Size</div>
+          <div id="resOrigSize" style="font-size:15px; font-weight:700; color:#334155; margin-top:4px;">-</div>
+        </div>
+        <div style="border-left:1px solid #e2e8f0; border-right:1px solid #e2e8f0;">
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Output Size</div>
+          <div id="resOutputSize" style="font-size:15px; font-weight:700; color:#22c55e; margin-top:4px;">-</div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Dimensions</div>
+          <div id="resDimensions" style="font-size:15px; font-weight:700; color:#2563eb; margin-top:4px;">-</div>
+        </div>
+      </div>
+
+      <div class="success-screen__actions" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a id="downloadResultBtn" href="#" download="processed_image.jpg" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e; font-weight:600; padding:12px 28px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Processed Image
+        </a>
+        <button id="restartBtn" class="btn btn--lg btn--secondary" style="padding:12px 20px; font-weight:600;">Process Another</button>
+      </div>
+      <div class="success-screen__meta" style="margin-top:16px;">
+        <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Processed 100% locally in browser</span></span>
+      </div>
+    </div>
+  </div>
+  
+    <section class="seo-tool-section" aria-label="About Blur Face">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Blur Face and How Does It Work?</h2>
+          <p>Blur Face lets you anonymize faces, license plates, house numbers, or sensitive badges in photos by dragging manual rectangular selection boxes directly on your image. Choose Gaussian Blur, Pixelate Mosaic, or Black Box, adjust blur intensity, and download locally.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Full manual control: click and drag exact rectangular boxes over any region.</li><li>Three censor styles: Gaussian Blur, Pixelate Mosaic, and solid Black Box.</li><li>Adjustable Blur Intensity slider with live preview and Clear All reset.</li><li>100% browser-local processing—sensitive photos never leave your device.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> Local Browser (ImageCore Canvas — Manual Selection)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: JPG, PNG, WebP, GIF, BMP</span><span class="seo-format-badge">Output: PNG / JPG</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Blurring bystanders&#x27; faces or vehicle license plates before posting street photos.</li><li>Hiding personal IDs, addresses, or account numbers in support screenshots.</li><li>Censoring names inside classroom or workplace photos.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Blur Face Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Upload Photo</strong>Select or drop the photo containing faces, license plates, or private details.</li><li><strong>Draw Selection Boxes</strong>Click and drag rectangular boxes manually over every region you want to hide.</li><li><strong>Pick Censor Style &amp; Intensity</strong>Choose Gaussian Blur, Pixelate Mosaic, or Black Box and tune intensity.</li><li><strong>Apply &amp; Download</strong>Click Apply &amp; Download to save the censored image locally.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Does Blur Face send my unblurred photo to a server?</h3><p>No. All rectangular masking and blurring happen locally inside your browser using ImageCore Canvas.</p></div><div class="seo-faq-item"><h3>Can I choose between smooth blur, mosaic pixelation, and solid black?</h3><p>Yes. Switch freely between Gaussian Blur, Pixelate Mosaic, and Black Box.</p></div><div class="seo-faq-item"><h3>Can I draw multiple boxes on one photo?</h3><p>Yes. Drag as many selection boxes as needed, or click Clear All to start over.</p></div><div class="seo-faq-item"><h3>Do you also have a permanent redaction tool for PDF documents?</h3><p>Yes, use Redact PDF to permanently black out sensitive text and regions in PDFs.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="redact-pdf.html"><span class="seo-related-card__title">Redact PDF</span><span class="seo-related-card__desc">Permanently scrub confidential text, names, numbers, or rectangular regions from PDFs with Manual Redaction or Automatic phrase search.</span></a><a class="seo-related-card" href="crop-image.html"><span class="seo-related-card__title">Crop IMAGE</span><span class="seo-related-card__desc">Crop JPG, PNG, WebP, or GIF images using interactive visual handles, exact X/Y/Width/Height pixel boxes, or 1:1, 16:9, 4:3, and 3:4 presets.</span></a><a class="seo-related-card" href="photo-editor.html"><span class="seo-related-card__title">Photo Editor</span><span class="seo-related-card__desc">Edit photos online with preset filters (Vintage, B&amp;W, Sepia, Vibrant), Brightness/Contrast/Saturation sliders, frames, and stickers.</span></a><a class="seo-related-card" href="watermark-image.html"><span class="seo-related-card__title">Watermark IMAGE</span><span class="seo-related-card__desc">Add custom text watermarks (4 fonts, size, opacity) or upload a brand logo stamp onto your photos with flexible positioning.</span></a><a class="seo-related-card" href="compress-image.html"><span class="seo-related-card__title">Compress IMAGE</span><span class="seo-related-card__desc">Compress JPG, PNG, WebP, GIF, and SVG images directly inside your browser with Recommended, Less, More, or manual quality presets.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand" style="margin-bottom:24px;">
+      <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+      </a>
+      <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+        The premier open-access PDF and image workbench. Built with secure server-side processing for PDF tools and fast browser tools for image workflows. No subscriptions, no registration, and secure handling of your files.
+      </p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="sign-pdf.html">Sign PDF</a></li>
+          <li><a href="watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="compress-image.html">Compress IMAGE</a></li>
+          <li><a href="resize-image.html">Resize IMAGE</a></li>
+          <li><a href="crop-image.html">Crop IMAGE</a></li>
+          <li><a href="photo-editor.html">Photo Editor</a></li>
+          <li><a href="upscale-image.html">Upscale Image</a></li>
+          <li><a href="remove-background.html">Remove Background</a></li>
+          <li><a href="meme-generator.html">Meme Generator</a></li>
+          <li><a href="blur-face.html">Blur Face</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Convert Tools</h4>
+        <ul>
+          <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="powerpoint-to-pdf.html">PowerPoint to PDF</a></li>
+          <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="convert-to-jpg.html">Convert to JPG</a></li>
+          <li><a href="jpg-to-image.html">Convert from JPG</a></li>
+          <li><a href="html-to-image.html">HTML to Image</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Yashraj Images</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="pdf.html">PDF Hub</a></li>
+          <li><a href="img.html">Image Hub</a></li>
+          <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="copyright" style="font-size:13px; color:#a0aec0;">
+        &copy; 2026 Yashraj Images. Secure Server-Side Processing. All rights reserved.
+      </div>
+      <div style="font-size:13px; color:#a0aec0;">
+        Secure Server Uploads &bull; Fast Processing &bull; Free &amp; Open
+      </div>
+    </div>
+  </div>
+</footer>
+  
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script src="assets/js/image-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE = 'assets/img/sample/landscape.svg';
+
+    let currentImage = null;
+    let originalSize = 0;
+    let originalFileName = 'image.png';
+    let currentBlob = null;
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const mainCanvas = document.getElementById('mainCanvas');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeImgBtn = document.getElementById('changeImgBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const imgDimensionsBadge = document.getElementById('imgDimensionsBadge');
+    const blurRange = document.getElementById('blurRange');
+    const blurRangeVal = document.getElementById('blurRangeVal');
+    const clearBoxesBtn = document.getElementById('clearBoxesBtn');
+    const boxCountLabel = document.getElementById('boxCountLabel');
+    const boxListEl = document.getElementById('boxListEl');
+
+    let activeBlobUrl = null;
+    let zoomScale = 1;
+    let blurMode = 'blur'; // 'blur' | 'pixelate' | 'blackbox'
+    let boxes = []; // {x, y, w, h} in image coordinates
+    let selectedIdx = -1;
+
+    // Interaction state: 'none' | 'draw' | 'move' | 'resize'
+    let dragMode = 'none';
+    let resizeHandle = '';
+    let dragStart = { x: 0, y: 0 };
+    let origBox = null;
+    let drawCurrent = { x: 0, y: 0 };
+
+    function applyZoom(newZoom) {
+      zoomScale = Math.max(0.25, Math.min(3, newZoom));
+      mainCanvas.style.transform = `scale(${zoomScale})`;
+      mainCanvas.style.transformOrigin = 'center center';
+      const disp = document.getElementById('zoomLevelDisplay');
+      if (disp) disp.textContent = Math.round(zoomScale * 100) + '%';
+    }
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomFitBtn = document.getElementById('zoomFitBtn');
+    if (zoomOutBtn) zoomOutBtn.onclick = () => applyZoom(zoomScale - 0.15);
+    if (zoomInBtn) zoomInBtn.onclick = () => applyZoom(zoomScale + 0.15);
+    if (zoomFitBtn) zoomFitBtn.onclick = () => applyZoom(1);
+
+    document.querySelectorAll('#blurModeTabs .option-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#blurModeTabs .option-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        blurMode = btn.dataset.mode || 'blur';
+        redrawCanvas(true);
+      });
+    });
+
+    blurRange.addEventListener('input', () => {
+      blurRangeVal.textContent = blurRange.value + ' px';
+      redrawCanvas(true);
+    });
+
+    function applyEffectToRegion(ctx, srcImg, box) {
+      const rx = Math.max(0, Math.round(box.x));
+      const ry = Math.max(0, Math.round(box.y));
+      const rw = Math.min(ctx.canvas.width - rx, Math.round(box.w));
+      const rh = Math.min(ctx.canvas.height - ry, Math.round(box.h));
+      if (rw < 2 || rh < 2) return;
+
+      const intensity = Math.max(2, parseInt(blurRange.value || '14', 10));
+      if (blurMode === 'blackbox') {
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(rx, ry, rw, rh);
+      } else if (blurMode === 'pixelate') {
+        const block = Math.max(4, Math.round(Math.max(4, intensity * 0.8)));
+        const tmp = document.createElement('canvas');
+        tmp.width = Math.max(1, Math.floor(rw / block));
+        tmp.height = Math.max(1, Math.floor(rh / block));
+        const tctx = tmp.getContext('2d');
+        tctx.drawImage(srcImg, rx, ry, rw, rh, 0, 0, tmp.width, tmp.height);
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(tmp, 0, 0, tmp.width, tmp.height, rx, ry, rw, rh);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(rx, ry, rw, rh);
+        ctx.clip();
+        ctx.filter = `blur(${intensity}px)`;
+        ctx.drawImage(srcImg, 0, 0, ctx.canvas.width, ctx.canvas.height);
+        ctx.restore();
+      }
+    }
+
+    function getHandleSize() {
+      return Math.max(8, Math.round(Math.max(mainCanvas.width, mainCanvas.height) / 90));
+    }
+
+    function getBoxHandles(box) {
+      return {
+        nw: { x: box.x, y: box.y },
+        ne: { x: box.x + box.w, y: box.y },
+        sw: { x: box.x, y: box.y + box.h },
+        se: { x: box.x + box.w, y: box.y + box.h },
+      };
+    }
+
+    function redrawCanvas(showHandles = true, targetCanvas = mainCanvas) {
+      if (!currentImage) return;
+      const ctx = targetCanvas.getContext('2d');
+      targetCanvas.width = currentImage.width;
+      targetCanvas.height = currentImage.height;
+      ctx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+      ctx.drawImage(currentImage.element, 0, 0, targetCanvas.width, targetCanvas.height);
+
+      boxes.forEach(box => applyEffectToRegion(ctx, currentImage.element, box));
+
+      if (!showHandles) return;
+
+      const lineW = Math.max(2, targetCanvas.width / 320);
+      const hs = getHandleSize();
+      boxes.forEach((box, idx) => {
+        const isSel = idx === selectedIdx;
+        ctx.save();
+        ctx.strokeStyle = isSel ? '#f59e0b' : '#4f46e5';
+        ctx.lineWidth = lineW;
+        ctx.strokeRect(box.x, box.y, box.w, box.h);
+
+        if (isSel) {
+          const handles = getBoxHandles(box);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#f59e0b';
+          Object.values(handles).forEach(pt => {
+            ctx.fillRect(pt.x - hs / 2, pt.y - hs / 2, hs, hs);
+            ctx.strokeRect(pt.x - hs / 2, pt.y - hs / 2, hs, hs);
+          });
+        }
+        ctx.restore();
+      });
+
+      if (dragMode === 'draw') {
+        const x = Math.min(dragStart.x, drawCurrent.x);
+        const y = Math.min(dragStart.y, drawCurrent.y);
+        const w = Math.abs(drawCurrent.x - dragStart.x);
+        const h = Math.abs(drawCurrent.y - dragStart.y);
+        ctx.save();
+        ctx.strokeStyle = '#4f46e5';
+        ctx.lineWidth = lineW;
+        ctx.setLineDash([lineW * 3, lineW * 2]);
+        ctx.strokeRect(x, y, w, h);
+        ctx.restore();
+      }
+    }
+
+    function renderBoxList() {
+      boxCountLabel.textContent = String(boxes.length);
+      boxListEl.innerHTML = '';
+      if (!boxes.length) {
+        boxListEl.innerHTML = '<span>No boxes selected yet — drag on the photo.</span>';
+        return;
+      }
+      boxes.forEach((b, idx) => {
+        const row = document.createElement('div');
+        const active = idx === selectedIdx;
+        row.style.cssText = `display:flex; align-items:center; justify-content:space-between; padding:6px 8px; border-radius:6px; border:1px solid ${active ? '#f59e0b' : '#e2e8f0'}; background:${active ? '#fffbeb' : '#f8fafc'}; cursor:pointer;`;
+        const lbl = document.createElement('span');
+        lbl.textContent = `#${idx + 1}: ${Math.round(b.w)}×${Math.round(b.h)} px`;
+        lbl.style.color = '#1e293b';
+        lbl.onclick = () => { selectedIdx = idx; renderBoxList(); redrawCanvas(true); };
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Delete';
+        delBtn.style.cssText = 'border:none; background:#fee2e2; color:#dc2626; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px; cursor:pointer;';
+        delBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          boxes.splice(idx, 1);
+          if (selectedIdx === idx) selectedIdx = -1;
+          else if (selectedIdx > idx) selectedIdx--;
+          renderBoxList();
+          redrawCanvas(true);
+        };
+        row.appendChild(lbl);
+        row.appendChild(delBtn);
+        boxListEl.appendChild(row);
+      });
+    }
+
+    function getCanvasPoint(e) {
+      const rect = mainCanvas.getBoundingClientRect();
+      const sx = mainCanvas.width / Math.max(1, rect.width);
+      const sy = mainCanvas.height / Math.max(1, rect.height);
+      return {
+        x: Math.max(0, Math.min(mainCanvas.width, (e.clientX - rect.left) * sx)),
+        y: Math.max(0, Math.min(mainCanvas.height, (e.clientY - rect.top) * sy)),
+      };
+    }
+
+    mainCanvas.addEventListener('pointerdown', (e) => {
+      if (!currentImage) return;
+      mainCanvas.setPointerCapture(e.pointerId);
+      const pt = getCanvasPoint(e);
+      const tol = Math.max(10, getHandleSize() * 1.4);
+
+      // 1. Check corner resize handles of selected box
+      if (selectedIdx >= 0 && boxes[selectedIdx]) {
+        const handles = getBoxHandles(boxes[selectedIdx]);
+        for (const [key, hpt] of Object.entries(handles)) {
+          if (Math.abs(pt.x - hpt.x) <= tol && Math.abs(pt.y - hpt.y) <= tol) {
+            dragMode = 'resize';
+            resizeHandle = key;
+            dragStart = pt;
+            origBox = { ...boxes[selectedIdx] };
+            return;
+          }
+        }
+      }
+
+      // 2. Check clicking inside an existing box to select + move it
+      for (let i = boxes.length - 1; i >= 0; i--) {
+        const b = boxes[i];
+        if (pt.x >= b.x && pt.x <= b.x + b.w && pt.y >= b.y && pt.y <= b.y + b.h) {
+          selectedIdx = i;
+          dragMode = 'move';
+          dragStart = pt;
+          origBox = { ...b };
+          renderBoxList();
+          redrawCanvas(true);
+          return;
+        }
+      }
+
+      // 3. Otherwise start drawing a brand-new manual box
+      selectedIdx = -1;
+      dragMode = 'draw';
+      dragStart = pt;
+      drawCurrent = pt;
+      renderBoxList();
+      redrawCanvas(true);
+    });
+
+    mainCanvas.addEventListener('pointermove', (e) => {
+      if (dragMode === 'none' || !currentImage) return;
+      const pt = getCanvasPoint(e);
+      const cw = mainCanvas.width;
+      const ch = mainCanvas.height;
+
+      if (dragMode === 'move' && selectedIdx >= 0 && origBox) {
+        const dx = pt.x - dragStart.x;
+        const dy = pt.y - dragStart.y;
+        boxes[selectedIdx].x = Math.max(0, Math.min(cw - origBox.w, origBox.x + dx));
+        boxes[selectedIdx].y = Math.max(0, Math.min(ch - origBox.h, origBox.y + dy));
+        redrawCanvas(true);
+      } else if (dragMode === 'resize' && selectedIdx >= 0 && origBox) {
+        const minSize = 10;
+        let x1 = origBox.x, y1 = origBox.y, x2 = origBox.x + origBox.w, y2 = origBox.y + origBox.h;
+        if (resizeHandle.includes('w')) x1 = Math.max(0, Math.min(x2 - minSize, pt.x));
+        if (resizeHandle.includes('e')) x2 = Math.min(cw, Math.max(x1 + minSize, pt.x));
+        if (resizeHandle.includes('n')) y1 = Math.max(0, Math.min(y2 - minSize, pt.y));
+        if (resizeHandle.includes('s')) y2 = Math.min(ch, Math.max(y1 + minSize, pt.y));
+        boxes[selectedIdx] = { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+        redrawCanvas(true);
+      } else if (dragMode === 'draw') {
+        drawCurrent = pt;
+        redrawCanvas(true);
+      }
+    });
+
+    function finishPointer() {
+      if (dragMode === 'draw') {
+        const x = Math.min(dragStart.x, drawCurrent.x);
+        const y = Math.min(dragStart.y, drawCurrent.y);
+        const w = Math.abs(drawCurrent.x - dragStart.x);
+        const h = Math.abs(drawCurrent.y - dragStart.y);
+        if (w >= 6 && h >= 6) {
+          boxes.push({ x, y, w, h });
+          selectedIdx = boxes.length - 1;
+        }
+      }
+      dragMode = 'none';
+      origBox = null;
+      renderBoxList();
+      redrawCanvas(true);
+    }
+
+    mainCanvas.addEventListener('pointerup', finishPointer);
+    mainCanvas.addEventListener('pointercancel', finishPointer);
+
+    clearBoxesBtn.addEventListener('click', () => {
+      boxes = [];
+      selectedIdx = -1;
+      renderBoxList();
+      redrawCanvas(true);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Delete' || e.key === 'Backspace') && selectedIdx >= 0) {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        boxes.splice(selectedIdx, 1);
+        selectedIdx = -1;
+        renderBoxList();
+        redrawCanvas(true);
+      }
+    });
+
+    function completeTask(blob, outFileName, statsHtml) {
+      if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+      activeBlobUrl = URL.createObjectURL(blob);
+
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      const previewImg = document.getElementById('processedImagePreview');
+      if (previewImg) previewImg.src = activeBlobUrl;
+      const metaName = document.getElementById('processedImageMeta');
+      if (metaName) metaName.textContent = outFileName;
+      const elOrig = document.getElementById('resOrigSize');
+      const elComp = document.getElementById('resOutputSize');
+      const elDims = document.getElementById('resDimensions');
+      if (elOrig) elOrig.textContent = ImageCore.formatBytes(originalSize);
+      if (elComp) elComp.textContent = ImageCore.formatBytes(blob.size);
+      if (elDims) elDims.textContent = (currentImage ? `${currentImage.width} × ${currentImage.height} px` : '-');
+      if (statsHtml) {
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = statsHtml;
+      }
+
+      downloadResultBtn.href = activeBlobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => showToast('Download started: ' + outFileName, 'success');
+    }
+
+    async function handleFile(fileOrUrl) {
+      try {
+        let loaded;
+        if (typeof fileOrUrl === 'string') {
+          const resp = await fetch(fileOrUrl);
+          currentBlob = await resp.blob();
+          loaded = await ImageCore.loadImage(currentBlob);
+          originalSize = currentBlob.size || 12000;
+          originalFileName = fileOrUrl.split('/').pop() || 'sample.png';
+        } else {
+          currentBlob = fileOrUrl;
+          originalSize = fileOrUrl.size || 12000;
+          originalFileName = fileOrUrl.name || 'image.png';
+          loaded = await ImageCore.loadImage(fileOrUrl);
+        }
+        currentImage = loaded;
+        boxes = [];
+        selectedIdx = -1;
+
+        if (imgDimensionsBadge) {
+          imgDimensionsBadge.textContent = loaded.width + ' × ' + loaded.height + ' px';
+        }
+
+        renderBoxList();
+        redrawCanvas(true);
+        applyZoom(1);
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+        showToast('Image loaded — drag to draw blur boxes', 'success');
+      } catch (err) {
+        showToast('Could not load image: ' + err.message, 'error');
+      }
+    }
+
+    window.onImageSelected = handleFile;
+    selectBtn.onclick = () => fileInput.click();
+    document.getElementById('uploadDisk').onclick = () => fileInput.click();
+    trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) handleFile(e.target.files[0]);
+      fileInput.value = '';
+    };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    };
+
+    changeImgBtn.onclick = () => {
+      fileInput.value = '';
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    restartBtn.onclick = () => {
+      fileInput.value = '';
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    processTaskBtn.onclick = async () => {
+      if (!currentImage) return;
+      if (!boxes.length) {
+        showToast('Drag at least one rectangular box on the image before applying blur.', 'error');
+        return;
+      }
+      processingModal.classList.add('active');
+      const procBar = document.getElementById('processingProgressFill') || document.getElementById('procBar');
+      const procPct = document.getElementById('processingPercentText');
+      if (procBar) procBar.style.width = '50%';
+      if (procPct) procPct.textContent = '50%';
+
+      try {
+        // Render final border-free image cleanly onto offscreen full-res canvas
+        const outCanvas = document.createElement('canvas');
+        redrawCanvas(false, outCanvas);
+        const stem = (originalFileName || 'image').replace(/\.[^/.]+$/, '');
+        const blob = await new Promise(res => outCanvas.toBlob(res, 'image/png'));
+        if (procBar) procBar.style.width = '100%';
+        if (procPct) procPct.textContent = '100%';
+        completeTask(
+          blob,
+          `blurred_${stem}.png`,
+          `<span>${boxes.length} Region${boxes.length === 1 ? '' : 's'} Blurred Locally</span>`
+        );
+      } catch (err) {
+        console.error('Blur error:', err);
+        processingModal.classList.remove('active');
+        showToast('Processing error: ' + err.message, 'error');
+      }
+    };
+  </script>
+</body>
+</html>

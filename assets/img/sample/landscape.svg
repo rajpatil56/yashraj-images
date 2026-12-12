@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a86ff"/>
+      <stop offset="60%" stop-color="#8338ec"/>
+      <stop offset="100%" stop-color="#ff006e"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffbe0b"/>
+      <stop offset="100%" stop-color="#fb5607"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="400" cy="300" r="110" fill="url(#sun)"/>
+  <!-- Mountains -->
+  <polygon points="0,600 200,320 420,600" fill="#240046" opacity="0.9"/>
+  <polygon points="260,600 520,270 780,600" fill="#3c096c" opacity="0.85"/>
+  <polygon points="500,600 680,360 800,520 800,600" fill="#5a189a" opacity="0.8"/>
+  <polygon points="0,600 150,440 350,600" fill="#10002b"/>
+  <!-- Water / Grid reflection -->
+  <rect x="0" y="480" width="800" height="120" fill="#10002b" opacity="0.95"/>
+  <ellipse cx="400" cy="500" rx="140" ry="8" fill="#fb5607" opacity="0.6"/>
+  <ellipse cx="400" cy="520" rx="100" ry="5" fill="#ffbe0b" opacity="0.5"/>
+  <text x="400" y="580" font-family="'Segoe UI', sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="4">IMAGELOVER DEMO PHOTOGRAPHY</text>
+</svg>

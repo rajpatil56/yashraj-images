@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare PDF Files Online Free | Side-by-Side &amp; Diff Report | Yashraj Images</title>
+  <meta name="description" content="Compare two PDF document versions side by side or generate an automated diff report highlighting additions, deletions, and changes.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    .compare-grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    @media (max-width: 860px) {
+      .compare-grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    .compare-column {
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .compare-col-header {
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-col-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .compare-pages-scroll {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-height: 720px;
+      overflow-y: auto;
+      background: #f1f5f9;
+    }
+    .compare-page-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .compare-page-item canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+    }
+    .compare-page-label {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .compare-empty-slot {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .compare-empty-slot:hover {
+      border-color: #e5322d;
+      background: #fff5f5;
+    }
+    .compare-slot-box {
+      border: 2px dashed #dcdfe6;
+      border-radius: 10px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.2s;
+    }
+    .compare-slot-box:hover {
+      border-color: #e5322d;
+      background: #fff9f9;
+    }
+  </style>
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/compare-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Compare PDF Files Online Free | Side-by-Side &amp; Diff Report | Yashraj Images">
+  <meta property="og:description" content="Compare two PDF document versions side by side or generate an automated diff report highlighting additions, deletions, and changes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/compare-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare PDF Files Online Free | Side-by-Side &amp; Diff Report | Yashraj Images">
+  <meta name="twitter:description" content="Compare two PDF document versions side by side or generate an automated diff report highlighting additions, deletions, and changes.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Compare PDF - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/compare-pdf.html",
+      "description": "Compare two PDF document versions side by side or generate an automated diff report highlighting additions, deletions, and changes.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Compare PDF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many PDFs do I upload for Compare PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload exactly two PDF files—the baseline version and the revised version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Diff Report show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It compiles detected textual/page differences and match statistics into a clean downloadable report."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if one PDF is scanned without selectable text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run OCR PDF on the scanned copy first so text comparison works accurately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit or sign the approved version right after?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, use Edit PDF or Sign PDF once you confirm the final draft."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab ">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab ">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html">Merge PDF</a></li>
+      <li><a href="split-pdf.html">Split PDF</a></li>
+      <li><a href="compress-pdf.html">Compress PDF</a></li>
+      <li><a href="compress-image.html">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html">Photo Editor</a></li>
+      
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="header-badge-group">
+      <span class="badge-offline-pill" style="background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9;">FastAPI Backend Engine</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Compare PDF</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">Compare PDF</h1>
+        <h2 class="tool__header__subtitle">Compare two PDF files and view differences, additions, and deletions side by side.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d; max-width:680px; width:100%; padding:30px 24px;">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" style="display:none;" multiple>
+        <input type="file" id="fileInput1" accept=".pdf,application/pdf" style="display:none;">
+        <input type="file" id="fileInput2" accept=".pdf,application/pdf" style="display:none;">
+
+        <div style="display:flex; gap:16px; width:100%; justify-content:center; flex-wrap:wrap; margin-bottom:16px;">
+          <div id="slotBox1" class="compare-slot-box" style="flex:1; min-width:220px;">
+            <div style="font-size:24px; color:#e5322d; margin-bottom:6px;">📄</div>
+            <div style="font-weight:700; color:#1e293b; font-size:14px;" id="slot1Title">Document 1 (Original)</div>
+            <div style="font-size:12px; color:#64748b; margin-top:4px;" id="slot1Subtitle">Click to select first PDF</div>
+          </div>
+
+          <div id="slotBox2" class="compare-slot-box" style="flex:1; min-width:220px;">
+            <div style="font-size:24px; color:#e5322d; margin-bottom:6px;">📄</div>
+            <div style="font-weight:700; color:#1e293b; font-size:14px;" id="slot2Title">Document 2 (Modified)</div>
+            <div style="font-size:12px; color:#64748b; margin-top:4px;" id="slot2Subtitle">Click to select second PDF</div>
+          </div>
+        </div>
+
+        <button id="selectBtn" class="uploader__btn btn-pdf" style="margin: 0 auto;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select 2 PDF files</span>
+        </button>
+
+        <div class="uploader__droptxt" style="margin-top:14px;">or drop 2 PDF files here</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d); margin-top:10px;">Try with sample PDF documents</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5;">
+        <div class="workspace-top-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changeFilesBtn" class="btn-tool-action">
+              <span>&larr;</span> Change Files
+            </button>
+            <button id="swapDocsBtn" class="btn-tool-action" title="Swap Document 1 and Document 2">
+              ⇄ Swap Documents
+            </button>
+          </div>
+          <div id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#ffffff; border:1px solid #dcdfe6; border-radius:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+            Side-by-Side Comparison
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="changeDoc1Btn" class="btn-tool-action" style="font-size:12px;">Replace Doc 1</button>
+            <button id="changeDoc2Btn" class="btn-tool-action" style="font-size:12px;">Replace Doc 2</button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Document Comparison Container -->
+        <div class="canvas-wrapper" id="canvasWrapper" style="padding:20px 16px; background:none; box-shadow:none; width:100%; box-sizing:border-box;">
+          <div class="compare-grid-container">
+            <!-- Left Column: Document 1 -->
+            <div class="compare-column" id="colDoc1">
+              <div class="compare-col-header">
+                <div class="compare-col-title">
+                  <span style="color:#e5322d;">Original</span>
+                  <span id="labelDoc1Name" style="max-width:220px; overflow:hidden; text-overflow:ellipsis;">Doc 1</span>
+                </div>
+                <span id="badgeDoc1Stats" style="font-size:11px; color:#64748b; background:#e2e8f0; padding:3px 8px; border-radius:10px;">0 pages</span>
+              </div>
+              <div class="compare-pages-scroll" id="pagesScrollDoc1">
+                <!-- Pages for Doc 1 rendered here -->
+              </div>
+            </div>
+
+            <!-- Right Column: Document 2 -->
+            <div class="compare-column" id="colDoc2">
+              <div class="compare-col-header">
+                <div class="compare-col-title">
+                  <span style="color:#2563eb;">Modified</span>
+                  <span id="labelDoc2Name" style="max-width:220px; overflow:hidden; text-overflow:ellipsis;">Doc 2</span>
+                </div>
+                <span id="badgeDoc2Stats" style="font-size:11px; color:#64748b; background:#e2e8f0; padding:3px 8px; border-radius:10px;">0 pages</span>
+              </div>
+              <div class="compare-pages-scroll" id="pagesScrollDoc2">
+                <!-- Pages for Doc 2 rendered here -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">Compare PDF</h2>
+          <p>Side-by-side comparison &amp; report</p>
+        </div>
+        <div class="sidebar-content">
+          <div class="option-group">
+            <label>Comparison Mode</label>
+            <div class="option-tabs">
+              <button class="option-tab active" id="tabSideBySide">Side by Side</button>
+              <button class="option-tab" id="tabReport">Diff Report</button>
+            </div>
+          </div>
+
+          <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-top:14px;">
+            <div style="font-size:12px; font-weight:700; color:#1e293b; margin-bottom:6px;">Document Summary</div>
+            <div style="font-size:11.5px; color:#475569; line-height:1.6;" id="summaryDoc1">Doc 1: Loading...</div>
+            <div style="font-size:11.5px; color:#475569; line-height:1.6;" id="summaryDoc2">Doc 2: Loading...</div>
+          </div>
+
+          <div style="margin-top:14px; font-size:12px; color:#64748b; line-height:1.5;">
+            Our FastAPI backend engine compares both documents visually and textually, identifying modified text, added sections, and layout shifts.
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>Compare PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    <div id="processingModal" class="processing-modal">
+      <div class="processing-modal__content">
+        <div class="processing-modal__spinner"></div>
+        <h3 id="processingTitle">Comparing PDF documents...</h3>
+        <p id="processingSubtitle">Analyzing text, formatting, and vector differences via FastAPI Backend Engine...</p>
+        <div class="processing-progress-bar">
+          <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+        </div>
+        <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+      </div>
+    </div>
+
+    <!-- State 4: Success Screen -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-screen__card">
+        <div class="success-screen__check">✓</div>
+        <h2>PDF Documents Compared!</h2>
+        <p id="successMessage">Your side-by-side comparison report is ready for download.</p>
+        <div class="success-screen__actions">
+          <a id="downloadResultBtn" href="#" download="comparison_report.pdf" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e;">
+            Download Comparison Report
+          </a>
+          <button id="restartBtn" class="btn btn--lg btn--secondary">Compare More PDFs</button>
+        </div>
+        <div class="success-screen__meta">
+          <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Processed via FastAPI Backend</span></span>
+        </div>
+      </div>
+    </div>
+  
+    <section class="seo-tool-section" aria-label="About Compare PDF">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Compare PDF and How Does It Work?</h2>
+          <p>Compare PDF helps you catch subtle wording edits, deleted clauses, or numeric revisions between two versions of a PDF. Upload an original and modified document to inspect changes in Side by Side or Diff Report mode.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Upload two independent PDF versions for fast automated comparison.</li><li>Supports both Side by Side comparison and highlighted Diff Report output.</li><li>Reports match percentage and detected difference counts in response stats.</li><li>Saves tedious manual proofreading on long legal or technical drafts.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> FastAPI Backend</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: Two PDFs (.pdf)</span><span class="seo-format-badge">Output: Comparison PDF Report (.pdf)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Reviewing redlined vendor contracts before final signature.</li><li>Auditing updated policy manuals, syllabi, or financial filings against last year&#x27;s draft.</li><li>Verifying layout or text consistency after document conversions.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Compare PDF Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Upload Two PDFs</strong>Select or drop both the original PDF and the revised PDF.</li><li><strong>Pick Comparison Mode</strong>Choose Side by Side or Diff Report in the sidebar options.</li><li><strong>Run Comparison</strong>Click Compare PDF to evaluate page text and visual differences.</li><li><strong>Download Comparison Report</strong>Inspect the generated difference report and match metrics.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>How many PDFs do I upload for Compare PDF?</h3><p>Upload exactly two PDF files—the baseline version and the revised version.</p></div><div class="seo-faq-item"><h3>What does Diff Report show?</h3><p>It compiles detected textual/page differences and match statistics into a clean downloadable report.</p></div><div class="seo-faq-item"><h3>What if one PDF is scanned without selectable text?</h3><p>Run OCR PDF on the scanned copy first so text comparison works accurately.</p></div><div class="seo-faq-item"><h3>Can I edit or sign the approved version right after?</h3><p>Yes, use Edit PDF or Sign PDF once you confirm the final draft.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="redact-pdf.html"><span class="seo-related-card__title">Redact PDF</span><span class="seo-related-card__desc">Permanently scrub confidential text, names, numbers, or rectangular regions from PDFs with Manual Redaction or Automatic phrase search.</span></a><a class="seo-related-card" href="edit-pdf.html"><span class="seo-related-card__title">Edit PDF</span><span class="seo-related-card__desc">Add custom text, images, shapes, and freehand drawings directly onto PDF pages in your browser.</span></a><a class="seo-related-card" href="sign-pdf.html"><span class="seo-related-card__title">Sign PDF</span><span class="seo-related-card__desc">Sign PDF documents digitally by drawing your signature, typing in 4 script fonts, or uploading a signature image.</span></a><a class="seo-related-card" href="ocr-pdf.html"><span class="seo-related-card__title">OCR PDF</span><span class="seo-related-card__desc">Run Optical Character Recognition (OCR) on scanned PDFs to add selectable, searchable text layers.</span></a><a class="seo-related-card" href="merge-pdf.html"><span class="seo-related-card__title">Merge PDF</span><span class="seo-related-card__desc">Combine multiple PDF files into one document in your preferred sequence directly in the browser.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand" style="margin-bottom:24px;">
+        <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+          <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+        </a>
+        <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+          The premier open-access PDF and image workbench powered by Python FastAPI &amp; Stirling engines.
+        </p>
+      </div>
+
+      <div class="footer__bottom" style="margin-top:20px; padding-top:16px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div class="copyright" style="font-size:13px; color:#a0aec0;">
+          &copy; 2026 Yashraj Images. All rights reserved.
+        </div>
+        <div style="font-size:13px; color:#a0aec0;">
+          FastAPI Engine &bull; Zero Data Leaks &bull; Free &amp; Open
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script type="module">
+    import * as pdfjsLib from './assets/vendor/pdf.min.mjs';
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = './assets/vendor/pdf.worker.min.mjs';
+    } catch(e) {}
+    window.pdfjsLib = pdfjsLib;
+  </script>
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const SAMPLE_DOC1 = 'assets/sample/sample-document.pdf';
+    const SAMPLE_DOC2 = 'assets/sample/sample-document-v2.pdf';
+
+    // State for two documents
+    let doc1 = null; // { file, name, size, pageCount, pdfDoc, bytes }
+    let doc2 = null;
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+
+    const fileInput = document.getElementById('fileInput');
+    const fileInput1 = document.getElementById('fileInput1');
+    const fileInput2 = document.getElementById('fileInput2');
+
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const slotBox1 = document.getElementById('slotBox1');
+    const slotBox2 = document.getElementById('slotBox2');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeFilesBtn = document.getElementById('changeFilesBtn');
+    const swapDocsBtn = document.getElementById('swapDocsBtn');
+    const changeDoc1Btn = document.getElementById('changeDoc1Btn');
+    const changeDoc2Btn = document.getElementById('changeDoc2Btn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+
+    function completeTask(blob, outFileName, statsHtml) {
+      const blobUrl = URL.createObjectURL(blob);
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      if (statsHtml) {
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = statsHtml;
+      }
+
+      downloadResultBtn.href = blobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => {
+        showToast('Download started!', 'success');
+      };
+    }
+
+    async function loadPdfData(fileOrUrl, defaultName) {
+      let file, name, size, bytes;
+      if (typeof fileOrUrl === 'string') {
+        const res = await fetch(fileOrUrl);
+        const blob = await res.blob();
+        file = blob;
+        name = defaultName || fileOrUrl.split('/').pop() || 'document.pdf';
+        size = blob.size;
+        bytes = await blob.arrayBuffer();
+      } else {
+        file = fileOrUrl;
+        name = fileOrUrl.name || defaultName || 'document.pdf';
+        size = fileOrUrl.size;
+        bytes = await fileOrUrl.arrayBuffer();
+      }
+
+      let pageCount = 1;
+      let pdfDoc = null;
+      if (window.pdfjsLib) {
+        try {
+          const loadingTask = window.pdfjsLib.getDocument({ data: bytes.slice(0) });
+          pdfDoc = await loadingTask.promise;
+          pageCount = pdfDoc.numPages;
+        } catch (e) {
+          console.warn('PDF.js parse note:', e);
+        }
+      }
+      if (!pdfDoc && window.PDFLib) {
+        try {
+          const libDoc = await PDFLib.PDFDocument.load(new Uint8Array(bytes), { ignoreEncryption: true });
+          pageCount = libDoc.getPageCount();
+        } catch (e) {
+          console.warn('PDFLib parse note:', e);
+        }
+      }
+
+      return { file, name, size, pageCount, pdfDoc, bytes };
+    }
+
+    async function renderDocumentColumn(docObj, containerId, labelNameId, badgeStatsId) {
+      const container = document.getElementById(containerId);
+      const labelName = document.getElementById(labelNameId);
+      const badgeStats = document.getElementById(badgeStatsId);
+
+      if (labelName) labelName.textContent = docObj.name;
+      if (badgeStats) badgeStats.textContent = `${docObj.pageCount} ${docObj.pageCount === 1 ? 'page' : 'pages'} (${PDFCore.formatBytes(docObj.size)})`;
+
+      if (!container) return;
+      container.innerHTML = '';
+
+      for (let i = 1; i <= docObj.pageCount; i++) {
+        const item = document.createElement('div');
+        item.className = 'compare-page-item';
+
+        const canvas = document.createElement('canvas');
+        canvas.id = `${containerId}_canvas_${i}`;
+        item.appendChild(canvas);
+
+        const label = document.createElement('div');
+        label.className = 'compare-page-label';
+        label.innerHTML = `<span>Page ${i}</span><span style="color:#94a3b8;">${docObj.name.slice(0, 15)}</span>`;
+        item.appendChild(label);
+
+        container.appendChild(item);
+
+        // Render page with PDF.js
+        if (docObj.pdfDoc) {
+          try {
+            const page = await docObj.pdfDoc.getPage(i);
+            const baseViewport = page.getViewport({ scale: 1.0 });
+            const targetWidth = Math.min(380, baseViewport.width);
+            const scale = targetWidth / baseViewport.width;
+            const viewport = page.getViewport({ scale: Math.max(0.6, scale) * 1.5 });
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          } catch (renderErr) {
+            console.warn(`Render error on page ${i}:`, renderErr);
+            drawFallbackCanvas(canvas, i, docObj.name);
+          }
+        } else {
+          drawFallbackCanvas(canvas, i, docObj.name);
+        }
+      }
+    }
+
+    function drawFallbackCanvas(canvas, pageNum, name) {
+      canvas.width = 400;
+      canvas.height = 560;
+      canvas.style.width = '100%';
+      canvas.style.height = 'auto';
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 400, 560);
+      ctx.fillStyle = '#e5322d';
+      ctx.fillRect(20, 20, 50, 6);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(name.slice(0, 22), 20, 50);
+      ctx.fillStyle = '#e2e8f0';
+      for (let l = 0; l < 10; l++) {
+        const lineW = (l % 3 === 0) ? 180 : 320;
+        ctx.fillRect(20, 75 + l * 26, lineW, 10);
+      }
+      ctx.fillStyle = '#64748b';
+      ctx.font = '13px sans-serif';
+      ctx.fillText(`Page ${pageNum}`, 20, 520);
+    }
+
+    async function updateWorkspaceView() {
+      if (!doc1 || !doc2) return;
+
+      uploaderView.style.display = 'none';
+      workspaceView.classList.add('active');
+      successScreen.classList.remove('active');
+
+      document.getElementById('docInfoBadge').textContent = `${doc1.name} ⇄ ${doc2.name}`;
+      document.getElementById('summaryDoc1').textContent = `Doc 1: ${doc1.name} (${doc1.pageCount} pgs • ${PDFCore.formatBytes(doc1.size)})`;
+      document.getElementById('summaryDoc2').textContent = `Doc 2: ${doc2.name} (${doc2.pageCount} pgs • ${PDFCore.formatBytes(doc2.size)})`;
+
+      // Render both columns side by side
+      await Promise.all([
+        renderDocumentColumn(doc1, 'pagesScrollDoc1', 'labelDoc1Name', 'badgeDoc1Stats'),
+        renderDocumentColumn(doc2, 'pagesScrollDoc2', 'labelDoc2Name', 'badgeDoc2Stats')
+      ]);
+
+      showToast(`Loaded ${doc1.name} and ${doc2.name} side by side`, 'success');
+    }
+
+    function updateUploaderSlots() {
+      if (doc1) {
+        document.getElementById('slot1Title').textContent = doc1.name;
+        document.getElementById('slot1Subtitle').textContent = `${doc1.pageCount} pages • ${PDFCore.formatBytes(doc1.size)}`;
+        slotBox1.style.borderColor = '#22c55e';
+        slotBox1.style.background = '#f0fdf4';
+      } else {
+        document.getElementById('slot1Title').textContent = 'Document 1 (Original)';
+        document.getElementById('slot1Subtitle').textContent = 'Click to select first PDF';
+        slotBox1.style.borderColor = '#dcdfe6';
+        slotBox1.style.background = '#ffffff';
+      }
+
+      if (doc2) {
+        document.getElementById('slot2Title').textContent = doc2.name;
+        document.getElementById('slot2Subtitle').textContent = `${doc2.pageCount} pages • ${PDFCore.formatBytes(doc2.size)}`;
+        slotBox2.style.borderColor = '#22c55e';
+        slotBox2.style.background = '#f0fdf4';
+      } else {
+        document.getElementById('slot2Title').textContent = 'Document 2 (Modified)';
+        document.getElementById('slot2Subtitle').textContent = 'Click to select second PDF';
+        slotBox2.style.borderColor = '#dcdfe6';
+        slotBox2.style.background = '#ffffff';
+      }
+    }
+
+    async function handleFilesSelected(fileList) {
+      if (!fileList || fileList.length === 0) return;
+
+      if (fileList.length >= 2) {
+        showToast('Loading both PDF documents...', 'info');
+        const [d1, d2] = await Promise.all([
+          loadPdfData(fileList[0]),
+          loadPdfData(fileList[1])
+        ]);
+        doc1 = d1;
+        doc2 = d2;
+        updateUploaderSlots();
+        await updateWorkspaceView();
+      } else if (fileList.length === 1) {
+        if (!doc1) {
+          doc1 = await loadPdfData(fileList[0]);
+          updateUploaderSlots();
+          showToast(`Document 1 loaded: ${doc1.name}. Now select Document 2.`, 'info');
+        } else {
+          doc2 = await loadPdfData(fileList[0]);
+          updateUploaderSlots();
+          await updateWorkspaceView();
+        }
+      }
+    }
+
+    // Uploader Event Handlers
+    selectBtn.onclick = () => fileInput.click();
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) handleFilesSelected(e.target.files);
+    };
+
+    slotBox1.onclick = () => fileInput1.click();
+    fileInput1.onchange = async (e) => {
+      if (e.target.files.length) {
+        doc1 = await loadPdfData(e.target.files[0]);
+        updateUploaderSlots();
+        if (doc1 && doc2) await updateWorkspaceView();
+        else showToast(`Loaded Document 1: ${doc1.name}`, 'info');
+      }
+    };
+
+    slotBox2.onclick = () => fileInput2.click();
+    fileInput2.onchange = async (e) => {
+      if (e.target.files.length) {
+        doc2 = await loadPdfData(e.target.files[0]);
+        updateUploaderSlots();
+        if (doc1 && doc2) await updateWorkspaceView();
+        else showToast(`Loaded Document 2: ${doc2.name}`, 'info');
+      }
+    };
+
+    trySampleBtn.onclick = async () => {
+      showToast('Loading sample documents for comparison...', 'info');
+      try {
+        const [d1, d2] = await Promise.all([
+          loadPdfData(SAMPLE_DOC1, 'sample-document-v1.pdf'),
+          loadPdfData(SAMPLE_DOC2, 'sample-document-v2.pdf')
+        ]);
+        doc1 = d1;
+        doc2 = d2;
+        updateUploaderSlots();
+        await updateWorkspaceView();
+      } catch (err) {
+        showToast('Error loading sample documents: ' + err.message, 'error');
+      }
+    };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFilesSelected(e.dataTransfer.files);
+    };
+
+    // Workspace Controls
+    changeFilesBtn.onclick = () => {
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    swapDocsBtn.onclick = async () => {
+      if (!doc1 || !doc2) return;
+      const tmp = doc1;
+      doc1 = doc2;
+      doc2 = tmp;
+      await updateWorkspaceView();
+      showToast('Swapped Document 1 and Document 2', 'info');
+    };
+
+    changeDoc1Btn.onclick = () => fileInput1.click();
+    changeDoc2Btn.onclick = () => fileInput2.click();
+
+    restartBtn.onclick = () => {
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+      doc1 = null;
+      doc2 = null;
+      updateUploaderSlots();
+    };
+
+    // Process Compare PDF via FastAPI Backend
+    processTaskBtn.onclick = async () => {
+      if (!doc1 || !doc2) {
+        showToast('Please select both Document 1 and Document 2 to compare.', 'error');
+        return;
+      }
+
+      processingModal.classList.add('active');
+      const pBar = document.getElementById('processingProgressFill');
+      const pTxt = document.getElementById('processingPercentText');
+      if (pBar) pBar.style.width = '30%';
+      if (pTxt) pTxt.textContent = '30%';
+
+      try {
+        const fd = new FormData();
+        // Append both documents independently
+        fd.append('file1', doc1.file, doc1.name);
+        fd.append('file2', doc2.file, doc2.name);
+        fd.append('files', doc1.file, doc1.name);
+        fd.append('files', doc2.file, doc2.name);
+
+        if (pBar) pBar.style.width = '60%';
+        if (pTxt) pTxt.textContent = '60%';
+
+        const apiRes = await ApiClient.callApi('/api/pdf/compare-pdf', fd);
+        if (apiRes && apiRes.blob) {
+          if (pBar) pBar.style.width = '100%';
+          if (pTxt) pTxt.textContent = '100%';
+
+          const stem = (doc1.name || 'document').replace(/\.pdf$/i, '');
+          const outName = apiRes.filename || `comparison_report_${stem}.pdf`;
+
+          const matchPct = (apiRes.matchPercentage !== null && apiRes.matchPercentage !== undefined)
+            ? apiRes.matchPercentage
+            : (apiRes.headers ? apiRes.headers.get('x-match-percentage') : null);
+          const diffCount = (apiRes.differencesCount !== null && apiRes.differencesCount !== undefined)
+            ? apiRes.differencesCount
+            : (apiRes.headers ? apiRes.headers.get('x-differences-count') : 0);
+          let summaryMsg = `<span>Comparison processed via <strong>FastAPI Backend Engine</strong> (${PDFCore.formatBytes(apiRes.blob.size)})</span>`;
+          if (matchPct !== null && matchPct !== undefined) {
+            summaryMsg = `<span>Comparison Result: <strong>${matchPct}% Match</strong> (${diffCount} page(s) with differences)</span>`;
+          }
+
+          completeTask(
+            apiRes.blob,
+            outName,
+            summaryMsg
+          );
+          return;
+        }
+        throw new Error('No comparison report returned by server');
+      } catch (err) {
+        console.error('Compare process error:', err);
+        processingModal.classList.remove('active');
+        showToast('Comparison failed: ' + (err.message || 'Server error'), 'error');
+      }
+    };
+  </script>
+</body>
+</html>

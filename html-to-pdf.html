@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML to PDF Converter Free | Convert HTML Files &amp; Code to PDF | Yashraj Images</title>
+  <meta name="description" content="Convert HTML files (.html, .htm) or raw HTML/CSS markup into crisp vector PDF documents via our FastAPI Chromium renderer.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    .view-mode-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .view-tab-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .view-tab-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .html-editor-textarea {
+      width: 100%;
+      height: 520px;
+      padding: 16px;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid #dcdfe6;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      box-sizing: border-box;
+      resize: vertical;
+    }
+  </style>
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/html-to-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="HTML to PDF Converter Free | Convert HTML Files &amp; Code to PDF | Yashraj Images">
+  <meta property="og:description" content="Convert HTML files (.html, .htm) or raw HTML/CSS markup into crisp vector PDF documents via our FastAPI Chromium renderer.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/html-to-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML to PDF Converter Free | Convert HTML Files &amp; Code to PDF | Yashraj Images">
+  <meta name="twitter:description" content="Convert HTML files (.html, .htm) or raw HTML/CSS markup into crisp vector PDF documents via our FastAPI Chromium renderer.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "HTML to PDF - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/html-to-pdf.html",
+      "description": "Convert HTML files (.html, .htm) or raw HTML/CSS markup into crisp vector PDF documents via our FastAPI Chromium renderer.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTML to PDF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does HTML to PDF preserve selectable text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Text renders as vector PDF text rather than a flat screenshot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I upload a local .html file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click the file selector to upload .html or .htm documents directly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I want a PNG or JPG screenshot of HTML code instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use HTML to IMAGE to capture HTML and CSS into crisp PNG or JPG files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I protect or compress the converted PDF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, follow up with Compress PDF or Protect PDF."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html">Merge PDF</a></li>
+      <li><a href="split-pdf.html">Split PDF</a></li>
+      <li><a href="compress-pdf.html">Compress PDF</a></li>
+      <li><a href="compress-image.html">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges -->
+    <div class="header-badge-group">
+      <span class="badge-offline-pill" style="background:#f0fdf4; color:#15803d; border:1px solid #bbf7d0;">Cloud Backend Engine</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">HTML to PDF</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">HTML to PDF</h1>
+        <h2 class="tool__header__subtitle">Convert webpages, HTML files, or code to high-fidelity vector PDF documents.</h2>
+        <div style="display:inline-block; margin-top:8px; margin-bottom:14px; background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; padding:5px 14px; border-radius:20px; font-size:13px; font-weight:600;"><span style="color:#15803d; font-weight:bold;">⚡ Server Engine:</span> Processed via FastAPI Backend with Stirling-PDF Converter</div>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d;">
+        <!-- Accepts .html and .htm files -->
+        <input type="file" id="fileInput" accept=".html,.htm,text/html" style="display:none;">
+        <button id="selectBtn" class="uploader__btn btn-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select HTML file</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop HTML file (.html, .htm) here</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d); cursor:pointer;">Try with sample HTML document</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5; display:flex; flex-direction:column; overflow:auto;">
+        
+        <!-- Top Workspace Bar -->
+        <div class="workspace-top-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 20px; background:#ffffff; border-bottom:1px solid #e2e8f0;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changeHtmlBtn" class="btn-tool-action">
+              <span>&larr;</span> Change HTML
+            </button>
+            <span id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#f8fafc; border:1px solid #dcdfe6; border-radius:20px;">
+              Document: index.html
+            </span>
+          </div>
+          
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="view-mode-tabs">
+              <button id="viewTabRender" class="view-tab-btn active" type="button">🌐 Rendered View</button>
+              <button id="viewTabCode" class="view-tab-btn" type="button">&lt;/&gt; HTML Source</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document Preview Area -->
+        <div class="canvas-wrapper" id="canvasWrapper" style="padding:24px 20px; flex:1; display:flex; justify-content:center; align-items:flex-start; box-sizing:border-box;">
+          <div style="width:100%; max-width:960px;">
+            
+            <!-- Rendered Iframe Preview Container -->
+            <div id="renderPreviewBox" style="width:100%; background:#ffffff; border:1px solid #dcdfe6; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,0.08); overflow:hidden;">
+              <div style="background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:10px 16px; display:flex; align-items:center; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="width:10px; height:10px; border-radius:50%; background:#ef4444; display:inline-block;"></span>
+                  <span style="width:10px; height:10px; border-radius:50%; background:#f59e0b; display:inline-block;"></span>
+                  <span style="width:10px; height:10px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+                  <span id="previewUrlLabel" style="font-size:12px; color:#64748b; margin-left:8px; font-family:monospace;">file://document.html</span>
+                </div>
+                <span style="font-size:11px; font-weight:600; color:#15803d; background:#dcfce7; padding:2px 8px; border-radius:10px;">Live HTML Preview</span>
+              </div>
+              <iframe id="htmlPreviewFrame" sandbox="allow-same-origin" style="width:100%; height:540px; border:none; display:block; background:#ffffff;"></iframe>
+            </div>
+
+            <!-- Code Editor Container (Hidden by default) -->
+            <div id="codeEditorBox" style="display:none; width:100%;">
+              <div style="margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+                <label style="font-size:12px; font-weight:700; color:#475569;">HTML Code (Editable):</label>
+                <span style="font-size:11px; color:#64748b;">Changes reflect live in preview &amp; converted PDF</span>
+              </div>
+              <textarea id="htmlCodeArea" class="html-editor-textarea" placeholder="Paste or edit HTML markup here..."></textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">HTML to PDF</h2>
+          <p>Fast conversion to vector PDF document</p>
+        </div>
+        <div class="sidebar-content" style="padding:20px;">
+          
+          <!-- Server Engine Status Badge -->
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; padding:10px 12px; border-radius:8px; font-size:12px; font-weight:600; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+              <span style="width:8px; height:8px; border-radius:50%; background:#22c55e;"></span>
+              <strong style="color:#15803d;">FastAPI &amp; Stirling Engine Active</strong>
+            </div>
+            <p style="margin:0; font-size:11px; color:#166534; font-weight:400; line-height:1.4;">
+              Converts modern CSS, web fonts, vector tables, and responsive markup directly to print-ready PDF.
+            </p>
+          </div>
+
+          <!-- Document Overview -->
+          <div class="option-group" style="margin-bottom:16px;">
+            <label style="font-size:13px; font-weight:700; color:#1e293b; display:block; margin-bottom:8px;">Source Document Details</label>
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                <span style="color:#64748b;">File Name:</span>
+                <span id="sideFileName" style="font-weight:600; color:#1e293b; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">document.html</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                <span style="color:#64748b;">File Size:</span>
+                <span id="sideFileSize" style="font-weight:600; color:#1e293b;">0 KB</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <span style="color:#64748b;">Format:</span>
+                <span style="font-weight:600; color:#e5322d;">HTML Document</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conversion Target Quality Note -->
+          <div class="option-group" style="margin-bottom:16px;">
+            <label style="font-size:13px; font-weight:700; color:#1e293b; display:block; margin-bottom:6px;">PDF Output Settings</label>
+            <div style="font-size:12px; color:#475569; line-height:1.5;">
+              • High-definition vector graphics &amp; text<br>
+              • Embedded CSS typography &amp; layouts<br>
+              • Standard A4 document page geometry
+            </div>
+          </div>
+
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>Convert to PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    <div id="processingModal" class="processing-modal">
+      <div class="processing-modal__content">
+        <div class="processing-modal__spinner"></div>
+        <h3 id="processingTitle">Converting HTML to PDF...</h3>
+        <p id="processingSubtitle">Please wait while FastAPI and Stirling-PDF render your vector document.</p>
+        <div class="processing-progress-bar">
+          <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+        </div>
+        <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+      </div>
+    </div>
+
+    <!-- State 4: Success Screen -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-screen__card">
+        <div class="success-screen__check">✓</div>
+        <h2>HTML converted to PDF successfully!</h2>
+        <p id="successMessage">Your document has been rendered to a high-quality PDF via FastAPI backend.</p>
+        <div class="success-screen__actions">
+          <a id="downloadResultBtn" href="#" download="document.pdf" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e;">
+            Download Converted PDF
+          </a>
+          <button id="restartBtn" class="btn btn--lg btn--secondary">Convert Another File</button>
+        </div>
+        <div class="success-screen__meta">
+          <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Converted via Stirling-PDF Backend</span></span>
+        </div>
+      </div>
+    </div>
+    
+  
+    <section class="seo-tool-section" aria-label="About HTML to PDF">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is HTML to PDF and How Does It Work?</h2>
+          <p>HTML to PDF converts web templates, HTML files, invoices, and custom CSS layouts into high-fidelity vector PDF documents with sharp selectable text and preserved styling. Upload a .html/.htm file or paste HTML code directly.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Accepts .html / .htm file uploads as well as pasted HTML &amp; CSS code.</li><li>Produces crisp vector PDFs with selectable text and CSS styling.</li><li>Handles custom page sizing, headers, and structured print stylesheets.</li><li>Fast FastAPI rendering pipeline with no account required.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> FastAPI Backend (HTML Rendering Engine)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: HTML (.html, .htm) or raw HTML/CSS code</span><span class="seo-format-badge">Output: PDF (.pdf)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Converting HTML invoice templates or automated reports into printable PDFs.</li><li>Archiving web documentation and styled resumes written in HTML/CSS.</li><li>Generating print-ready PDF proofs from frontend landing page snippets.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use HTML to PDF Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Provide HTML Source</strong>Upload a .html/.htm file or paste your HTML &amp; CSS markup.</li><li><strong>Configure PDF Output</strong>Review output layout options in the workspace sidebar.</li><li><strong>Render PDF</strong>Click HTML to PDF to convert markup into vector PDF pages.</li><li><strong>Download PDF</strong>Save the rendered PDF document to your device.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Does HTML to PDF preserve selectable text?</h3><p>Yes. Text renders as vector PDF text rather than a flat screenshot.</p></div><div class="seo-faq-item"><h3>Can I upload a local .html file?</h3><p>Yes. Click the file selector to upload .html or .htm documents directly.</p></div><div class="seo-faq-item"><h3>What if I want a PNG or JPG screenshot of HTML code instead?</h3><p>Use HTML to IMAGE to capture HTML and CSS into crisp PNG or JPG files.</p></div><div class="seo-faq-item"><h3>Can I protect or compress the converted PDF?</h3><p>Yes, follow up with Compress PDF or Protect PDF.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="html-to-image.html"><span class="seo-related-card__title">HTML to IMAGE</span><span class="seo-related-card__desc">Render HTML and CSS code or uploaded .</span></a><a class="seo-related-card" href="word-to-pdf.html"><span class="seo-related-card__title">Word to PDF</span><span class="seo-related-card__desc">Convert Microsoft Word (.</span></a><a class="seo-related-card" href="compress-pdf.html"><span class="seo-related-card__title">Compress PDF</span><span class="seo-related-card__desc">Shrink PDF file size while preserving text sharpness and readable pages.</span></a><a class="seo-related-card" href="merge-pdf.html"><span class="seo-related-card__title">Merge PDF</span><span class="seo-related-card__desc">Combine multiple PDF files into one document in your preferred sequence directly in the browser.</span></a><a class="seo-related-card" href="protect-pdf.html"><span class="seo-related-card__title">Protect PDF</span><span class="seo-related-card__desc">Secure sensitive PDF files with password encryption to block unauthorized viewing.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand" style="margin-bottom:24px;">
+      <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+      </a>
+      <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+        The premier open-access client-side PDF and image workbench. Built entirely with vanilla web standards and local browser-based libraries. Powered by local browser engines &amp; Python FastAPI processing. No subscriptions or sign-up.
+      </p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="sign-pdf.html">Sign PDF</a></li>
+          <li><a href="watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="compress-image.html">Compress IMAGE</a></li>
+          <li><a href="resize-image.html">Resize IMAGE</a></li>
+          <li><a href="crop-image.html">Crop IMAGE</a></li>
+          <li><a href="photo-editor.html">Photo Editor</a></li>
+          <li><a href="upscale-image.html">Upscale Image</a></li>
+          <li><a href="remove-background.html">Remove Background</a></li>
+          <li><a href="meme-generator.html">Meme Generator</a></li>
+          <li><a href="blur-face.html">Blur Face</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Convert Tools</h4>
+        <ul>
+          <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="powerpoint-to-pdf.html">PowerPoint to PDF</a></li>
+          <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="convert-to-jpg.html">Convert to JPG</a></li>
+          <li><a href="jpg-to-image.html">Convert from JPG</a></li>
+          <li><a href="html-to-image.html">HTML to Image</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Yashraj Images</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="pdf.html">PDF Hub</a></li>
+          <li><a href="img.html">Image Hub</a></li>
+          <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="copyright" style="font-size:13px; color:#a0aec0;">
+        &copy; 2026 Yashraj Images. Local Browser &amp; FastAPI Processing. All rights reserved.
+      </div>
+      <div style="font-size:13px; color:#a0aec0;">
+        FastAPI Backend &bull; Stirling-PDF Integration &bull; Free &amp; Open
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE_URL = 'assets/sample/sample.html';
+    
+    let currentHtmlFile = null;
+    let currentHtmlText = '';
+    let currentFileName = 'document.html';
+    let currentFileSize = 0;
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeHtmlBtn = document.getElementById('changeHtmlBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const docInfoBadge = document.getElementById('docInfoBadge');
+    const sideFileName = document.getElementById('sideFileName');
+    const sideFileSize = document.getElementById('sideFileSize');
+    const previewUrlLabel = document.getElementById('previewUrlLabel');
+    const htmlPreviewFrame = document.getElementById('htmlPreviewFrame');
+    const htmlCodeArea = document.getElementById('htmlCodeArea');
+    const renderPreviewBox = document.getElementById('renderPreviewBox');
+    const codeEditorBox = document.getElementById('codeEditorBox');
+    const viewTabRender = document.getElementById('viewTabRender');
+    const viewTabCode = document.getElementById('viewTabCode');
+
+    // Tab Switcher between Rendered view and Code view
+    viewTabRender.onclick = () => {
+      viewTabRender.classList.add('active');
+      viewTabCode.classList.remove('active');
+      renderPreviewBox.style.display = 'block';
+      codeEditorBox.style.display = 'none';
+      // Sync code changes to preview frame
+      updateFramePreview(htmlCodeArea.value);
+    };
+
+    viewTabCode.onclick = () => {
+      viewTabCode.classList.add('active');
+      viewTabRender.classList.remove('active');
+      renderPreviewBox.style.display = 'none';
+      codeEditorBox.style.display = 'block';
+    };
+
+    htmlCodeArea.oninput = () => {
+      currentHtmlText = htmlCodeArea.value;
+      try {
+        htmlPreviewFrame.srcdoc = currentHtmlText;
+      } catch (err) {}
+    };
+
+    function updateFramePreview(content) {
+      currentHtmlText = content;
+      try {
+        htmlPreviewFrame.srcdoc = content;
+      } catch (err) {
+        console.warn('srcdoc assignment note:', err);
+      }
+    }
+
+    async function handleHtmlFile(fileOrUrl) {
+      try {
+        if (typeof fileOrUrl === 'string') {
+          const res = await fetch(fileOrUrl);
+          currentHtmlText = await res.text();
+          currentFileName = fileOrUrl.split('/').pop() || 'sample.html';
+          currentFileSize = new Blob([currentHtmlText]).size;
+          currentHtmlFile = new File([currentHtmlText], currentFileName, { type: 'text/html' });
+        } else {
+          currentHtmlFile = fileOrUrl;
+          currentFileName = fileOrUrl.name || 'document.html';
+          currentFileSize = fileOrUrl.size || 0;
+          currentHtmlText = await fileOrUrl.text();
+        }
+
+        // Populate workspace
+        docInfoBadge.textContent = `${currentFileName} (${PDFCore.formatBytes(currentFileSize)} • HTML)`;
+        sideFileName.textContent = currentFileName;
+        sideFileSize.textContent = PDFCore.formatBytes(currentFileSize);
+        previewUrlLabel.textContent = `file://${currentFileName}`;
+        htmlCodeArea.value = currentHtmlText;
+
+        updateFramePreview(currentHtmlText);
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+        showToast(`HTML file loaded: ${currentFileName}`, 'success');
+      } catch (err) {
+        showToast('Error loading HTML file: ' + err.message, 'error');
+      }
+    }
+
+    // Attach File Listeners
+    selectBtn.onclick = () => fileInput.click();
+    document.getElementById('uploadDisk').onclick = () => fileInput.click();
+    trySampleBtn.onclick = () => handleHtmlFile(DEFAULT_SAMPLE_URL);
+    
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) {
+        handleHtmlFile(e.target.files[0]);
+      }
+    };
+
+    dropZone.ondragover = (e) => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) {
+        handleHtmlFile(e.dataTransfer.files[0]);
+      }
+    };
+
+    changeHtmlBtn.onclick = () => {
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+      fileInput.value = '';
+    };
+
+    restartBtn.onclick = () => {
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+      fileInput.value = '';
+    };
+
+    // Process Task via FastAPI Stirling Backend
+    processTaskBtn.onclick = async () => {
+      let codeToSubmit = (htmlCodeArea.value && htmlCodeArea.value.trim()) ? htmlCodeArea.value : currentHtmlText;
+      if (!codeToSubmit && currentHtmlFile) {
+        try {
+          codeToSubmit = await currentHtmlFile.text();
+          currentHtmlText = codeToSubmit;
+        } catch (e) {
+          console.warn('Could not read currentHtmlFile text:', e);
+        }
+      }
+      if (!codeToSubmit) {
+        showToast('Please upload an HTML file or enter HTML markup.', 'error');
+        return;
+      }
+
+      processingModal.classList.add('active');
+      const pFill = document.getElementById('processingProgressFill');
+      const pText = document.getElementById('processingPercentText');
+      if (pFill) pFill.style.width = '30%';
+      if (pText) pText.textContent = '30%';
+
+      try {
+        const fd = new FormData();
+        const finalName = (currentFileName && (currentFileName.endsWith('.html') || currentFileName.endsWith('.htm')))
+          ? currentFileName 
+          : `${currentFileName || 'document'}.html`;
+        const finalBlob = new Blob([codeToSubmit], { type: 'text/html;charset=utf-8' });
+
+        fd.append('file', finalBlob, finalName);
+        fd.append('html', codeToSubmit);
+
+        if (pFill) pFill.style.width = '65%';
+        if (pText) pText.textContent = '65%';
+
+        const apiRes = await ApiClient.callApi('/api/pdf/html-to-pdf', fd);
+        if (apiRes && apiRes.blob) {
+          if (pFill) pFill.style.width = '100%';
+          if (pText) pText.textContent = '100%';
+
+          const outPdfName = finalName.replace(/\.[^/.]+$/, "") + '.pdf';
+          const blobUrl = URL.createObjectURL(apiRes.blob);
+
+          processingModal.classList.remove('active');
+          workspaceView.classList.remove('active');
+          successScreen.classList.add('active');
+
+          downloadResultBtn.href = blobUrl;
+          downloadResultBtn.download = outPdfName;
+          downloadResultBtn.onclick = () => showToast('Download started!', 'success');
+
+          const statsBadge = document.getElementById('successStatsBadge');
+          if (statsBadge) {
+            statsBadge.innerHTML = `Converted to PDF (${PDFCore.formatBytes(apiRes.blob.size)}) via <strong>FastAPI Backend</strong>`;
+          }
+          return;
+        }
+        throw new Error('No PDF returned from conversion server');
+      } catch (err) {
+        console.error('HTML to PDF error:', err);
+        processingModal.classList.remove('active');
+        showToast('Conversion failed: ' + (err.message || 'Server error'), 'error');
+      }
+    };
+  </script>
+</body>
+</html>

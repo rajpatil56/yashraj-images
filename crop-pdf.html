@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop PDF Pages Online Free | Trim Margins &amp; Resize View | Yashraj Images</title>
+  <meta name="description" content="Trim white margins or crop custom regions on PDF pages locally in your browser. Apply presets like 10%/15% trim, A4, or US Letter.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    .crop-editor-layout {
+      display: grid;
+      grid-template-columns: minmax(360px, 1fr) 280px;
+      gap: 20px;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .crop-editor-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .crop-page-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid #dcdfe6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      box-sizing: border-box;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .crop-canvas-stage {
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      display: inline-block;
+    }
+    .crop-canvas-stage canvas {
+      display: block;
+      background: #ffffff;
+    }
+    .crop-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    /* Dark mask shrouding uncropped areas */
+    .crop-mask {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.65);
+      pointer-events: none;
+    }
+    /* The active Crop Box */
+    .crop-box {
+      position: absolute;
+      box-sizing: border-box;
+      border: 2px solid #e5322d;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.85);
+      cursor: move;
+      pointer-events: auto;
+    }
+    /* Rule of thirds grid lines */
+    .crop-grid-h, .crop-grid-v {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+    }
+    .crop-grid-h { left: 0; right: 0; height: 1px; }
+    .crop-grid-v { top: 0; bottom: 0; width: 1px; }
+
+    /* Handles */
+    .crop-handle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border: 2px solid #e5322d;
+      border-radius: 2px;
+      box-sizing: border-box;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .crop-handle-nw { top: -5px; left: -5px; cursor: nwse-resize; }
+    .crop-handle-n  { top: -5px; left: calc(50% - 5px); cursor: ns-resize; }
+    .crop-handle-ne { top: -5px; right: -5px; cursor: nesw-resize; }
+    .crop-handle-e  { top: calc(50% - 5px); right: -5px; cursor: ew-resize; }
+    .crop-handle-se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+    .crop-handle-s  { bottom: -5px; left: calc(50% - 5px); cursor: ns-resize; }
+    .crop-handle-sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+    .crop-handle-w  { top: calc(50% - 5px); left: -5px; cursor: ew-resize; }
+
+    .crop-mode-tab {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #dcdfe6;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: #475569;
+      transition: all 0.2s;
+    }
+    .crop-mode-tab:first-child {
+      border-radius: 6px 0 0 6px;
+    }
+    .crop-mode-tab:last-child {
+      border-radius: 0 6px 6px 0;
+      border-left: none;
+    }
+    .crop-mode-tab.active {
+      background: #e5322d;
+      color: #ffffff;
+      border-color: #e5322d;
+    }
+    .crop-preview-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  </style>
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/crop-pdf.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Crop PDF Pages Online Free | Trim Margins &amp; Resize View | Yashraj Images">
+  <meta property="og:description" content="Trim white margins or crop custom regions on PDF pages locally in your browser. Apply presets like 10%/15% trim, A4, or US Letter.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/crop-pdf.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crop PDF Pages Online Free | Trim Margins &amp; Resize View | Yashraj Images">
+  <meta name="twitter:description" content="Trim white margins or crop custom regions on PDF pages locally in your browser. Apply presets like 10%/15% trim, A4, or US Letter.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Crop PDF - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/crop-pdf.html",
+      "description": "Trim white margins or crop custom regions on PDF pages locally in your browser. Apply presets like 10%/15% trim, A4, or US Letter.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PDF Tools",
+          "item": "http://localhost:8000/pdf.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Crop PDF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I crop all pages of a PDF at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Define your crop once and click Apply This Page's Crop to All Pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Crop PDF run locally without uploading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, cropping runs client-side inside your browser via PDF-Lib and PDF.js."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reset a page if I crop too tightly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, click Reset Current Page Crop anytime before exporting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you also have an image cropping tool?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, open Crop IMAGE to trim JPG, PNG, or GIF pictures."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab ">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab active-pdf">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab ">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html">Merge PDF</a></li>
+      <li><a href="split-pdf.html">Split PDF</a></li>
+      <li><a href="compress-pdf.html">Compress PDF</a></li>
+      <li><a href="compress-image.html">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html">Photo Editor</a></li>
+      
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="header-badge-group">
+      <span class="badge-offline-pill" style="background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9;">100% Local Client-Side Engine</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="pdf.html">PDF Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Crop PDF</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title" style="color:#161616;">Crop PDF</h1>
+        <h2 class="tool__header__subtitle">Trim margins, adjust page dimensions, and crop PDF pages locally inside your browser.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box" style="border-color:#e5322d;">
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" style="display:none;">
+        <button id="selectBtn" class="uploader__btn btn-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select PDF file</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop PDF here</div>
+        <button id="trySampleBtn" class="sample-try-btn" style="color:var(--brand-red, #e5322d);">Try with sample PDF document</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#eef1f5; display:flex; flex-direction:column; overflow:auto; padding:20px;">
+        <div class="workspace-top-bar" style="position:relative; top:0; left:0; width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; box-sizing:border-box;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <button id="changePdfBtn" class="btn-tool-action">
+              <span>&larr;</span> Change PDF
+            </button>
+          </div>
+          <div id="docInfoBadge" style="font-size:12px; font-weight:600; color:#475569; padding:6px 14px; background:#ffffff; border:1px solid #dcdfe6; border-radius:20px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+            Document: sample.pdf
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="resetCropBtn" class="btn-tool-action" title="Reset crop for this page">Reset Page Crop</button>
+            <button id="copyToAllBtn" class="btn-tool-action" title="Apply this crop to all pages" style="color:#e5322d;">Apply to All Pages</button>
+          </div>
+        </div>
+
+        <!-- Editor & Live Preview Layout -->
+        <div class="crop-editor-layout">
+          <!-- Left Column: Interactive Page Cropper -->
+          <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+            <!-- Page Navigation Toolbar -->
+            <div class="crop-page-toolbar">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button id="prevPageBtn" class="btn-tool-action" style="padding:5px 12px;">◀ Previous</button>
+                <span id="pageIndicator" style="font-size:13px; font-weight:700; color:#1e293b; min-width:110px; text-align:center;">Page 1 of 1</span>
+                <button id="nextPageBtn" class="btn-tool-action" style="padding:5px 12px;">Next ▶</button>
+              </div>
+              <span id="cropDimBadge" style="font-size:12px; font-weight:600; color:#1e293b; background:#f1f5f9; padding:4px 10px; border-radius:12px;">
+                Crop: 100% × 100%
+              </span>
+            </div>
+
+            <!-- Interactive Stage with Resizable Crop Box -->
+            <div class="crop-canvas-stage" id="cropCanvasStage">
+              <canvas id="pageCanvas"></canvas>
+              
+              <!-- Shroud Masks -->
+              <div class="crop-mask" id="maskTop"></div>
+              <div class="crop-mask" id="maskBottom"></div>
+              <div class="crop-mask" id="maskLeft"></div>
+              <div class="crop-mask" id="maskRight"></div>
+
+              <!-- Interactive Crop Box Overlay -->
+              <div class="crop-overlay" id="cropOverlay">
+                <div class="crop-box" id="cropBox">
+                  <!-- Grid lines -->
+                  <div class="crop-grid-h" style="top: 33.33%;"></div>
+                  <div class="crop-grid-h" style="top: 66.66%;"></div>
+                  <div class="crop-grid-v" style="left: 33.33%;"></div>
+                  <div class="crop-grid-v" style="left: 66.66%;"></div>
+
+                  <!-- 8 Handles -->
+                  <div class="crop-handle crop-handle-nw" data-handle="nw"></div>
+                  <div class="crop-handle crop-handle-n"  data-handle="n"></div>
+                  <div class="crop-handle crop-handle-ne" data-handle="ne"></div>
+                  <div class="crop-handle crop-handle-e"  data-handle="e"></div>
+                  <div class="crop-handle crop-handle-se" data-handle="se"></div>
+                  <div class="crop-handle crop-handle-s"  data-handle="s"></div>
+                  <div class="crop-handle crop-handle-sw" data-handle="sw"></div>
+                  <div class="crop-handle crop-handle-w"  data-handle="w"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Cropped Page Preview -->
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="crop-preview-card">
+              <div style="font-size:13px; font-weight:700; color:#1e293b; margin-bottom:10px; width:100%; display:flex; justify-content:space-between; align-items:center;">
+                <span>Live Cropped Preview</span>
+                <span id="previewPageNum" style="font-size:11px; color:#64748b; background:#f1f5f9; padding:2px 6px; border-radius:4px;">Page 1</span>
+              </div>
+              <canvas id="previewCanvas" style="display:block; max-width:100%; border:1px solid #cbd5e1; border-radius:4px; box-shadow:0 2px 8px rgba(0,0,0,0.06);"></canvas>
+              <div id="previewDimsText" style="font-size:11.5px; color:#64748b; margin-top:8px; text-align:center;">
+                Cropped: 595 × 842 pt
+              </div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:12px; font-size:12px; color:#475569; line-height:1.5;">
+              <strong style="color:#0f172a;">Client-Side Guarantee:</strong> Cropping is processed entirely inside your local browser via PDF-Lib. Zero data leaves your machine.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header" style="border-bottom:2px solid #e5322d;">
+          <h2 style="color:#161616;">Crop PDF</h2>
+          <p>Local client-side page cropping</p>
+        </div>
+        <div class="sidebar-content">
+          <!-- Mode Tabs -->
+          <div style="display:flex; width:100%; margin-bottom:16px;">
+            <button class="crop-mode-tab active" id="modeManualBtn">Manual Crop</button>
+            <button class="crop-mode-tab" id="modeAutoBtn">Automatic / Fixed</button>
+          </div>
+
+          <!-- Mode A: Manual Crop Panel -->
+          <div id="panelManual">
+            <div style="font-size:12px; font-weight:600; color:#1e293b; margin-bottom:6px;">Page-by-Page Customization</div>
+            <p style="font-size:12px; color:#64748b; line-height:1.5;">
+              Drag the crop handles or box on the left to set custom crop margins for this page. Navigate between pages to customize each page independently.
+            </p>
+
+            <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:12px; margin-top:12px;">
+              <div style="font-size:12px; font-weight:700; color:#0f172a; margin-bottom:6px;">Current Crop Dimensions</div>
+              <div id="manualCropInfo" style="font-size:11.5px; color:#475569; line-height:1.6;">
+                Width: 100% • Height: 100%
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+              <button id="manualApplyAllBtn" class="btn-tool-action" style="width:100%; padding:8px; font-weight:600; color:#e5322d; border-color:#e5322d;">
+                Apply This Page's Crop to All Pages
+              </button>
+              <button id="manualResetBtn" class="btn-tool-action" style="width:100%; padding:8px;">
+                Reset Current Page Crop
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode B: Automatic / Fixed-Size Crop Panel -->
+          <div id="panelAuto" style="display:none;">
+            <div class="option-group">
+              <label for="autoPresetSelect">Predefined Crop Size</label>
+              <select id="autoPresetSelect" style="width:100%; padding:8px 10px; font-size:12px; border:1px solid #dcdfe6; border-radius:6px;">
+                <option value="margins-10">Remove Margins (Trim 10%)</option>
+                <option value="margins-15">Remove Margins (Trim 15%)</option>
+                <option value="header-footer">Trim Header &amp; Footer (15% Top &amp; Bottom)</option>
+                <option value="center-80">Center Safe Area (80% × 80%)</option>
+                <option value="square">Square (1:1 Aspect Ratio)</option>
+                <option value="a4">Standard A4 Ratio (1 : 1.414)</option>
+                <option value="letter">US Letter Ratio (1 : 1.294)</option>
+                <option value="custom">Custom Dimensions</option>
+              </select>
+            </div>
+
+            <div class="option-group" style="margin-top:12px;">
+              <label for="autoPositionSelect">Crop Position</label>
+              <select id="autoPositionSelect" style="width:100%; padding:8px 10px; font-size:12px; border:1px solid #dcdfe6; border-radius:6px;">
+                <option value="center">Center</option>
+                <option value="top-center">Top Center</option>
+                <option value="bottom-center">Bottom Center</option>
+                <option value="top-left">Top Left</option>
+              </select>
+            </div>
+
+            <div id="customDimGroup" style="display:none; margin-top:12px;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div>
+                  <label style="font-size:11px; font-weight:600; color:#475569;">Width (%)</label>
+                  <input type="number" id="customWidthInput" min="10" max="100" value="80" style="width:100%; padding:6px 8px; font-size:12px; border:1px solid #dcdfe6; border-radius:4px; box-sizing:border-box;">
+                </div>
+                <div>
+                  <label style="font-size:11px; font-weight:600; color:#475569;">Height (%)</label>
+                  <input type="number" id="customHeightInput" min="10" max="100" value="80" style="width:100%; padding:6px 8px; font-size:12px; border:1px solid #dcdfe6; border-radius:4px; box-sizing:border-box;">
+                </div>
+              </div>
+            </div>
+
+            <button id="applyFixedToAllBtn" class="btn-tool-action" style="width:100%; margin-top:14px; padding:8px; font-weight:600; color:#e5322d; border-color:#e5322d;">
+              Apply to All PDF Pages
+            </button>
+          </div>
+
+          <div style="margin-top:16px; font-size:11.5px; color:#64748b; line-height:1.5;">
+            The cropped PDF page boundaries (MediaBox and CropBox) will be genuine vector crops applied client-side.
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process btn-pdf">
+            <span>Crop PDF</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    <div id="processingModal" class="processing-modal">
+      <div class="processing-modal__content">
+        <div class="processing-modal__spinner"></div>
+        <h3 id="processingTitle">Cropping PDF document...</h3>
+        <p id="processingSubtitle">Applying vector boundaries 100% locally in your browser...</p>
+        <div class="processing-progress-bar">
+          <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+        </div>
+        <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+      </div>
+    </div>
+
+    <!-- State 4: Success Screen -->
+    <div id="successScreen" class="success-screen">
+      <div class="success-screen__card">
+        <div class="success-screen__check">✓</div>
+        <h2>PDF Cropped Successfully!</h2>
+        <p id="successMessage">Your cropped PDF document is ready for download.</p>
+        <div class="success-screen__actions">
+          <a id="downloadResultBtn" href="#" download="cropped_document.pdf" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e;">
+            Download Cropped PDF
+          </a>
+          <button id="restartBtn" class="btn btn--lg btn--secondary">Crop Another PDF</button>
+        </div>
+        <div class="success-screen__meta">
+          <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Processed 100% locally in browser</span></span>
+        </div>
+      </div>
+    </div>
+  
+    <section class="seo-tool-section" aria-label="About Crop PDF">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Crop PDF and How Does It Work?</h2>
+          <p>Crop PDF lets you trim unwanted margins, headers, footers, or outer borders on individual PDF pages or across an entire document right inside your browser. Use interactive manual selection or one-click trim and aspect ratio presets.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Manual drag crop box plus Automatic/Fixed margin presets (10%, 15%, Header &amp; Footer trim, Center Safe Area).</li><li>Standard ratio presets including 1:1 Square, A4 (1:1.414), and US Letter (1:1.294).</li><li>Option to apply a single page&#x27;s crop to every page or customize per page.</li><li>100% browser-local PDF cropping with live preview.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> Local Browser (PDF-Lib + PDF.js)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: PDF (.pdf)</span><span class="seo-format-badge">Output: Cropped PDF (.pdf)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Removing wide scanner borders so PDF pages read larger on tablets and e-readers.</li><li>Trimming repetitive headers, footers, or print registration marks.</li><li>Standardizing scanned receipts to clean A4 or US Letter proportions.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Crop PDF Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Open PDF File</strong>Select the PDF document you wish to trim.</li><li><strong>Define Crop Box</strong>Drag a custom rectangle on the page preview or pick a Predefined Crop Size preset.</li><li><strong>Choose Page Scope</strong>Apply the crop to the current page or click Apply This Page&#x27;s Crop to All Pages.</li><li><strong>Crop &amp; Download</strong>Click Crop PDF to export your trimmed PDF.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Can I crop all pages of a PDF at once?</h3><p>Yes. Define your crop once and click Apply This Page&#x27;s Crop to All Pages.</p></div><div class="seo-faq-item"><h3>Does Crop PDF run locally without uploading?</h3><p>Yes, cropping runs client-side inside your browser via PDF-Lib and PDF.js.</p></div><div class="seo-faq-item"><h3>Can I reset a page if I crop too tightly?</h3><p>Yes, click Reset Current Page Crop anytime before exporting.</p></div><div class="seo-faq-item"><h3>Do you also have an image cropping tool?</h3><p>Yes, open Crop IMAGE to trim JPG, PNG, or GIF pictures.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="rotate-pdf.html"><span class="seo-related-card__title">Rotate PDF</span><span class="seo-related-card__desc">Rotate all pages or individual pages inside a PDF by 90, 180, or 270 degrees directly inside your browser.</span></a><a class="seo-related-card" href="organize-pdf.html"><span class="seo-related-card__title">Organize PDF</span><span class="seo-related-card__desc">Rearrange PDF pages visually, move pages left or right, sort or reverse page order, rotate, and delete unwanted pages.</span></a><a class="seo-related-card" href="split-pdf.html"><span class="seo-related-card__title">Split PDF</span><span class="seo-related-card__desc">Separate a multi-page PDF into individual pages or custom page ranges right in your browser.</span></a><a class="seo-related-card" href="crop-image.html"><span class="seo-related-card__title">Crop IMAGE</span><span class="seo-related-card__desc">Crop JPG, PNG, WebP, or GIF images using interactive visual handles, exact X/Y/Width/Height pixel boxes, or 1:1, 16:9, 4:3, and 3:4 presets.</span></a><a class="seo-related-card" href="compress-pdf.html"><span class="seo-related-card__title">Compress PDF</span><span class="seo-related-card__desc">Shrink PDF file size while preserving text sharpness and readable pages.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand" style="margin-bottom:24px;">
+        <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+          <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+        </a>
+        <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+          The premier open-access client-side PDF and image workbench. Built with vanilla web standards and local browser-based libraries.
+        </p>
+      </div>
+
+      <div class="footer__bottom" style="margin-top:20px; padding-top:16px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div class="copyright" style="font-size:13px; color:#a0aec0;">
+          &copy; 2026 Yashraj Images. Pure Client-Side &amp; Local Processing. All rights reserved.
+        </div>
+        <div style="font-size:13px; color:#a0aec0;">
+          Zero Server Uploads &bull; Offline Ready &bull; Free &amp; Open
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script type="module">
+    import * as pdfjsLib from './assets/vendor/pdf.min.mjs';
+    try {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = './assets/vendor/pdf.worker.min.mjs';
+    } catch(e) {}
+    window.pdfjsLib = pdfjsLib;
+  </script>
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/pdf-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE = 'assets/sample/sample-document.pdf';
+
+    let currentPdfBlob = null;
+    let fileName = 'document.pdf';
+    let pdfBytes = null;
+    let pdfjsDoc = null;
+    let totalPages = 1;
+    let currentPage = 1;
+    let currentMode = 'manual'; // 'manual' or 'auto'
+
+    // pageCropBoxes: map pageNum (1-indexed) -> { x_pct: float, y_pct: float, w_pct: float, h_pct: float }
+    const pageCropBoxes = {};
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const changePdfBtn = document.getElementById('changePdfBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const cropDimBadge = document.getElementById('cropDimBadge');
+    const resetCropBtn = document.getElementById('resetCropBtn');
+    const copyToAllBtn = document.getElementById('copyToAllBtn');
+
+    const modeManualBtn = document.getElementById('modeManualBtn');
+    const modeAutoBtn = document.getElementById('modeAutoBtn');
+    const panelManual = document.getElementById('panelManual');
+    const panelAuto = document.getElementById('panelAuto');
+    const manualCropInfo = document.getElementById('manualCropInfo');
+    const manualApplyAllBtn = document.getElementById('manualApplyAllBtn');
+    const manualResetBtn = document.getElementById('manualResetBtn');
+
+    const autoPresetSelect = document.getElementById('autoPresetSelect');
+    const autoPositionSelect = document.getElementById('autoPositionSelect');
+    const customDimGroup = document.getElementById('customDimGroup');
+    const customWidthInput = document.getElementById('customWidthInput');
+    const customHeightInput = document.getElementById('customHeightInput');
+    const applyFixedToAllBtn = document.getElementById('applyFixedToAllBtn');
+
+    const cropCanvasStage = document.getElementById('cropCanvasStage');
+    const pageCanvas = document.getElementById('pageCanvas');
+    const cropOverlay = document.getElementById('cropOverlay');
+    const cropBox = document.getElementById('cropBox');
+    const maskTop = document.getElementById('maskTop');
+    const maskBottom = document.getElementById('maskBottom');
+    const maskLeft = document.getElementById('maskLeft');
+    const maskRight = document.getElementById('maskRight');
+
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewPageNum = document.getElementById('previewPageNum');
+    const previewDimsText = document.getElementById('previewDimsText');
+
+    function completeTask(blob, outFileName, statsHtml) {
+      const blobUrl = URL.createObjectURL(blob);
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      if (statsHtml) {
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = statsHtml;
+      }
+
+      downloadResultBtn.href = blobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => {
+        showToast('Download started!', 'success');
+      };
+    }
+
+    function getDefaultCrop() {
+      // Default crop: centered 80% or 90%
+      return { x_pct: 0.05, y_pct: 0.05, w_pct: 0.90, h_pct: 0.90 };
+    }
+
+    async function handleFile(fileOrUrl) {
+      try {
+        if (typeof fileOrUrl === 'string') {
+          const res = await fetch(fileOrUrl);
+          currentPdfBlob = await res.blob();
+          fileName = fileOrUrl.split('/').pop() || 'sample-document.pdf';
+        } else {
+          currentPdfBlob = fileOrUrl;
+          fileName = fileOrUrl.name || 'document.pdf';
+        }
+
+        pdfBytes = await currentPdfBlob.arrayBuffer();
+
+        // Reset page crops
+        for (const k in pageCropBoxes) delete pageCropBoxes[k];
+        currentPage = 1;
+
+        if (window.pdfjsLib) {
+          const loadingTask = window.pdfjsLib.getDocument({ data: pdfBytes.slice(0) });
+          pdfjsDoc = await loadingTask.promise;
+          totalPages = pdfjsDoc.numPages;
+        } else if (window.PDFLib) {
+          const libDoc = await PDFLib.PDFDocument.load(new Uint8Array(pdfBytes), { ignoreEncryption: true });
+          totalPages = libDoc.getPageCount();
+        } else {
+          totalPages = 1;
+        }
+
+        // Initialize default crop boxes for each page
+        for (let i = 1; i <= totalPages; i++) {
+          pageCropBoxes[i] = getDefaultCrop();
+        }
+
+        document.getElementById('docInfoBadge').textContent = `${fileName} (${PDFCore.formatBytes(currentPdfBlob.size)} • ${totalPages} ${totalPages === 1 ? 'page' : 'pages'})`;
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+
+        await renderCurrentPage();
+        showToast(`PDF loaded: ${totalPages} page(s) ready for cropping`, 'success');
+      } catch (err) {
+        console.error('File load error:', err);
+        showToast('Error loading PDF: ' + err.message, 'error');
+      }
+    }
+
+    async function renderCurrentPage() {
+      pageIndicator.textContent = `Page ${currentPage} of ${totalPages}`;
+      previewPageNum.textContent = `Page ${currentPage}`;
+      prevPageBtn.disabled = (currentPage <= 1);
+      nextPageBtn.disabled = (currentPage >= totalPages);
+
+      const targetWidth = Math.min(520, window.innerWidth - 440);
+
+      if (pdfjsDoc) {
+        try {
+          const page = await pdfjsDoc.getPage(currentPage);
+          const baseViewport = page.getViewport({ scale: 1.0 });
+          const scale = targetWidth / baseViewport.width;
+          const viewport = page.getViewport({ scale: Math.max(0.6, scale) });
+
+          pageCanvas.width = viewport.width;
+          pageCanvas.height = viewport.height;
+          cropCanvasStage.style.width = viewport.width + 'px';
+          cropCanvasStage.style.height = viewport.height + 'px';
+
+          const ctx = pageCanvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        } catch (err) {
+          console.warn('Page render note:', err);
+          renderFallbackCanvas(targetWidth, 680);
+        }
+      } else {
+        renderFallbackCanvas(targetWidth, 680);
+      }
+
+      applyCropBoxToDOM();
+      updateLivePreview();
+    }
+
+    function renderFallbackCanvas(w, h) {
+      pageCanvas.width = w;
+      pageCanvas.height = h;
+      cropCanvasStage.style.width = w + 'px';
+      cropCanvasStage.style.height = h + 'px';
+      const ctx = pageCanvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#e5322d';
+      ctx.fillRect(20, 20, 50, 6);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(fileName.slice(0, 20), 20, 50);
+      ctx.fillStyle = '#cbd5e1';
+      for (let i = 0; i < 12; i++) {
+        const lineW = (i % 3 === 0) ? w * 0.45 : w * 0.8;
+        ctx.fillRect(20, 80 + i * 26, lineW, 10);
+      }
+    }
+
+    function getActiveBox() {
+      if (!pageCropBoxes[currentPage]) {
+        pageCropBoxes[currentPage] = getDefaultCrop();
+      }
+      return pageCropBoxes[currentPage];
+    }
+
+    function applyCropBoxToDOM() {
+      const box = getActiveBox();
+      const stageW = cropCanvasStage.clientWidth;
+      const stageH = cropCanvasStage.clientHeight;
+
+      const leftPx = Math.round(box.x_pct * stageW);
+      const topPx = Math.round(box.y_pct * stageH);
+      const widthPx = Math.round(box.w_pct * stageW);
+      const heightPx = Math.round(box.h_pct * stageH);
+
+      cropBox.style.left = leftPx + 'px';
+      cropBox.style.top = topPx + 'px';
+      cropBox.style.width = widthPx + 'px';
+      cropBox.style.height = heightPx + 'px';
+
+      // Update Masks
+      maskTop.style.top = '0';
+      maskTop.style.left = '0';
+      maskTop.style.right = '0';
+      maskTop.style.height = topPx + 'px';
+
+      maskBottom.style.top = (topPx + heightPx) + 'px';
+      maskBottom.style.left = '0';
+      maskBottom.style.right = '0';
+      maskBottom.style.bottom = '0';
+
+      maskLeft.style.top = topPx + 'px';
+      maskLeft.style.left = '0';
+      maskLeft.style.width = leftPx + 'px';
+      maskLeft.style.height = heightPx + 'px';
+
+      maskRight.style.top = topPx + 'px';
+      maskRight.style.left = (leftPx + widthPx) + 'px';
+      maskRight.style.right = '0';
+      maskRight.style.height = heightPx + 'px';
+
+      const wPct = Math.round(box.w_pct * 100);
+      const hPct = Math.round(box.h_pct * 100);
+      cropDimBadge.textContent = `Crop: ${wPct}% × ${hPct}%`;
+      manualCropInfo.innerHTML = `
+        Left: ${Math.round(box.x_pct * 100)}% &bull; Top: ${Math.round(box.y_pct * 100)}%<br>
+        Width: <strong>${wPct}%</strong> &bull; Height: <strong>${hPct}%</strong>
+      `;
+    }
+
+    function updateLivePreview() {
+      const box = getActiveBox();
+      const srcW = pageCanvas.width;
+      const srcH = pageCanvas.height;
+
+      const sx = Math.max(0, Math.floor(box.x_pct * srcW));
+      const sy = Math.max(0, Math.floor(box.y_pct * srcH));
+      const sw = Math.min(srcW - sx, Math.floor(box.w_pct * srcW));
+      const sh = Math.min(srcH - sy, Math.floor(box.h_pct * srcH));
+
+      if (sw <= 0 || sh <= 0) return;
+
+      const maxPreviewWidth = 240;
+      const aspect = sw / sh;
+      const pw = Math.round(maxPreviewWidth);
+      const ph = Math.round(maxPreviewWidth / aspect);
+
+      previewCanvas.width = pw;
+      previewCanvas.height = ph;
+
+      const pCtx = previewCanvas.getContext('2d');
+      pCtx.fillStyle = '#ffffff';
+      pCtx.fillRect(0, 0, pw, ph);
+
+      try {
+        pCtx.drawImage(pageCanvas, sx, sy, sw, sh, 0, 0, pw, ph);
+      } catch (e) {
+        console.warn('Preview draw note:', e);
+      }
+
+      previewDimsText.textContent = `Preview Dimensions: ${sw} × ${sh} px (${Math.round(box.w_pct * 100)}% × ${Math.round(box.h_pct * 100)}%)`;
+    }
+
+    // Interactive Drag and Resize Handlers
+    let dragMode = null; // 'move', 'nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w', 'draw'
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let initialBox = null;
+
+    function getStageCoords(e) {
+      const rect = cropCanvasStage.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = Math.max(0, Math.min(rect.width, clientX - rect.left));
+      const y = Math.max(0, Math.min(rect.height, clientY - rect.top));
+      return { x, y, width: rect.width, height: rect.height };
+    }
+
+    cropOverlay.addEventListener('mousedown', (e) => {
+      const handle = e.target.closest('.crop-handle');
+      const boxEl = e.target.closest('.crop-box');
+      const stage = getStageCoords(e);
+
+      dragStartX = stage.x;
+      dragStartY = stage.y;
+      initialBox = { ...getActiveBox() };
+
+      if (handle) {
+        dragMode = handle.getAttribute('data-handle');
+      } else if (boxEl) {
+        dragMode = 'move';
+      } else {
+        dragMode = 'draw';
+      }
+      e.stopPropagation();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!dragMode) return;
+      const stage = getStageCoords(e);
+      const dx_pct = (stage.x - dragStartX) / stage.width;
+      const dy_pct = (stage.y - dragStartY) / stage.height;
+
+      const box = getActiveBox();
+      const minSize = 0.08;
+
+      if (dragMode === 'move') {
+        let nx = initialBox.x_pct + dx_pct;
+        let ny = initialBox.y_pct + dy_pct;
+        nx = Math.max(0, Math.min(1 - initialBox.w_pct, nx));
+        ny = Math.max(0, Math.min(1 - initialBox.h_pct, ny));
+        box.x_pct = nx;
+        box.y_pct = ny;
+      } else if (dragMode === 'draw') {
+        const curX_pct = stage.x / stage.width;
+        const curY_pct = stage.y / stage.height;
+        const startX_pct = dragStartX / stage.width;
+        const startY_pct = dragStartY / stage.height;
+
+        box.x_pct = Math.min(startX_pct, curX_pct);
+        box.y_pct = Math.min(startY_pct, curY_pct);
+        box.w_pct = Math.max(minSize, Math.abs(curX_pct - startX_pct));
+        box.h_pct = Math.max(minSize, Math.abs(curY_pct - startY_pct));
+      } else {
+        // Resize handle
+        let x0 = initialBox.x_pct;
+        let y0 = initialBox.y_pct;
+        let x1 = initialBox.x_pct + initialBox.w_pct;
+        let y1 = initialBox.y_pct + initialBox.h_pct;
+
+        if (dragMode.includes('w')) x0 = Math.min(x1 - minSize, Math.max(0, initialBox.x_pct + dx_pct));
+        if (dragMode.includes('e')) x1 = Math.max(x0 + minSize, Math.min(1, (initialBox.x_pct + initialBox.w_pct) + dx_pct));
+        if (dragMode.includes('n')) y0 = Math.min(y1 - minSize, Math.max(0, initialBox.y_pct + dy_pct));
+        if (dragMode.includes('s')) y1 = Math.max(y0 + minSize, Math.min(1, (initialBox.y_pct + initialBox.h_pct) + dy_pct));
+
+        box.x_pct = x0;
+        box.y_pct = y0;
+        box.w_pct = x1 - x0;
+        box.h_pct = y1 - y0;
+      }
+
+      applyCropBoxToDOM();
+      updateLivePreview();
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (dragMode) {
+        dragMode = null;
+        applyCropBoxToDOM();
+        updateLivePreview();
+      }
+    });
+
+    // Touch Support
+    cropOverlay.addEventListener('touchstart', (e) => {
+      const handle = e.target.closest('.crop-handle');
+      const boxEl = e.target.closest('.crop-box');
+      const stage = getStageCoords(e);
+      dragStartX = stage.x;
+      dragStartY = stage.y;
+      initialBox = { ...getActiveBox() };
+      dragMode = handle ? handle.getAttribute('data-handle') : (boxEl ? 'move' : 'draw');
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!dragMode) return;
+      const stage = getStageCoords(e);
+      const dx_pct = (stage.x - dragStartX) / stage.width;
+      const dy_pct = (stage.y - dragStartY) / stage.height;
+      const box = getActiveBox();
+      const minSize = 0.08;
+
+      if (dragMode === 'move') {
+        box.x_pct = Math.max(0, Math.min(1 - initialBox.w_pct, initialBox.x_pct + dx_pct));
+        box.y_pct = Math.max(0, Math.min(1 - initialBox.h_pct, initialBox.y_pct + dy_pct));
+      }
+      applyCropBoxToDOM();
+      updateLivePreview();
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      if (dragMode) {
+        dragMode = null;
+        applyCropBoxToDOM();
+        updateLivePreview();
+      }
+    });
+
+    // Page Switching
+    prevPageBtn.onclick = async () => {
+      if (currentPage > 1) {
+        currentPage--;
+        await renderCurrentPage();
+      }
+    };
+
+    nextPageBtn.onclick = async () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        await renderCurrentPage();
+      }
+    };
+
+    resetCropBtn.onclick = () => {
+      pageCropBoxes[currentPage] = { x_pct: 0, y_pct: 0, w_pct: 1.0, h_pct: 1.0 };
+      applyCropBoxToDOM();
+      updateLivePreview();
+      showToast(`Reset crop to full page for Page ${currentPage}`, 'info');
+    };
+
+    manualResetBtn.onclick = resetCropBtn.onclick;
+
+    copyToAllBtn.onclick = () => {
+      const currentBox = { ...getActiveBox() };
+      for (let i = 1; i <= totalPages; i++) {
+        pageCropBoxes[i] = { ...currentBox };
+      }
+      showToast(`Applied Page ${currentPage}'s crop to all ${totalPages} pages`, 'success');
+    };
+
+    manualApplyAllBtn.onclick = copyToAllBtn.onclick;
+
+    // Mode Switching
+    modeManualBtn.onclick = () => {
+      currentMode = 'manual';
+      modeManualBtn.classList.add('active');
+      modeAutoBtn.classList.remove('active');
+      panelManual.style.display = 'block';
+      panelAuto.style.display = 'none';
+      applyCropBoxToDOM();
+      updateLivePreview();
+    };
+
+    modeAutoBtn.onclick = () => {
+      currentMode = 'auto';
+      modeAutoBtn.classList.add('active');
+      modeManualBtn.classList.remove('active');
+      panelAuto.style.display = 'block';
+      panelManual.style.display = 'none';
+      applyAutoPreset();
+    };
+
+    // Auto / Fixed-Size Cropping Logic
+    function computeAutoBox() {
+      const preset = autoPresetSelect.value;
+      const position = autoPositionSelect.value;
+
+      let w = 0.8;
+      let h = 0.8;
+
+      if (preset === 'margins-10') {
+        w = 0.90;
+        h = 0.90;
+      } else if (preset === 'margins-15') {
+        w = 0.85;
+        h = 0.85;
+      } else if (preset === 'header-footer') {
+        w = 0.96;
+        h = 0.70;
+      } else if (preset === 'center-80') {
+        w = 0.80;
+        h = 0.80;
+      } else if (preset === 'square') {
+        w = 0.70;
+        h = 0.70;
+      } else if (preset === 'a4') {
+        w = 0.70;
+        h = 0.70 * 1.414;
+        if (h > 0.95) { h = 0.95; w = h / 1.414; }
+      } else if (preset === 'letter') {
+        w = 0.70;
+        h = 0.70 * 1.294;
+        if (h > 0.95) { h = 0.95; w = h / 1.294; }
+      } else if (preset === 'custom') {
+        w = Math.max(0.1, Math.min(1.0, parseFloat(customWidthInput.value) / 100));
+        h = Math.max(0.1, Math.min(1.0, parseFloat(customHeightInput.value) / 100));
+      }
+
+      let x = (1.0 - w) / 2;
+      let y = (1.0 - h) / 2;
+
+      if (position === 'top-center') {
+        y = 0.04;
+      } else if (position === 'bottom-center') {
+        y = 1.0 - h - 0.04;
+      } else if (position === 'top-left') {
+        x = 0.04;
+        y = 0.04;
+      }
+
+      x = Math.max(0, Math.min(1 - w, x));
+      y = Math.max(0, Math.min(1 - h, y));
+
+      return { x_pct: x, y_pct: y, w_pct: w, h_pct: h };
+    }
+
+    function applyAutoPreset() {
+      const box = computeAutoBox();
+      pageCropBoxes[currentPage] = { ...box };
+      applyCropBoxToDOM();
+      updateLivePreview();
+    }
+
+    autoPresetSelect.onchange = () => {
+      if (autoPresetSelect.value === 'custom') {
+        customDimGroup.style.display = 'block';
+      } else {
+        customDimGroup.style.display = 'none';
+      }
+      applyAutoPreset();
+    };
+
+    autoPositionSelect.onchange = applyAutoPreset;
+    customWidthInput.oninput = applyAutoPreset;
+    customHeightInput.oninput = applyAutoPreset;
+
+    applyFixedToAllBtn.onclick = () => {
+      const box = computeAutoBox();
+      for (let i = 1; i <= totalPages; i++) {
+        pageCropBoxes[i] = { ...box };
+      }
+      applyCropBoxToDOM();
+      updateLivePreview();
+      showToast(`Applied ${autoPresetSelect.options[autoPresetSelect.selectedIndex].text} to all ${totalPages} pages`, 'success');
+    };
+
+    // Uploader Events
+    selectBtn.onclick = () => fileInput.click();
+    document.getElementById('uploadDisk').onclick = () => fileInput.click();
+    trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) handleFile(e.target.files[0]);
+    };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    };
+
+    changePdfBtn.onclick = () => {
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    restartBtn.onclick = () => {
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    // 100% PURE CLIENT-SIDE CROP VIA PDF-LIB (Zero FastAPI calls)
+    processTaskBtn.onclick = async () => {
+      if (!currentPdfBlob || !pdfBytes) {
+        showToast('Please select a PDF document first.', 'error');
+        return;
+      }
+
+      processingModal.classList.add('active');
+      const pBar = document.getElementById('processingProgressFill');
+      const pTxt = document.getElementById('processingPercentText');
+      if (pBar) pBar.style.width = '25%';
+      if (pTxt) pTxt.textContent = '25%';
+
+      setTimeout(async () => {
+        try {
+          if (!window.PDFLib) {
+            throw new Error('PDF-Lib client engine not loaded.');
+          }
+
+          if (pBar) pBar.style.width = '50%';
+          if (pTxt) pTxt.textContent = '50%';
+
+          const pdfDoc = await PDFLib.PDFDocument.load(new Uint8Array(pdfBytes), { ignoreEncryption: true });
+          const pages = pdfDoc.getPages();
+          const autoBox = (currentMode === 'auto') ? computeAutoBox() : null;
+
+          for (let i = 0; i < pages.length; i++) {
+            const page = pages[i];
+            const pNum = i + 1;
+            const box = (currentMode === 'auto') ? autoBox : (pageCropBoxes[pNum] || getDefaultCrop());
+
+            const { width, height } = page.getSize();
+
+            // Calculate PDF coordinates (PDF origin is bottom-left)
+            const cropX = box.x_pct * width;
+            const cropW = box.w_pct * width;
+            const cropH = box.h_pct * height;
+            const cropY = height - (box.y_pct * height) - cropH;
+
+            // Apply crop to both cropBox and mediaBox for universal reader support
+            page.setCropBox(cropX, cropY, cropW, cropH);
+            page.setMediaBox(cropX, cropY, cropW, cropH);
+          }
+
+          if (pBar) pBar.style.width = '85%';
+          if (pTxt) pTxt.textContent = '85%';
+
+          const croppedBytes = await pdfDoc.save();
+          const croppedBlob = new Blob([croppedBytes], { type: 'application/pdf' });
+
+          if (pBar) pBar.style.width = '100%';
+          if (pTxt) pTxt.textContent = '100%';
+
+          const stem = (fileName || 'document').replace(/\.pdf$/i, '');
+          const outName = `cropped_${stem}.pdf`;
+
+          completeTask(
+            croppedBlob,
+            outName,
+            `<span>Processed <strong>100% locally in your browser</strong> (${PDFCore.formatBytes(croppedBlob.size)})</span>`
+          );
+        } catch (err) {
+          console.error('Client-side crop error:', err);
+          processingModal.classList.remove('active');
+          showToast('Crop failed: ' + err.message, 'error');
+        }
+      }, 100);
+    };
+  </script>
+</body>
+</html>

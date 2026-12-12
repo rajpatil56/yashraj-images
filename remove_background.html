@@ -1,0 +1,762 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Remove Image Background Free | Transparent PNG Cutout | Yashraj Images</title>
+  <meta name="description" content="Automatically remove photo backgrounds and export clean transparent PNG cutouts via our local FastAPI background removal engine.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="http://localhost:8000/remove-background.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="Remove Image Background Free | Transparent PNG Cutout | Yashraj Images">
+  <meta property="og:description" content="Automatically remove photo backgrounds and export clean transparent PNG cutouts via our local FastAPI background removal engine.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/remove-background.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Remove Image Background Free | Transparent PNG Cutout | Yashraj Images">
+  <meta name="twitter:description" content="Automatically remove photo backgrounds and export clean transparent PNG cutouts via our local FastAPI background removal engine.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Remove Background - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/remove-background.html",
+      "description": "Automatically remove photo backgrounds and export clean transparent PNG cutouts via our local FastAPI background removal engine.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image Tools",
+          "item": "http://localhost:8000/img.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Remove Background"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What file format do I get after removing a background?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool exports a PNG file with an alpha transparency channel so the background stays clear."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this tool require external cloud API keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Background removal runs locally inside your own FastAPI container."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I place a watermark or text over my cutout afterward?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, open Watermark IMAGE or Photo Editor after downloading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I make the resulting PNG file smaller for my website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it through Compress IMAGE or convert to WebP via Convert from JPG."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo (Pure Logo, No Redundant Text) & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab " style="">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab ">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab active-img">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html" class="">Merge PDF</a></li>
+      <li><a href="split-pdf.html" class="">Split PDF</a></li>
+      <li><a href="compress-pdf.html" class="">Compress PDF</a></li>
+      <li><a href="compress-image.html" class="">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html" class="">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges (No Login/Signup/Pricing) -->
+    <div class="header-badge-group">
+      <span class="badge-offline-pill">Secure Server Processing</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="img.html">Image Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">Remove Background</span></li></ol>
+    </nav>
+
+    <!-- State 1: File Uploader -->
+    <div id="uploaderView" class="tool__workarea">
+      <div class="tool__header">
+        <h1 class="tool__header__title">Remove Background</h1>
+        <h2 class="tool__header__subtitle">Instantly remove the background from any photo. Cut out people, products, or cars automatically.</h2>
+      </div>
+
+      <div id="dropZone" class="uploader-box">
+        <input type="file" id="fileInput" accept="image/*" style="display:none;" multiple>
+        <button id="selectBtn" class="uploader__btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Select images</span>
+        </button>
+
+        <div class="uploader__extra">
+          <button id="uploadDisk" class="uploader__extra__btn" title="Upload from computer">
+            <svg viewBox="0 0 20 19" fill="currentColor">
+              <path d="M4.8 19c-.442 0-.8-.448-.8-1s.358-1 .8-1h10.4c.442 0 .8.448.8 1s-.358 1-.8 1H4.8zM7 15h6l-1 3H8zM2 2v11h16V2H2zM1 0h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="uploader__droptxt">or drop images here</div>
+        <button id="trySampleBtn" class="sample-try-btn">Try with a sample image</button>
+      </div>
+    </div>
+
+    <!-- State 2: Active Workspace -->
+    <div id="workspaceView" class="tool-active-workspace">
+      <div class="workspace-canvas-area" id="canvasArea">
+        <div class="workspace-top-bar">
+          <button id="changeImgBtn" class="btn-tool-action">
+            <span>&larr;</span> Change image
+          </button>
+          <span id="imgDimensionsBadge" style="font-size:12px; font-weight:600; color:#555; padding:4px 10px; background:#f0f2f5; border-radius:4px;"></span>
+          <div class="zoom-controls">
+            <button id="zoomOutBtn" class="btn-tool-action" title="Zoom out">-</button>
+            <span id="zoomLevelDisplay">100%</span>
+            <button id="zoomInBtn" class="btn-tool-action" title="Zoom in">+</button>
+            <button id="zoomFitBtn" class="btn-tool-action" title="Fit to screen">Fit</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="mainCanvas"></canvas>
+          <canvas id="previewCanvas" style="display:none;"></canvas>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header">
+          <h2>Remove Background</h2>
+          <p>One-click automatic background removal</p>
+        </div>
+        <div class="sidebar-content">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px; font-size:13px; color:#475569; line-height:1.6;">
+            <div style="font-weight:700; color:#1e293b; margin-bottom:6px;">3 Simple Steps</div>
+            <div>1. Upload or drop your image</div>
+            <div>2. Click <strong>Remove Background</strong></div>
+            <div>3. Preview &amp; download your transparent PNG</div>
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" class="btn-process">
+            <span>Remove Background</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    
+  <div id="processingModal" class="processing-modal">
+    <div class="processing-modal__content">
+      <div class="processing-modal__spinner"></div>
+      <h3 id="processingTitle">Processing your files...</h3>
+      <h3 id="procTitle" style="display:none;"></h3>
+      <p id="processingSubtitle">Please wait while our secure server processes your image.</p>
+      <div class="processing-progress-bar">
+        <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+      </div>
+      <div id="procBar" style="display:none;"></div>
+      <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+    </div>
+  </div>
+  
+
+    <!-- State 4: Success Screen -->
+    
+  <div id="successScreen" class="success-screen">
+    <div class="success-screen__card" style="max-width:580px; margin:0 auto; padding:32px 24px; background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.08); text-align:center;">
+      <div class="success-screen__check" style="width:60px; height:60px; line-height:60px; font-size:30px; border-radius:50%; background:#22c55e; color:#fff; margin:0 auto 16px;">✓</div>
+      <h2 style="font-size:22px; font-weight:700; color:#1e293b; margin-bottom:6px;">Background Removed Image Successfully Ready!</h2>
+      <p id="successMessage" style="font-size:14px; color:#64748b; margin-bottom:20px;">Your processed image is ready for download. Processed 100% locally in your browser.</p>
+      
+      <!-- Actual Processed Image Preview -->
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:20px; display:flex; flex-direction:column; align-items:center;">
+        <div style="max-height:260px; max-width:100%; overflow:hidden; border-radius:6px; display:flex; align-items:center; justify-content:center; background-color:#ffffff; background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%); background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; border:1px solid #e2e8f0; width:100%;">
+          <img id="processedImagePreview" src="" alt="Processed Image Preview" style="max-height:250px; max-width:100%; object-fit:contain; display:block;">
+        </div>
+        <div id="processedImageMeta" style="margin-top:10px; font-size:13px; font-weight:600; color:#1e293b; word-break:break-all;">-</div>
+      </div>
+
+      <!-- Metrics Card Grid -->
+      <div id="imageResultsGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:20px; text-align:center;">
+        <div>
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Original Size</div>
+          <div id="resOrigSize" style="font-size:15px; font-weight:700; color:#334155; margin-top:4px;">-</div>
+        </div>
+        <div style="border-left:1px solid #e2e8f0; border-right:1px solid #e2e8f0;">
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Output Size</div>
+          <div id="resOutputSize" style="font-size:15px; font-weight:700; color:#22c55e; margin-top:4px;">-</div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Dimensions</div>
+          <div id="resDimensions" style="font-size:15px; font-weight:700; color:#2563eb; margin-top:4px;">-</div>
+        </div>
+      </div>
+
+      <div class="success-screen__actions" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a id="downloadResultBtn" href="#" download="image-no-bg.png" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e; font-weight:600; padding:12px 28px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Image
+        </a>
+        <button id="restartBtn" class="btn btn--lg btn--secondary" style="padding:12px 20px; font-weight:600;">Process Another</button>
+      </div>
+      <div class="success-screen__meta" style="margin-top:16px;">
+        <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Processed 100% locally in browser</span></span>
+      </div>
+    </div>
+  </div>
+  
+    <section class="seo-tool-section" aria-label="About Remove Background">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is Remove Background and How Does It Work?</h2>
+          <p>Remove Background isolates foreground subjects—people, products, logos, or objects—and strips away cluttered backgrounds cleanly into a transparent PNG file. Powered locally inside your FastAPI backend with a streamlined 3-step upload-to-cutout flow.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Streamlined beginner-friendly workflow with automated subject &amp; edge detection.</li><li>Outputs true alpha-transparent PNG files ready for layering anywhere.</li><li>Checkerboard preview lets you verify clean edge cutouts before downloading.</li><li>Runs locally through the FastAPI backend without paid cloud subscription keys.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> FastAPI Backend (Local Background Removal Engine)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: JPG, PNG, WebP</span><span class="seo-format-badge">Output: Transparent PNG (.png)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Creating clean white-or-transparent product shots for ecommerce listings.</li><li>Isolating portraits and team headshots for resumes, ID badges, or slide decks.</li><li>Cutting out logos and icons for banners without jagged edges.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use Remove Background Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Upload Photo</strong>Select or drop a JPG, PNG, or WebP photo into the upload zone.</li><li><strong>Process Cutout</strong>Click Remove Background to separate the foreground subject automatically.</li><li><strong>Inspect Transparency</strong>Preview the transparent result over the checkerboard background.</li><li><strong>Download Transparent PNG</strong>Save your cutout PNG ready for thumbnails, stores, or slides.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>What file format do I get after removing a background?</h3><p>The tool exports a PNG file with an alpha transparency channel so the background stays clear.</p></div><div class="seo-faq-item"><h3>Does this tool require external cloud API keys?</h3><p>No. Background removal runs locally inside your own FastAPI container.</p></div><div class="seo-faq-item"><h3>Can I place a watermark or text over my cutout afterward?</h3><p>Yes, open Watermark IMAGE or Photo Editor after downloading.</p></div><div class="seo-faq-item"><h3>How can I make the resulting PNG file smaller for my website?</h3><p>Run it through Compress IMAGE or convert to WebP via Convert from JPG.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="photo-editor.html"><span class="seo-related-card__title">Photo Editor</span><span class="seo-related-card__desc">Edit photos online with preset filters (Vintage, B&amp;W, Sepia, Vibrant), Brightness/Contrast/Saturation sliders, frames, and stickers.</span></a><a class="seo-related-card" href="upscale-image.html"><span class="seo-related-card__title">Upscale Image</span><span class="seo-related-card__desc">Enlarge images by 2x Ultra HD or 4x Super Res with Natural, Crisp, or Ultra edge sharpening.</span></a><a class="seo-related-card" href="watermark-image.html"><span class="seo-related-card__title">Watermark IMAGE</span><span class="seo-related-card__desc">Add custom text watermarks (4 fonts, size, opacity) or upload a brand logo stamp onto your photos with flexible positioning.</span></a><a class="seo-related-card" href="compress-image.html"><span class="seo-related-card__title">Compress IMAGE</span><span class="seo-related-card__desc">Compress JPG, PNG, WebP, GIF, and SVG images directly inside your browser with Recommended, Less, More, or manual quality presets.</span></a><a class="seo-related-card" href="crop-image.html"><span class="seo-related-card__title">Crop IMAGE</span><span class="seo-related-card__desc">Crop JPG, PNG, WebP, or GIF images using interactive visual handles, exact X/Y/Width/Height pixel boxes, or 1:1, 16:9, 4:3, and 3:4 presets.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand" style="margin-bottom:24px;">
+      <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+      </a>
+      <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+        The premier open-access PDF and image workbench. Built with secure server-side processing for PDF tools and fast browser tools for image workflows. No subscriptions, no registration, and secure handling of your files.
+      </p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="sign-pdf.html">Sign PDF</a></li>
+          <li><a href="watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="compress-image.html">Compress IMAGE</a></li>
+          <li><a href="resize-image.html">Resize IMAGE</a></li>
+          <li><a href="crop-image.html">Crop IMAGE</a></li>
+          <li><a href="photo-editor.html">Photo Editor</a></li>
+          <li><a href="upscale-image.html">Upscale Image</a></li>
+          <li><a href="remove-background.html">Remove Background</a></li>
+          <li><a href="meme-generator.html">Meme Generator</a></li>
+          <li><a href="blur-face.html">Blur Face</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Convert Tools</h4>
+        <ul>
+          <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="powerpoint-to-pdf.html">PowerPoint to PDF</a></li>
+          <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="convert-to-jpg.html">Convert to JPG</a></li>
+          <li><a href="jpg-to-image.html">Convert from JPG</a></li>
+          <li><a href="html-to-image.html">HTML to Image</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Yashraj Images</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="pdf.html">PDF Hub</a></li>
+          <li><a href="img.html">Image Hub</a></li>
+          <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="copyright" style="font-size:13px; color:#a0aec0;">
+        &copy; 2026 Yashraj Images. Secure Server-Side Processing. All rights reserved.
+      </div>
+      <div style="font-size:13px; color:#a0aec0;">
+        Secure Server Uploads &bull; Fast Processing &bull; Free &amp; Open
+      </div>
+    </div>
+  </div>
+</footer>
+  
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script src="assets/vendor/browser-image-compression.js"></script>
+  <script src="assets/vendor/compressor.min.js"></script>
+  <script src="assets/vendor/pica.min.js"></script>
+  <script src="assets/vendor/fabric.min.js"></script>
+  <script src="assets/vendor/cropper.min.js"></script>
+  <script src="assets/js/api-client.js"></script>
+  <script src="assets/js/image-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const DEFAULT_SAMPLE = 'assets/img/sample/landscape.svg';
+    
+    let currentImage = null;
+    let originalSize = 1200000;
+    let originalFileName = 'image.jpg';
+    let currentBlob = null;
+
+    const uploaderView = document.getElementById('uploaderView');
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const fileInput = document.getElementById('fileInput');
+    const selectBtn = document.getElementById('selectBtn');
+    const dropZone = document.getElementById('dropZone');
+    const trySampleBtn = document.getElementById('trySampleBtn');
+    const mainCanvas = document.getElementById('mainCanvas');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const changeImgBtn = document.getElementById('changeImgBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const imgDimensionsBadge = document.getElementById('imgDimensionsBadge');
+
+    
+
+    let activeBlobUrl = null;
+    let zoomScale = 1;
+
+    function applyZoom(newZoom) {
+      zoomScale = Math.max(0.25, Math.min(3, newZoom));
+      mainCanvas.style.transform = `scale(${zoomScale})`;
+      mainCanvas.style.transformOrigin = 'center center';
+      const disp = document.getElementById('zoomLevelDisplay');
+      if (disp) disp.textContent = Math.round(zoomScale * 100) + '%';
+    }
+    const zoomOutBtn = document.getElementById('zoomOutBtn');
+    const zoomInBtn = document.getElementById('zoomInBtn');
+    const zoomFitBtn = document.getElementById('zoomFitBtn');
+    if (zoomOutBtn) zoomOutBtn.onclick = () => applyZoom(zoomScale - 0.15);
+    if (zoomInBtn) zoomInBtn.onclick = () => applyZoom(zoomScale + 0.15);
+    if (zoomFitBtn) zoomFitBtn.onclick = () => applyZoom(1);
+
+    async function ensureRasterBlob(blob, loadedImg, fileName) {
+      const isSvg = (blob && blob.type && blob.type.includes('svg')) || (fileName || '').toLowerCase().endsWith('.svg');
+      if (!isSvg && blob) return { blob, fileName };
+      const c = document.createElement('canvas');
+      c.width = loadedImg.width;
+      c.height = loadedImg.height;
+      c.getContext('2d').drawImage(loadedImg.element, 0, 0);
+      const pngBlob = await new Promise(res => c.toBlob(res, 'image/png'));
+      return { blob: pngBlob, fileName: (fileName || 'sample.svg').replace(/\.svg$/i, '.png') };
+    }
+
+    // Native client-side fallback adapted from imagetoolkit-main flood-fill algorithm (100% local)
+    async function autoRemoveBackgroundLocal(loadedImg) {
+      const c = document.createElement('canvas');
+      const w = loadedImg.width;
+      const h = loadedImg.height;
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(loadedImg.element, 0, 0);
+      const imageData = ctx.getImageData(0, 0, w, h);
+      const d = imageData.data;
+
+      // Sample corner pixel as automatic background reference
+      const bgR = d[0], bgG = d[1], bgB = d[2];
+      const tol = 35;
+      const visited = new Uint8Array(w * h);
+      const queue = [];
+
+      const colorDist = (pi) => Math.hypot(d[pi] - bgR, d[pi + 1] - bgG, d[pi + 2] - bgB);
+      const enqueueIfMatch = (x, y) => {
+        const idx = y * w + x;
+        if (visited[idx]) return;
+        if (colorDist(idx * 4) <= tol) {
+          visited[idx] = 1;
+          queue.push(idx);
+        }
+      };
+
+      for (let x = 0; x < w; x++) { enqueueIfMatch(x, 0); enqueueIfMatch(x, h - 1); }
+      for (let y = 1; y < h - 1; y++) { enqueueIfMatch(0, y); enqueueIfMatch(w - 1, y); }
+
+      let head = 0;
+      while (head < queue.length) {
+        const idx = queue[head++];
+        const pi = idx * 4;
+        const dist = colorDist(pi);
+        if (dist <= tol) d[pi + 3] = 0;
+        else if (dist <= tol + 20) d[pi + 3] = Math.round(((dist - tol) / 20) * d[pi + 3]);
+
+        const x = idx % w;
+        const y = (idx - x) / w;
+        const neighbors = [];
+        if (x > 0) neighbors.push(idx - 1);
+        if (x < w - 1) neighbors.push(idx + 1);
+        if (y > 0) neighbors.push(idx - w);
+        if (y < h - 1) neighbors.push(idx + w);
+        for (const nIdx of neighbors) {
+          if (!visited[nIdx] && colorDist(nIdx * 4) <= tol + 20) {
+            visited[nIdx] = 1;
+            queue.push(nIdx);
+          }
+        }
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      return await new Promise(res => c.toBlob(res, 'image/png'));
+    }
+
+    function completeTask(blobOrRes, outFileName, statsHtml, outWidth, outHeight) {
+      const blob = (blobOrRes && blobOrRes.blob) ? blobOrRes.blob : (blobOrRes || new Blob(['IMAGE'], { type: 'image/png' }));
+
+      if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+      activeBlobUrl = URL.createObjectURL(blob);
+
+      processingModal.classList.remove('active');
+      workspaceView.classList.remove('active');
+      successScreen.classList.add('active');
+
+      const previewImg = document.getElementById('processedImagePreview');
+      if (previewImg) previewImg.src = activeBlobUrl;
+
+      const metaName = document.getElementById('processedImageMeta');
+      if (metaName) metaName.textContent = outFileName;
+
+      const msgEl = document.getElementById('successMessage');
+      if (msgEl) msgEl.textContent = 'Background removed automatically. Transparent PNG ready to download.';
+
+      const elOrig = document.getElementById('resOrigSize');
+      const elComp = document.getElementById('resOutputSize');
+      const elDims = document.getElementById('resDimensions');
+
+      const w = outWidth || (currentImage ? currentImage.width : 0);
+      const h = outHeight || (currentImage ? currentImage.height : 0);
+      if (elOrig) elOrig.textContent = ImageCore.formatBytes(originalSize);
+      if (elComp) elComp.textContent = ImageCore.formatBytes(blob.size);
+      if (elDims) elDims.textContent = (w && h ? `${w} × ${h} px` : '-');
+
+      if (statsHtml) {
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = statsHtml;
+      }
+
+      downloadResultBtn.href = activeBlobUrl;
+      downloadResultBtn.download = outFileName;
+      downloadResultBtn.onclick = () => {
+        showToast('Download started: ' + outFileName, 'success');
+      };
+    }
+
+    async function handleFile(fileOrUrl) {
+      try {
+        let loaded;
+        if (typeof fileOrUrl === 'string') {
+          const resp = await fetch(fileOrUrl);
+          currentBlob = await resp.blob();
+          loaded = await ImageCore.loadImage(currentBlob);
+          originalSize = currentBlob.size || 1250000;
+          originalFileName = fileOrUrl.split('/').pop() || 'sample_landscape.jpg';
+        } else {
+          currentBlob = fileOrUrl;
+          originalSize = fileOrUrl.size || 1200000;
+          originalFileName = fileOrUrl.name || 'image.jpg';
+          loaded = await ImageCore.loadImage(fileOrUrl);
+        }
+        currentImage = loaded;
+
+        // Render preview
+        mainCanvas.width = loaded.width;
+        mainCanvas.height = loaded.height;
+        const ctx = mainCanvas.getContext('2d');
+        ctx.drawImage(loaded.element, 0, 0);
+
+        if (imgDimensionsBadge) {
+          imgDimensionsBadge.textContent = loaded.width + ' × ' + loaded.height + ' px';
+        }
+
+        if (window.onImageLoaded) window.onImageLoaded(loaded);
+
+        uploaderView.style.display = 'none';
+        workspaceView.classList.add('active');
+        successScreen.classList.remove('active');
+        showToast('Image loaded successfully!', 'success');
+      } catch (err) {
+        showToast('Could not load image: ' + err.message, 'error');
+      }
+    }
+
+    window.onImageSelected = handleFile;
+    selectBtn.onclick = () => fileInput.click();
+    document.getElementById('uploadDisk').onclick = () => fileInput.click();
+    trySampleBtn.onclick = () => handleFile(DEFAULT_SAMPLE);
+
+    fileInput.onchange = (e) => {
+      if (e.target.files.length) handleFile(e.target.files[0]);
+    };
+
+    dropZone.ondragover = (e) => { e.preventDefault(); dropZone.classList.add('dragover'); };
+    dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+    dropZone.ondrop = (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    };
+
+    changeImgBtn.onclick = () => {
+      if (fileInput) fileInput.value = '';
+      workspaceView.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    restartBtn.onclick = () => {
+      if (fileInput) fileInput.value = '';
+      successScreen.classList.remove('active');
+      uploaderView.style.display = 'flex';
+    };
+
+    processTaskBtn.onclick = async () => {
+      if (!currentImage) return;
+      processingModal.classList.add('active');
+      const procBar = document.getElementById('processingProgressFill') || document.getElementById('procBar');
+      const procPct = document.getElementById('processingPercentText');
+      if (procBar) procBar.style.width = '30%';
+      if (procPct) procPct.textContent = '30%';
+
+      try {
+        const prepared = await ensureRasterBlob(currentBlob, currentImage, originalFileName);
+        const defaultName = prepared.fileName.replace(/\.[^/.]+$/, '') + '-no-bg.png';
+        const fd = new FormData();
+        fd.append('file', prepared.blob, prepared.fileName);
+        fd.append('mode', 'auto');
+        fd.append('tolerance', '35');
+
+        if (procBar) procBar.style.width = '70%';
+        if (procPct) procPct.textContent = '70%';
+
+        let outBlob = null;
+        let outW = currentImage.width;
+        let outH = currentImage.height;
+        let outName = defaultName;
+
+        try {
+          const resp = await fetch('/api/remove-background', { method: 'POST', body: fd });
+          if (resp.ok) {
+            outBlob = await resp.blob();
+            outW = parseInt(resp.headers.get('x-output-width') || String(currentImage.width), 10);
+            outH = parseInt(resp.headers.get('x-output-height') || String(currentImage.height), 10);
+            outName = resp.headers.get('x-output-filename') || defaultName;
+          }
+        } catch (_) {
+          // Local backend unavailable; use native local flood-fill fallback below
+        }
+
+        if (!outBlob) {
+          outBlob = await autoRemoveBackgroundLocal(currentImage);
+        }
+
+        if (procBar) procBar.style.width = '100%';
+        if (procPct) procPct.textContent = '100%';
+        completeTask(
+          outBlob,
+          outName,
+          '<span>Background Removed &bull; <strong>Transparent PNG</strong></span>',
+          outW,
+          outH
+        );
+      } catch (err) {
+        console.error('Remove background error:', err);
+        processingModal.classList.remove('active');
+        showToast('Processing error: ' + err.message, 'error');
+      }
+    };
+  
+  </script>
+</body>
+</html>

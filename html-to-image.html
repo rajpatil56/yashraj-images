@@ -1,0 +1,735 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML to Image Converter Free | Convert HTML &amp; CSS to PNG or JPG | Yashraj Images</title>
+  <meta name="description" content="Render HTML and CSS code or uploaded .html files inside a sandboxed preview and export lossless PNG or compact JPG locally in browser.">
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/web.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+
+  <!-- YASHRAJ_SEO_HEAD_START -->
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="http://localhost:8000/html-to-image.html">
+  <meta property="og:site_name" content="Yashraj Images">
+  <meta property="og:title" content="HTML to Image Converter Free | Convert HTML &amp; CSS to PNG or JPG | Yashraj Images">
+  <meta property="og:description" content="Render HTML and CSS code or uploaded .html files inside a sandboxed preview and export lossless PNG or compact JPG locally in browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="http://localhost:8000/html-to-image.html">
+  <meta property="og:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HTML to Image Converter Free | Convert HTML &amp; CSS to PNG or JPG | Yashraj Images">
+  <meta name="twitter:description" content="Render HTML and CSS code or uploaded .html files inside a sandboxed preview and export lossless PNG or compact JPG locally in browser.">
+  <meta name="twitter:image" content="http://localhost:8000/assets/img/og-yashraj.png">
+  <link rel="stylesheet" href="assets/css/seo.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "HTML to IMAGE - Yashraj Images",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "url": "http://localhost:8000/html-to-image.html",
+      "description": "Render HTML and CSS code or uploaded .html files inside a sandboxed preview and export lossless PNG or compact JPG locally in browser.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "http://localhost:8000/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Image Tools",
+          "item": "http://localhost:8000/img.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HTML to IMAGE"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is my HTML code sent to an external rendering API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. HTML renders inside a sandboxed local iframe and converts to PNG/JPG locally in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I load an existing .html file from my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Click Load .html File in the top bar to open local .html or .htm files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between PNG and JPG output here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PNG preserves sharp CSS borders, typography, and transparency losslessly; JPG produces smaller files with adjustable quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Need a multi-page vector PDF from HTML instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use HTML to PDF for selectable-text PDF documents."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- YASHRAJ_SEO_HEAD_END -->
+</head>
+<body class="tool-view">
+  
+<header class="header">
+  <nav style="max-width:1440px; margin:0 auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; height:72px;">
+    
+    <!-- Brand Logo (Pure Logo, No Redundant Text) & Suite Switcher -->
+    <div style="display:flex; align-items:center; gap:20px;">
+      <a class="brand brand-link" href="index.html" title="Yashraj Images">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="200" height="52">
+      </a>
+
+      <!-- Suite Tabs Switcher -->
+      <div class="suite-switcher-bar">
+        <a href="index.html" class="suite-switch-tab " style="">
+          All Tools (40)
+        </a>
+        <a href="pdf.html" class="suite-switch-tab ">
+          PDF Tools (27)
+        </a>
+        <a href="img.html" class="suite-switch-tab active-img">
+          Image Tools (13)
+        </a>
+      </div>
+    </div>
+
+    <!-- Navigation Menu Items -->
+    <ul class="menu__main">
+      <li><a href="merge-pdf.html" class="">Merge PDF</a></li>
+      <li><a href="split-pdf.html" class="">Split PDF</a></li>
+      <li><a href="compress-pdf.html" class="">Compress PDF</a></li>
+      <li><a href="compress-image.html" class="">Compress IMAGE</a></li>
+      <li><a href="photo-editor.html" class="">Photo Editor</a></li>
+      
+      <!-- Combined Mega Dropdown -->
+      <li class="nav-has-dropdown">
+        <span>All Tools <i style="font-size:10px; margin-left:4px;">▼</i></span>
+        <div class="nav-dropdown--full" style="width:860px; left:-340px;">
+          <div class="dropdown-grid-4">
+            
+            <!-- Col 1: Organize & Optimize PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Organize &amp; Optimize PDF</div>
+              <a href="merge-pdf.html" class="dropdown-item">Merge PDF</a>
+              <a href="split-pdf.html" class="dropdown-item">Split PDF</a>
+              <a href="compress-pdf.html" class="dropdown-item">Compress PDF</a>
+              <a href="organize-pdf.html" class="dropdown-item">Organize PDF</a>
+              <a href="rotate-pdf.html" class="dropdown-item">Rotate PDF</a>
+              <a href="crop-pdf.html" class="dropdown-item">Crop PDF</a>
+              <a href="page-numbers-pdf.html" class="dropdown-item">Page Numbers</a>
+              <a href="compare-pdf.html" class="dropdown-item">Compare PDF</a>
+              <a href="repair-pdf.html" class="dropdown-item">Repair PDF</a>
+            </div>
+
+            <!-- Col 2: Convert to/from PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Convert PDF</div>
+              <a href="pdf-to-jpg.html" class="dropdown-item">PDF to JPG</a>
+              <a href="jpg-to-pdf.html" class="dropdown-item">JPG to PDF</a>
+              <a href="pdf-to-word.html" class="dropdown-item">PDF to Word</a>
+              <a href="word-to-pdf.html" class="dropdown-item">Word to PDF</a>
+              <a href="pdf-to-powerpoint.html" class="dropdown-item">PDF to PowerPoint</a>
+              <a href="powerpoint-to-pdf.html" class="dropdown-item">PowerPoint to PDF</a>
+              <a href="pdf-to-excel.html" class="dropdown-item">PDF to Excel</a>
+              <a href="excel-to-pdf.html" class="dropdown-item">Excel to PDF</a>
+              <a href="pdf-to-pdfa.html" class="dropdown-item">PDF to PDF/A</a>
+              <a href="html-to-pdf.html" class="dropdown-item">HTML to PDF</a>
+            </div>
+
+            <!-- Col 3: Security & Edit PDF -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-red, #e5322d);">Security &amp; Edit PDF</div>
+              <a href="sign-pdf.html" class="dropdown-item">Sign PDF</a>
+              <a href="watermark-pdf.html" class="dropdown-item">Watermark PDF</a>
+              <a href="protect-pdf.html" class="dropdown-item">Protect PDF</a>
+              <a href="unlock-pdf.html" class="dropdown-item">Unlock PDF</a>
+              <a href="edit-pdf.html" class="dropdown-item">Edit PDF</a>
+              <a href="redact-pdf.html" class="dropdown-item">Redact PDF</a>
+              <a href="ocr-pdf.html" class="dropdown-item">OCR PDF</a>
+              <a href="scan-pdf.html" class="dropdown-item">Scan to PDF</a>
+            </div>
+
+            <!-- Col 4: Image Tools -->
+            <div class="dropdown-col">
+              <div class="dropdown-col-title" style="color:var(--brand-blue, #4a7aab);">Image Tools Suite</div>
+              <a href="compress-image.html" class="dropdown-item">Compress IMAGE</a>
+              <a href="resize-image.html" class="dropdown-item">Resize IMAGE</a>
+              <a href="crop-image.html" class="dropdown-item">Crop IMAGE</a>
+              <a href="convert-to-jpg.html" class="dropdown-item">Convert to JPG</a>
+              <a href="jpg-to-image.html" class="dropdown-item">Convert from JPG</a>
+              <a href="photo-editor.html" class="dropdown-item">Photo Editor Studio</a>
+              <a href="upscale-image.html" class="dropdown-item">Upscale Image</a>
+              <a href="remove-background.html" class="dropdown-item">Remove Background</a>
+              <a href="watermark-image.html" class="dropdown-item">Watermark IMAGE</a>
+              <a href="meme-generator.html" class="dropdown-item">Meme Generator</a>
+              <a href="rotate-image.html" class="dropdown-item">Rotate IMAGE</a>
+              <a href="html-to-image.html" class="dropdown-item">HTML to Image</a>
+              <a href="blur-face.html" class="dropdown-item">Blur Face</a>
+            </div>
+
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Header Action Badges (No Login/Signup/Pricing) -->
+    <div class="header-badge-group">
+      <span class="badge-offline-pill">Secure Server Processing</span>
+      <span class="badge-free-pill">Free &amp; Open</span>
+    </div>
+
+  </nav>
+</header>
+  
+
+  <main style="display:flex; flex-direction:column; flex:1;">
+    <nav class="seo-breadcrumbs" aria-label="Breadcrumb">
+      <ol><li><a href="index.html">Home</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><a href="img.html">Image Tools</a></li><li><span class="seo-breadcrumbs__sep" aria-hidden="true">/</span><span aria-current="page">HTML to IMAGE</span></li></ol>
+    </nav>
+    <div class="seo-tool-intro-bar">
+      <div class="seo-tool-intro-bar__inner">
+        <h1>HTML to IMAGE</h1>
+        <p>Convert HTML &amp; CSS code or .html files into crisp PNG or JPG images locally in your browser.</p>
+      </div>
+    </div>
+
+    <!-- Interactive HTML to Image Workspace -->
+    <div id="workspaceView" class="tool-active-workspace active" style="display:flex;">
+      <div class="workspace-canvas-area" id="canvasArea" style="background:#f1f5f9; overflow:auto; padding:16px;">
+        <div class="workspace-top-bar" style="flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:15px; color:#1e293b;">HTML &amp; CSS to Image</strong>
+            <input type="file" id="htmlFileInput" accept=".html,.htm,text/html" style="display:none;">
+            <button id="uploadHtmlBtn" type="button" class="btn-tool-action">Load .html File</button>
+            <button id="loadSampleHtmlBtn" type="button" class="btn-tool-action">Reset Sample</button>
+          </div>
+          <span id="imgDimensionsBadge" style="font-size:12px; font-weight:600; color:#475569; padding:4px 10px; background:#fff; border:1px solid #e2e8f0; border-radius:4px;">600 px width &bull; 100% Client-Side</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; width:100%; align-items:start;">
+          <!-- HTML & CSS Editor -->
+          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label for="htmlInput" style="font-size:13px; font-weight:700; color:#1e293b; margin:0;">HTML &amp; CSS Code</label>
+              <button id="previewBtn" type="button" class="btn-tool-action" style="background:#1e293b; color:#fff; border-color:#1e293b; padding:5px 12px; font-size:12px;">Update Preview</button>
+            </div>
+            <textarea id="htmlInput" rows="16" spellcheck="false" style="width:100%; box-sizing:border-box; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; line-height:1.5; padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#0f172a; color:#34d399; resize:vertical;">&lt;style&gt;
+  .card {
+    padding: 40px;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    color: #ffffff;
+    border-radius: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+  }
+  .card h1 { font-size: 28px; margin: 0 0 10px 0; }
+  .card p { font-size: 16px; opacity: 0.92; margin: 0; }
+&lt;/style&gt;
+&lt;div class="card"&gt;
+  &lt;h1&gt;Hello Local Toolkit!&lt;/h1&gt;
+  &lt;p&gt;Rendered 100% client-side in your browser.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+          </div>
+
+          <!-- Isolated Iframe Live Preview -->
+          <div style="background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:13px; font-weight:700; color:#1e293b;">Live Isolated Preview</span>
+              <span style="font-size:11px; font-weight:600; color:#15803d; background:#dcfce7; padding:2px 8px; border-radius:10px;">Sandboxed Iframe</span>
+            </div>
+            <div id="previewScrollBox" style="background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; padding:12px; overflow:auto; min-height:280px; display:flex; justify-content:center; align-items:flex-start;">
+              <iframe id="htmlPreviewFrame" sandbox="allow-same-origin" title="Isolated HTML Preview" style="border:none; background:transparent; width:600px; min-height:240px; display:block;"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Controls -->
+      <aside class="tool-sidebar-panel">
+        <div class="sidebar-header">
+          <h2>HTML to IMAGE</h2>
+          <p>Render HTML &amp; CSS locally in browser</p>
+        </div>
+        <div class="sidebar-content">
+          <div class="option-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div>
+              <label for="renderWidth">Width (px)</label>
+              <input type="number" id="renderWidth" class="form-control" value="600" min="160" max="2560">
+            </div>
+            <div>
+              <label for="renderHeight">Height (px, 0=Auto)</label>
+              <input type="number" id="renderHeight" class="form-control" value="0" min="0" max="4000">
+            </div>
+          </div>
+
+          <div class="option-group">
+            <label for="htmlOutputFmt">Primary Format</label>
+            <select id="htmlOutputFmt" class="form-control">
+              <option value="png" selected>PNG (Lossless / Transparent)</option>
+              <option value="jpg">JPG (Compact)</option>
+            </select>
+          </div>
+
+          <div class="option-group">
+            <label for="jpgQuality" style="display:flex; justify-content:space-between;">
+              <span>JPG Quality</span>
+              <span id="jpgQualityVal">0.9</span>
+            </label>
+            <input type="range" id="jpgQuality" min="0.1" max="1" step="0.05" value="0.9" style="width:100%;">
+          </div>
+
+          <div class="option-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button id="downloadPng" type="button" class="btn-tool-action" style="justify-content:center; padding:10px; background:#4f46e5; color:#fff; border-color:#4f46e5; font-weight:600;">Download PNG</button>
+            <button id="downloadJpg" type="button" class="btn-tool-action" style="justify-content:center; padding:10px; background:#059669; color:#fff; border-color:#059669; font-weight:600;">Download JPG</button>
+          </div>
+
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:12px; font-size:12px; color:#166534; line-height:1.5;">
+            <strong>100% Offline &amp; Local:</strong> Renders inside a sandboxed browser iframe and converts via local Canvas/HTML2Canvas with zero server uploads.
+          </div>
+        </div>
+        <div class="sidebar-footer">
+          <button id="processTaskBtn" type="button" class="btn-process">
+            <span>Convert &amp; Preview</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- State 3: Processing Modal -->
+    
+  <div id="processingModal" class="processing-modal">
+    <div class="processing-modal__content">
+      <div class="processing-modal__spinner"></div>
+      <h3 id="processingTitle">Processing your files...</h3>
+      <h3 id="procTitle" style="display:none;"></h3>
+      <p id="processingSubtitle">Please wait while our secure server processes your image.</p>
+      <div class="processing-progress-bar">
+        <div id="processingProgressFill" class="processing-progress-bar__fill" style="width: 0%"></div>
+      </div>
+      <div id="procBar" style="display:none;"></div>
+      <span id="processingPercentText" style="font-size: 13px; color: #718096; margin-top: 8px; display: inline-block;">0%</span>
+    </div>
+  </div>
+  
+
+    <!-- State 4: Success Screen -->
+    
+  <div id="successScreen" class="success-screen">
+    <div class="success-screen__card" style="max-width:580px; margin:0 auto; padding:32px 24px; background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.08); text-align:center;">
+      <div class="success-screen__check" style="width:60px; height:60px; line-height:60px; font-size:30px; border-radius:50%; background:#22c55e; color:#fff; margin:0 auto 16px;">✓</div>
+      <h2 style="font-size:22px; font-weight:700; color:#1e293b; margin-bottom:6px;">HTML Snapshot Image Successfully Ready!</h2>
+      <p id="successMessage" style="font-size:14px; color:#64748b; margin-bottom:20px;">Your processed image is ready for download. Processed 100% locally in your browser.</p>
+      
+      <!-- Actual Processed Image Preview -->
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:20px; display:flex; flex-direction:column; align-items:center;">
+        <div style="max-height:260px; max-width:100%; overflow:hidden; border-radius:6px; display:flex; align-items:center; justify-content:center; background:#ffffff; border:1px solid #e2e8f0; width:100%;">
+          <img id="processedImagePreview" src="" alt="Processed Image Preview" style="max-height:250px; max-width:100%; object-fit:contain; display:block;">
+        </div>
+        <div id="processedImageMeta" style="margin-top:10px; font-size:13px; font-weight:600; color:#1e293b; word-break:break-all;">-</div>
+      </div>
+
+      <!-- Metrics Card Grid -->
+      <div id="imageResultsGrid" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-bottom:20px; text-align:center;">
+        <div>
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Original Size</div>
+          <div id="resOrigSize" style="font-size:15px; font-weight:700; color:#334155; margin-top:4px;">-</div>
+        </div>
+        <div style="border-left:1px solid #e2e8f0; border-right:1px solid #e2e8f0;">
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Output Size</div>
+          <div id="resOutputSize" style="font-size:15px; font-weight:700; color:#22c55e; margin-top:4px;">-</div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:600; color:#64748b; text-transform:uppercase; letter-spacing:0.5px;">Dimensions</div>
+          <div id="resDimensions" style="font-size:15px; font-weight:700; color:#2563eb; margin-top:4px;">-</div>
+        </div>
+      </div>
+
+      <div class="success-screen__actions" style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a id="downloadResultBtn" href="#" download="processed_image.jpg" class="btn btn--lg btn--danger" style="background:#22c55e; border-color:#22c55e; font-weight:600; padding:12px 28px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download Processed Image
+        </a>
+        <button id="restartBtn" class="btn btn--lg btn--secondary" style="padding:12px 20px; font-weight:600;">Process Another</button>
+      </div>
+      <div class="success-screen__meta" style="margin-top:16px;">
+        <span id="outputStatsBadge" class="badge-stat"><span id="successStatsBadge">Processed 100% locally in browser</span></span>
+      </div>
+    </div>
+  </div>
+  
+    <section class="seo-tool-section" aria-label="About HTML to IMAGE">
+      <div class="seo-tool-section__inner">
+        <div class="seo-tool-overview">
+          <h2>What Is HTML to IMAGE and How Does It Work?</h2>
+          <p>HTML to IMAGE converts HTML and CSS snippets or uploaded .html/.htm files into crisp PNG or JPG graphics directly inside your browser. Preview your markup in a sandboxed iframe, set exact pixel width and height, and download lossless PNGs or adjustable-quality JPGs.</p>
+        </div>
+
+        <div class="seo-tool-grid-2">
+          <div class="seo-panel">
+            <h3>Key Features</h3>
+            <ul><li>Live HTML &amp; CSS code editor plus local .html / .htm file loading.</li><li>Isolated sandboxed iframe preview updates on demand.</li><li>Configurable Width (160-2560 px), optional Height, and JPG Quality (0.1-1.0).</li><li>100% client-side conversion to PNG or JPG via local HTML2Canvas.</li></ul>
+          </div>
+          <div class="seo-panel">
+            <h3>Supported Formats &amp; Processing Engine</h3>
+            <p style="font-size:14px; color:#334155; margin:0 0 10px;"><strong>Execution Mode:</strong> Local Browser (Sandboxed Iframe + HTML2Canvas)</p>
+            <div class="seo-format-badges"><span class="seo-format-badge">Input: HTML &amp; CSS Code or .html / .htm File</span><span class="seo-format-badge">Output: PNG (Lossless) or JPG (Compact)</span></div>
+            <h3 style="margin-top:20px;">Common Use Cases</h3>
+            <ul><li>Generating social share cards, hero banners, and UI badges from HTML/CSS.</li><li>Turning styled HTML email components or tables into PNG images.</li><li>Capturing crisp UI mockups offline without taking manual screenshots.</li></ul>
+          </div>
+        </div>
+
+        <h2>How to Use HTML to IMAGE Step by Step</h2>
+        <ol class="seo-steps-list"><li><strong>Enter or Load HTML/CSS</strong>Type/paste HTML and CSS into the editor or click Load .html File.</li><li><strong>Adjust Width &amp; Height</strong>Set target render Width (px) and optional Height (0 = auto), then click Update Preview.</li><li><strong>Pick PNG or JPG</strong>Choose PNG for lossless/transparent output or JPG with custom quality.</li><li><strong>Download Snapshot</strong>Click Download PNG, Download JPG, or Convert &amp; Preview to save your image.</li></ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="seo-faq-list"><div class="seo-faq-item"><h3>Is my HTML code sent to an external rendering API?</h3><p>No. HTML renders inside a sandboxed local iframe and converts to PNG/JPG locally in your browser.</p></div><div class="seo-faq-item"><h3>Can I load an existing .html file from my computer?</h3><p>Yes. Click Load .html File in the top bar to open local .html or .htm files.</p></div><div class="seo-faq-item"><h3>What is the difference between PNG and JPG output here?</h3><p>PNG preserves sharp CSS borders, typography, and transparency losslessly; JPG produces smaller files with adjustable quality.</p></div><div class="seo-faq-item"><h3>Need a multi-page vector PDF from HTML instead?</h3><p>Use HTML to PDF for selectable-text PDF documents.</p></div></div>
+
+        <h2>Related PDF &amp; Image Tools</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="html-to-pdf.html"><span class="seo-related-card__title">HTML to PDF</span><span class="seo-related-card__desc">Convert HTML files (.</span></a><a class="seo-related-card" href="compress-image.html"><span class="seo-related-card__title">Compress IMAGE</span><span class="seo-related-card__desc">Compress JPG, PNG, WebP, GIF, and SVG images directly inside your browser with Recommended, Less, More, or manual quality presets.</span></a><a class="seo-related-card" href="resize-image.html"><span class="seo-related-card__title">Resize IMAGE</span><span class="seo-related-card__desc">Resize JPG, PNG, WebP, GIF, or SVG images by exact width/height pixels or percentage (25%, 50%, 75%, 150%) right in your browser.</span></a><a class="seo-related-card" href="crop-image.html"><span class="seo-related-card__title">Crop IMAGE</span><span class="seo-related-card__desc">Crop JPG, PNG, WebP, or GIF images using interactive visual handles, exact X/Y/Width/Height pixel boxes, or 1:1, 16:9, 4:3, and 3:4 presets.</span></a><a class="seo-related-card" href="watermark-image.html"><span class="seo-related-card__title">Watermark IMAGE</span><span class="seo-related-card__desc">Add custom text watermarks (4 fonts, size, opacity) or upload a brand logo stamp onto your photos with flexible positioning.</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand" style="margin-bottom:24px;">
+      <a class="brand-link" href="index.html" style="display:inline-flex; align-items:center;">
+        <img src="assets/img/logo.png" alt="Yashraj Images" class="brand-logo-img" width="230" height="60">
+      </a>
+      <p style="margin-top:12px; font-size:14px; color:#718096; max-width:480px; line-height:1.5;">
+        The premier open-access PDF and image workbench. Built with secure server-side processing for PDF tools and fast browser tools for image workflows. No subscriptions, no registration, and secure handling of your files.
+      </p>
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>PDF Tools</h4>
+        <ul>
+          <li><a href="merge-pdf.html">Merge PDF</a></li>
+          <li><a href="split-pdf.html">Split PDF</a></li>
+          <li><a href="compress-pdf.html">Compress PDF</a></li>
+          <li><a href="pdf-to-word.html">PDF to Word</a></li>
+          <li><a href="pdf-to-jpg.html">PDF to JPG</a></li>
+          <li><a href="sign-pdf.html">Sign PDF</a></li>
+          <li><a href="watermark-pdf.html">Watermark PDF</a></li>
+          <li><a href="protect-pdf.html">Protect PDF</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Image Tools</h4>
+        <ul>
+          <li><a href="compress-image.html">Compress IMAGE</a></li>
+          <li><a href="resize-image.html">Resize IMAGE</a></li>
+          <li><a href="crop-image.html">Crop IMAGE</a></li>
+          <li><a href="photo-editor.html">Photo Editor</a></li>
+          <li><a href="upscale-image.html">Upscale Image</a></li>
+          <li><a href="remove-background.html">Remove Background</a></li>
+          <li><a href="meme-generator.html">Meme Generator</a></li>
+          <li><a href="blur-face.html">Blur Face</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Convert Tools</h4>
+        <ul>
+          <li><a href="jpg-to-pdf.html">JPG to PDF</a></li>
+          <li><a href="word-to-pdf.html">Word to PDF</a></li>
+          <li><a href="powerpoint-to-pdf.html">PowerPoint to PDF</a></li>
+          <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+          <li><a href="convert-to-jpg.html">Convert to JPG</a></li>
+          <li><a href="jpg-to-image.html">Convert from JPG</a></li>
+          <li><a href="html-to-image.html">HTML to Image</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About &amp; Info</h4>
+        <ul>
+          <li><a href="about.html">About Yashraj Images</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="pdf.html">PDF Hub</a></li>
+          <li><a href="img.html">Image Hub</a></li>
+          <li><a href="guides.html">How-To Guides</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom" style="margin-top:30px; padding-top:20px; border-top:1px solid #edf2f7; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div class="copyright" style="font-size:13px; color:#a0aec0;">
+        &copy; 2026 Yashraj Images. Secure Server-Side Processing. All rights reserved.
+      </div>
+      <div style="font-size:13px; color:#a0aec0;">
+        Secure Server Uploads &bull; Fast Processing &bull; Free &amp; Open
+      </div>
+    </div>
+  </div>
+</footer>
+  
+
+  <!-- Local Offline-First Vendor Dependencies -->
+  <script src="assets/vendor/html2canvas.min.js"></script>
+  <script src="assets/js/image-core.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    const SAMPLE_HTML = `<style>
+  .card {
+    padding: 40px;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    color: #ffffff;
+    border-radius: 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.25);
+  }
+  .card h1 { font-size: 28px; margin: 0 0 10px 0; }
+  .card p { font-size: 16px; opacity: 0.92; margin: 0; }
+</style>
+<div class="card">
+  <h1>Hello Local Toolkit!</h1>
+  <p>Rendered 100% client-side in your browser.</p>
+</div>`;
+
+    const workspaceView = document.getElementById('workspaceView');
+    const successScreen = document.getElementById('successScreen');
+    const processingModal = document.getElementById('processingModal');
+    const htmlInput = document.getElementById('htmlInput');
+    const htmlFileInput = document.getElementById('htmlFileInput');
+    const uploadHtmlBtn = document.getElementById('uploadHtmlBtn');
+    const loadSampleHtmlBtn = document.getElementById('loadSampleHtmlBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const htmlPreviewFrame = document.getElementById('htmlPreviewFrame');
+    const renderWidth = document.getElementById('renderWidth');
+    const renderHeight = document.getElementById('renderHeight');
+    const htmlOutputFmt = document.getElementById('htmlOutputFmt');
+    const jpgQuality = document.getElementById('jpgQuality');
+    const jpgQualityVal = document.getElementById('jpgQualityVal');
+    const downloadPng = document.getElementById('downloadPng');
+    const downloadJpg = document.getElementById('downloadJpg');
+    const processTaskBtn = document.getElementById('processTaskBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const downloadResultBtn = document.getElementById('downloadResultBtn');
+    const imgDimensionsBadge = document.getElementById('imgDimensionsBadge');
+
+    let activeBlobUrl = null;
+    let frameReadyPromise = Promise.resolve();
+
+    function getConfiguredDimensions() {
+      const w = Math.max(160, Math.min(2560, parseInt(renderWidth.value || '600', 10) || 600));
+      const h = Math.max(0, Math.min(4000, parseInt(renderHeight.value || '0', 10) || 0));
+      return { w, h };
+    }
+
+    function updatePreview() {
+      const { w, h } = getConfiguredDimensions();
+      htmlPreviewFrame.style.width = w + 'px';
+      htmlPreviewFrame.style.height = (h > 0 ? h : 280) + 'px';
+      if (imgDimensionsBadge) {
+        imgDimensionsBadge.textContent = `${w}×${h > 0 ? h : 'Auto'} px • 100% Client-Side`;
+      }
+
+      const code = htmlInput.value || '';
+      const fullDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:12px;box-sizing:border-box;background:transparent;width:${w}px;${h > 0 ? 'min-height:' + h + 'px;' : ''}}</style></head><body>${code}</body></html>`;
+
+      frameReadyPromise = new Promise((resolve) => {
+        const onLoad = () => {
+          htmlPreviewFrame.removeEventListener('load', onLoad);
+          try {
+            const doc = htmlPreviewFrame.contentDocument;
+            if (doc && doc.body && h === 0) {
+              const autoH = Math.max(180, doc.body.scrollHeight + 4);
+              htmlPreviewFrame.style.height = autoH + 'px';
+            }
+          } catch (_) {}
+          resolve();
+        };
+        htmlPreviewFrame.addEventListener('load', onLoad);
+        htmlPreviewFrame.srcdoc = fullDoc;
+      });
+      return frameReadyPromise;
+    }
+
+    async function renderHtmlToBlob(format) {
+      await updatePreview();
+      await frameReadyPromise;
+      const doc = htmlPreviewFrame.contentDocument;
+      if (!doc || !doc.body) {
+        throw new Error('Isolated preview iframe is not ready.');
+      }
+
+      const { w, h } = getConfiguredDimensions();
+      const targetH = h > 0 ? h : Math.max(120, doc.body.scrollHeight);
+      const isJpg = format === 'jpg' || format === 'jpeg';
+      const canvas = await html2canvas(doc.body, {
+        width: w,
+        height: targetH,
+        windowWidth: w,
+        windowHeight: targetH,
+        scale: 2,
+        useCORS: false,
+        allowTaint: false,
+        backgroundColor: isJpg ? '#ffffff' : null,
+        logging: false,
+      });
+
+      const mime = isJpg ? 'image/jpeg' : 'image/png';
+      const q = Math.max(0.1, Math.min(1, parseFloat(jpgQuality.value || '0.9') || 0.9));
+      const blob = await new Promise(res => canvas.toBlob(res, mime, isJpg ? q : undefined));
+      if (!blob) throw new Error('Failed to encode rendered image.');
+
+      const ext = isJpg ? 'jpg' : 'png';
+      const origSize = new Blob([htmlInput.value || '']).size;
+      return {
+        blob,
+        filename: `rendered-html.${ext}`,
+        width: canvas.width,
+        height: canvas.height,
+        origSize,
+        fmtLabel: ext.toUpperCase(),
+      };
+    }
+
+    async function downloadDirect(format) {
+      try {
+        const res = await renderHtmlToBlob(format);
+        const url = URL.createObjectURL(res.blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = res.filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`Downloaded ${res.filename} (${res.width}×${res.height})`, 'success');
+      } catch (err) {
+        console.error('HTML to Image error:', err);
+        showToast('Conversion failed: ' + err.message, 'error');
+      }
+    }
+
+    previewBtn.addEventListener('click', updatePreview);
+    renderWidth.addEventListener('change', updatePreview);
+    renderHeight.addEventListener('change', updatePreview);
+    jpgQuality.addEventListener('input', () => {
+      jpgQualityVal.textContent = parseFloat(jpgQuality.value).toFixed(2).replace(/0$/, '');
+    });
+
+    if (uploadHtmlBtn) uploadHtmlBtn.addEventListener('click', () => htmlFileInput.click());
+    if (htmlFileInput) {
+      htmlFileInput.addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        htmlInput.value = await f.text();
+        await updatePreview();
+        showToast('Loaded ' + f.name + ' locally', 'success');
+        htmlFileInput.value = '';
+      });
+    }
+    if (loadSampleHtmlBtn) {
+      loadSampleHtmlBtn.addEventListener('click', () => {
+        htmlInput.value = SAMPLE_HTML;
+        updatePreview();
+      });
+    }
+
+    downloadPng.addEventListener('click', () => downloadDirect('png'));
+    downloadJpg.addEventListener('click', () => downloadDirect('jpg'));
+
+    processTaskBtn.addEventListener('click', async () => {
+      processingModal.classList.add('active');
+      const procBar = document.getElementById('processingProgressFill') || document.getElementById('procBar');
+      const procPct = document.getElementById('processingPercentText');
+      if (procBar) procBar.style.width = '40%';
+      if (procPct) procPct.textContent = '40%';
+
+      try {
+        const fmt = htmlOutputFmt.value || 'png';
+        const res = await renderHtmlToBlob(fmt);
+
+        if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = URL.createObjectURL(res.blob);
+
+        if (procBar) procBar.style.width = '100%';
+        if (procPct) procPct.textContent = '100%';
+
+        processingModal.classList.remove('active');
+        workspaceView.classList.remove('active');
+        workspaceView.style.display = 'none';
+        successScreen.classList.add('active');
+
+        const previewImg = document.getElementById('processedImagePreview');
+        if (previewImg) previewImg.src = activeBlobUrl;
+        const metaName = document.getElementById('processedImageMeta');
+        if (metaName) metaName.textContent = res.filename;
+        const elOrig = document.getElementById('resOrigSize');
+        const elComp = document.getElementById('resOutputSize');
+        const elDims = document.getElementById('resDimensions');
+        if (elOrig) elOrig.textContent = ImageCore.formatBytes(res.origSize);
+        if (elComp) elComp.textContent = ImageCore.formatBytes(res.blob.size);
+        if (elDims) elDims.textContent = `${res.width} × ${res.height} px`;
+
+        const statsBadge = document.getElementById('successStatsBadge');
+        if (statsBadge) statsBadge.innerHTML = `<span>Rendered Locally &bull; <strong>${res.fmtLabel}</strong></span>`;
+
+        downloadResultBtn.href = activeBlobUrl;
+        downloadResultBtn.download = res.filename;
+        downloadResultBtn.onclick = () => showToast('Download started: ' + res.filename, 'success');
+      } catch (err) {
+        console.error('HTML render error:', err);
+        processingModal.classList.remove('active');
+        showToast('Conversion failed: ' + err.message, 'error');
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      successScreen.classList.remove('active');
+      workspaceView.style.display = 'flex';
+      workspaceView.classList.add('active');
+    });
+
+    window.addEventListener('DOMContentLoaded', updatePreview);
+    if (document.readyState !== 'loading') updatePreview();
+  </script>
+</body>
+</html>

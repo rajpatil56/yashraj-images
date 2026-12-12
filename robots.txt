@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /backend/
+Disallow: /tests/
+Disallow: /research_extracted/
+Disallow: /backup_before_fastapi/
+
+Sitemap: http://localhost:8000/sitemap.xml

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <rect width="600" height="400" fill="#f4f1de"/>
+  <!-- Red dress girl (left) -->
+  <ellipse cx="120" cy="220" rx="35" ry="70" fill="#e76f51"/>
+  <circle cx="120" cy="120" r="30" fill="#fcd5ce"/>
+  <text x="120" y="320" font-family="sans-serif" font-weight="bold" font-size="14" fill="#333" text-anchor="middle">NEW THING</text>
+  <!-- Boyfriend (middle) turning head -->
+  <ellipse cx="300" cy="230" rx="42" ry="85" fill="#457b9d"/>
+  <circle cx="300" cy="115" r="32" fill="#fcd5ce"/>
+  <!-- Boyfriend looking back -->
+  <circle cx="285" cy="115" r="5" fill="#1d3557"/>
+  <text x="300" y="340" font-family="sans-serif" font-weight="bold" font-size="14" fill="#333" text-anchor="middle">ME / YOU</text>
+  <!-- Girlfriend (right) looking shocked -->
+  <ellipse cx="480" cy="235" rx="38" ry="75" fill="#2a9d8f"/>
+  <circle cx="480" cy="125" r="30" fill="#fcd5ce"/>
+  <!-- Angry eyes -->
+  <path d="M465 115 L478 122 M495 122 L485 115" stroke="#111" stroke-width="3"/>
+  <circle cx="472" cy="125" r="4" fill="#111"/>
+  <circle cx="488" cy="125" r="4" fill="#111"/>
+  <text x="480" y="340" font-family="sans-serif" font-weight="bold" font-size="14" fill="#333" text-anchor="middle">CURRENT RESPONSIBILITIES</text>
+</svg>
