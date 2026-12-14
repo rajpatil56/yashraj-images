@@ -726,7 +726,7 @@
         if (procBar) procBar.style.width = '70%';
         if (procPct) procPct.textContent = '70%';
 
-        const resp = await fetch('/api/convert-from-jpg', { method: 'POST', body: fd });
+        const resp = await ApiClient.apiFetch('/api/convert-from-jpg', { method: 'POST', body: fd });
         if (!resp.ok) {
           let errMsg = `Server returned HTTP ${resp.status}`;
           try { const errJson = await resp.json(); if (errJson.message || errJson.detail) errMsg = errJson.message || errJson.detail; } catch (_) {}

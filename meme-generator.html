@@ -851,7 +851,7 @@
         let outName = defaultName;
 
         try {
-          const resp = await fetch('/api/meme-generator', { method: 'POST', body: fd });
+          const resp = await ApiClient.apiFetch('/api/meme-generator', { method: 'POST', body: fd });
           if (resp.ok) {
             outBlob = await resp.blob();
             outW = parseInt(resp.headers.get('x-output-width') || String(currentImage.width), 10);

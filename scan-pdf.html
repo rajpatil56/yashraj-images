@@ -674,7 +674,7 @@
 
         if (pBar) pBar.style.width = '70%';
 
-        const response = await fetch('/api/pdf/scan-pdf', {
+        const response = await ApiClient.apiFetch('/api/pdf/scan-pdf', {
           method: 'POST',
           body: fd
         });

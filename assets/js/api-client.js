@@ -1,69 +1,158 @@
 /**
  * Yashraj Images & PDF API Client - FastAPI Integration
- * Handles genuine server-side PDF processing and background job orchestration.
+ * Centralized API routing, async job orchestration, and upload validation.
  */
 
 var ApiClient = window.ApiClient = (() => {
+  // Single centralized backend API base URL (Instabox Docker backend via Cloudflare HTTPS tunnel)
+  const DEFAULT_API_BASE_URL = 'https://why-compared-weights-gnome.trycloudflare.com';
+  const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB (matches Nginx & FastAPI limits)
+  const LARGE_ASYNC_THRESHOLD_BYTES = 10 * 1024 * 1024; // 10 MB -> use Celery async jobs
+  const HEALTH_CACHE_TTL_MS = 30000;
+
+  // Heavy PDF/document endpoints dispatched through /api/jobs/create + polling
+  const ASYNC_JOB_TASKS = new Set([
+    'ocr', 'ocr-pdf',
+    'pdf-to-word', 'word-to-pdf',
+    'pdf-to-powerpoint', 'powerpoint-to-pdf',
+    'pdf-to-excel', 'excel-to-pdf',
+    'pdf-to-pdfa', 'convert-pdf-to-pdfa',
+    'html-to-pdf',
+    'repair', 'repair-pdf'
+  ]);
+
   let serverAvailable = null;
+  let lastHealthCheckAt = 0;
 
   function getApiBase() {
     if (typeof window !== 'undefined' && window.API_BASE_URL) {
-      return window.API_BASE_URL.replace(/\/+$/, '');
+      return String(window.API_BASE_URL).trim().replace(/\/+$/, '');
+    }
+    if (typeof document !== 'undefined') {
+      const meta = document.querySelector('meta[name="yashraj-api-base"]');
+      if (meta && meta.content && meta.content.trim()) {
+        return meta.content.trim().replace(/\/+$/, '');
+      }
     }
     if (typeof window !== 'undefined' && window.location && window.location.protocol.startsWith('http')) {
-      if (window.location.port === '8000') {
+      const host = (window.location.hostname || '').toLowerCase();
+      const port = window.location.port || '';
+      if ((host === 'localhost' || host === '127.0.0.1') && (port === '8000' || port === '80' || port === '')) {
         return '';
       }
-      const host = window.location.hostname || '127.0.0.1';
-      return `${window.location.protocol}//${host}:8000`;
     }
-    return 'http://127.0.0.1:8000';
+    return DEFAULT_API_BASE_URL;
   }
 
   function buildUrl(path) {
-    if (path.startsWith('http://') || path.startsWith('https://')) {
+    if (typeof path === 'string' && (path.startsWith('http://') || path.startsWith('https://'))) {
       return path;
     }
     const base = getApiBase();
-    const cleanPath = path.startsWith('/') ? path : '/' + path;
+    const cleanPath = String(path || '').startsWith('/') ? String(path) : '/' + String(path || '');
     return `${base}${cleanPath}`;
   }
 
-  async function checkServer() {
-    if (serverAvailable === true) return true;
-    try {
-      const ctrl = new AbortController();
-      const tid = setTimeout(() => ctrl.abort(), 3000);
-      const res = await fetch(buildUrl('/api/health'), { method: 'GET', signal: ctrl.signal });
-      clearTimeout(tid);
-      if (res.ok) {
-        serverAvailable = true;
-        return true;
-      }
-    } catch (e) {
-      // Try fallback direct localhost:8000
-      try {
-        const ctrl = new AbortController();
-        const tid = setTimeout(() => ctrl.abort(), 3000);
-        const res = await fetch('http://127.0.0.1:8000/api/health', { method: 'GET', signal: ctrl.signal });
-        clearTimeout(tid);
-        if (res.ok) {
-          window.API_BASE_URL = 'http://127.0.0.1:8000';
-          serverAvailable = true;
-          return true;
+  function getFormDataUploadBytes(formData) {
+    if (!(formData instanceof FormData)) return 0;
+    const seen = new Set();
+    let total = 0;
+    for (const [, value] of formData.entries()) {
+      if (value instanceof Blob) {
+        const key = `${value.name || 'blob'}:${value.size}:${value.type || ''}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          total += value.size || 0;
         }
-      } catch (_) {}
+      }
     }
-    serverAvailable = false;
+    return total;
+  }
+
+  function validateUploadSize(formData) {
+    if (!(formData instanceof FormData)) return 0;
+    let total = 0;
+    const seen = new Set();
+    for (const [, value] of formData.entries()) {
+      if (value instanceof Blob) {
+        if (value.size > MAX_UPLOAD_BYTES) {
+          throw new Error(`File "${value.name || 'upload'}" exceeds the 100 MB upload limit.`);
+        }
+        const key = `${value.name || 'blob'}:${value.size}:${value.type || ''}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          total += value.size || 0;
+        }
+      }
+    }
+    if (total > MAX_UPLOAD_BYTES) {
+      throw new Error('Total upload size exceeds the 100 MB backend limit.');
+    }
+    return total;
+  }
+
+  function closeProcessingModalWithError(message) {
     if (typeof document !== 'undefined') {
       const pModal = document.getElementById('processingModal');
       if (pModal && pModal.classList.contains('active')) {
         pModal.classList.remove('active');
-        if (typeof showToast === 'function') {
-          showToast('Processing server is unavailable. Please ensure the backend service is running.', 'error');
-        }
       }
     }
+    if (typeof showToast === 'function' && message) {
+      showToast(message, 'error');
+    }
+  }
+
+  function updateProgressUI(pct) {
+    if (typeof document === 'undefined' || typeof pct !== 'number') return;
+    const pBar = document.getElementById('processingProgressFill') || document.getElementById('procBar');
+    if (pBar) pBar.style.width = `${pct}%`;
+    const pPct = document.getElementById('procPct');
+    if (pPct) pPct.textContent = `${Math.round(pct)}%`;
+  }
+
+  async function apiFetch(endpoint, options = {}) {
+    if (options && options.body instanceof FormData) {
+      validateUploadSize(options.body);
+    }
+    const targetUrl = buildUrl(endpoint);
+    return await fetch(targetUrl, options);
+  }
+
+  async function checkServer() {
+    const now = Date.now();
+    if (serverAvailable === true && (now - lastHealthCheckAt) < HEALTH_CACHE_TTL_MS) {
+      return true;
+    }
+    try {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), 6000);
+      const res = await fetch(buildUrl('/api/health'), { method: 'GET', signal: ctrl.signal });
+      clearTimeout(tid);
+      if (res.ok) {
+        serverAvailable = true;
+        lastHealthCheckAt = Date.now();
+        return true;
+      }
+    } catch (e) {
+      if (typeof window !== 'undefined' && window.location && window.location.protocol === 'http:') {
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 3000);
+          const res = await fetch('http://127.0.0.1:8000/api/health', { method: 'GET', signal: ctrl.signal });
+          clearTimeout(tid);
+          if (res.ok) {
+            window.API_BASE_URL = 'http://127.0.0.1:8000';
+            serverAvailable = true;
+            lastHealthCheckAt = Date.now();
+            return true;
+          }
+        } catch (_) {}
+      }
+    }
+    serverAvailable = false;
+    lastHealthCheckAt = Date.now();
+    closeProcessingModalWithError('Processing server is unavailable. Please ensure the backend service is running.');
     return false;
   }
 
@@ -192,32 +281,60 @@ var ApiClient = window.ApiClient = (() => {
     }
   }
 
+  function extractPdfTaskType(endpoint) {
+    const clean = String(endpoint || '').split('?')[0].replace(/\/+$/, '');
+    const match = clean.match(/^\/api\/pdf\/([a-zA-Z0-9_-]+)$/);
+    if (!match) return null;
+    return match[1].toLowerCase().replace(/_/g, '-');
+  }
+
+  function buildJobFormData(taskType, sourceFormData) {
+    const jobFd = new FormData();
+    jobFd.append('task_type', taskType);
+
+    const seenFiles = new Set();
+    if (sourceFormData instanceof FormData) {
+      for (const [key, value] of sourceFormData.entries()) {
+        if (value instanceof Blob) {
+          const dedupeKey = `${value.name || 'blob'}:${value.size}:${value.type || ''}`;
+          if (!seenFiles.has(dedupeKey)) {
+            seenFiles.add(dedupeKey);
+            jobFd.append('files', value, value.name || 'upload.pdf');
+          }
+        } else if (key !== 'task_type') {
+          jobFd.append(key, value);
+        }
+      }
+    }
+    return jobFd;
+  }
+
   async function pollJob(jobId, onProgress) {
-    const maxAttempts = 120; // 60 seconds
+    const maxAttempts = 300; // Up to 5 minutes (matches Celery task_time_limit=300s)
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
-      await new Promise(r => setTimeout(r, 500));
+      await new Promise(r => setTimeout(r, attempt < 20 ? 500 : 1000));
       const res = await fetch(buildUrl(`/api/jobs/${jobId}/status`));
       if (!res.ok) continue;
       const data = await res.json();
-      
+
       if (typeof onProgress === 'function' && typeof data.progress === 'number') {
         onProgress(data.progress);
       }
 
       if (data.status === 'completed') {
-        // Download result
         const dlRes = await fetch(buildUrl(`/api/jobs/${jobId}/download`));
         if (!dlRes.ok) throw new Error('Failed to retrieve completed job artifact.');
         const blob = await dlRes.blob();
+        const meta = data.meta || {};
         return {
           blob,
           filename: data.output_filename || 'processed_document.pdf',
-          originalSize: data.meta ? data.meta.originalSize : 0,
-          compressedSize: data.meta ? data.meta.compressedSize : blob.size,
-          savingsPct: data.meta ? data.meta.savingsPct : 0,
-          savedBytes: data.meta ? data.meta.savedBytes : Math.max(0, (data.meta ? data.meta.originalSize : 0) - blob.size),
-          alreadyOptimized: data.meta ? !!data.meta.alreadyOptimized : false,
-          message: data.meta ? (data.meta.message || '') : ''
+          originalSize: meta.originalSize || 0,
+          compressedSize: meta.compressedSize || blob.size,
+          savingsPct: meta.savingsPct || 0,
+          savedBytes: meta.savedBytes !== undefined ? meta.savedBytes : Math.max(0, (meta.originalSize || 0) - blob.size),
+          alreadyOptimized: !!meta.alreadyOptimized,
+          message: meta.message || ''
         };
       } else if (data.status === 'failed') {
         throw new Error(data.error || 'Server-side task processing failed.');
@@ -229,26 +346,38 @@ var ApiClient = window.ApiClient = (() => {
   async function callApi(endpoint, formData) {
     const isOnline = await checkServer();
     if (!isOnline) {
-      const msg = 'Yashraj PDF Cloud Backend is not reachable at http://127.0.0.1:8000. Please ensure the backend server is running.';
-      if (typeof showToast === 'function') showToast(msg, 'error');
-      const pModal = document.getElementById('processingModal');
-      if (pModal) pModal.classList.remove('active');
+      const msg = `Yashraj Backend API is not reachable at ${getApiBase() || window.location.origin}. Please try again shortly.`;
+      closeProcessingModalWithError(msg);
       throw new Error(msg);
     }
 
-    // Auto-inject missing parameters from DOM
     if (formData instanceof FormData) {
       autoCollectDomParams(formData);
     }
 
     try {
-      const targetUrl = buildUrl(endpoint);
+      const totalBytes = validateUploadSize(formData);
+      const pdfTaskType = extractPdfTaskType(endpoint);
+      const shouldUseAsyncJob = !!(
+        pdfTaskType &&
+        (
+          (ASYNC_JOB_TASKS.has(pdfTaskType) && (pdfTaskType !== 'html-to-pdf' || totalBytes > 0)) ||
+          (totalBytes >= LARGE_ASYNC_THRESHOLD_BYTES &&
+            pdfTaskType !== 'compare' &&
+            pdfTaskType !== 'compare-pdf' &&
+            pdfTaskType !== 'scan' &&
+            pdfTaskType !== 'scan-pdf')
+        )
+      );
+
+      const targetUrl = shouldUseAsyncJob ? buildUrl('/api/jobs/create') : buildUrl(endpoint);
+      const requestBody = shouldUseAsyncJob ? buildJobFormData(pdfTaskType, formData) : formData;
+
       const res = await fetch(targetUrl, {
         method: 'POST',
-        body: formData
+        body: requestBody
       });
 
-      // Handle Error Responses cleanly
       if (!res.ok) {
         let errorMsg = `Server error (HTTP ${res.status})`;
         try {
@@ -256,24 +385,17 @@ var ApiClient = window.ApiClient = (() => {
           errorMsg = errData.message || errData.detail || errorMsg;
         } catch (_) {}
 
-        const pModal = document.getElementById('processingModal');
-        if (pModal) pModal.classList.remove('active');
-        if (typeof showToast === 'function') {
-          showToast(errorMsg, 'error');
-        }
+        closeProcessingModalWithError(errorMsg);
         throw new Error(errorMsg);
       }
 
       const contentType = res.headers.get('content-type') || '';
 
-      // Check if response is a Background Job JSON
+      // Handle Background Job JSON (both async job creation & server-queued tasks)
       if (contentType.includes('application/json')) {
         const json = await res.json();
         if (json.job_id) {
-          const pBar = document.getElementById('processingProgressFill') || document.getElementById('procBar');
-          return await pollJob(json.job_id, (pct) => {
-            if (pBar) pBar.style.width = `${pct}%`;
-          });
+          return await pollJob(json.job_id, updateProgressUI);
         }
       }
 
@@ -304,16 +426,18 @@ var ApiClient = window.ApiClient = (() => {
         message: res.headers.get('x-compress-message') || ''
       };
     } catch (err) {
-      const pModal = document.getElementById('processingModal');
-      if (pModal) pModal.classList.remove('active');
-      if (typeof showToast === 'function') {
-        showToast(err.message, 'error');
-      }
+      closeProcessingModalWithError(err.message);
       throw err;
     }
   }
 
   return {
+    DEFAULT_API_BASE_URL,
+    MAX_UPLOAD_BYTES,
+    getApiBase,
+    buildUrl,
+    apiFetch,
+    validateUploadSize,
     checkServer,
     callApi,
     pollJob

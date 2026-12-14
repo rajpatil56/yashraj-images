@@ -726,7 +726,7 @@
         let outName = defaultName;
 
         try {
-          const resp = await fetch('/api/remove-background', { method: 'POST', body: fd });
+          const resp = await ApiClient.apiFetch('/api/remove-background', { method: 'POST', body: fd });
           if (resp.ok) {
             outBlob = await resp.blob();
             outW = parseInt(resp.headers.get('x-output-width') || String(currentImage.width), 10);
