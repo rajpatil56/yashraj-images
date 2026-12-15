@@ -26,9 +26,9 @@ jobs:
       REDIS_TAG: 7.4.12-alpine
 
     steps:
-      - name: Free runner disk space for large ML/Office image
+      - name: Free runner disk space
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
           df -h
 
       - name: Checkout repository
@@ -41,22 +41,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Clean non-runtime artifacts from build context (keep code/Dockerfile untouched)
+      - name: Mirror and push Redis 7.4.12-alpine
         run: |
-          if [ -e .env ]; then
-            echo "ERROR: .env file detected in repository!" >&2
-            exit 1
-          fi
-          rm -rf .git node_modules backup_before_fastapi tests backend/temp_storage __pycache__
-          rm -f *.md *.pdf *.png *.jpeg *.docx *.pptx *.xlsx
-
-      - name: Build and verify custom FastAPI/Celery backend image
-        run: |
-          IMAGE="${REGISTRY}/${OWNER}/imagelover-backend:${BACKEND_TAG}"
-          docker build --platform linux/amd64 -t "${IMAGE}" .
-          docker run --rm --entrypoint sh "${IMAGE}" -c "test ! -e /app/.env && python3 -c 'import fastapi, uvicorn, celery, redis, fitz, pikepdf, PIL; print(\"BACKEND_IMAGE_OK\")'"
+          IMAGE="${REGISTRY}/${OWNER}/imagelover-redis:${REDIS_TAG}"
+          docker pull --platform linux/amd64 "docker.io/library/redis:${REDIS_TAG}"
+          docker tag "docker.io/library/redis:${REDIS_TAG}" "${IMAGE}"
           docker push "${IMAGE}"
-          echo "BACKEND_IMAGE=${IMAGE}" >> "$GITHUB_ENV"
+          docker rmi "docker.io/library/redis:${REDIS_TAG}" "${IMAGE}" || true
 
       - name: Build and push custom Nginx reverse-proxy image
         run: |
@@ -71,27 +62,38 @@ jobs:
           docker build --platform linux/amd64 -t "${IMAGE}" /tmp/nginx-ctx
           docker run --rm --entrypoint sh "${IMAGE}" -c "grep -q 'proxy_pass http://web:8000;' /etc/nginx/nginx.conf && echo NGINX_IMAGE_OK"
           docker push "${IMAGE}"
-          echo "NGINX_IMAGE=${IMAGE}" >> "$GITHUB_ENV"
+          docker rmi "${IMAGE}" nginx:1.31.11-alpine || true
 
-      - name: Mirror and tag Stirling-PDF 3.6.1
+      - name: Mirror and push Stirling-PDF 3.6.1
         run: |
           IMAGE="${REGISTRY}/${OWNER}/imagelover-stirling-pdf:${STIRLING_TAG}"
           docker pull --platform linux/amd64 "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}"
           docker tag "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}" "${IMAGE}"
           docker push "${IMAGE}"
-          echo "STIRLING_IMAGE=${IMAGE}" >> "$GITHUB_ENV"
+          docker rmi "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}" "${IMAGE}" || true
+          df -h
 
-      - name: Mirror and tag Redis 7.4.12-alpine
+      - name: Clean non-runtime artifacts from build context
         run: |
-          IMAGE="${REGISTRY}/${OWNER}/imagelover-redis:${REDIS_TAG}"
-          docker pull --platform linux/amd64 "docker.io/library/redis:${REDIS_TAG}"
-          docker tag "docker.io/library/redis:${REDIS_TAG}" "${IMAGE}"
+          if [ -e .env ]; then
+            echo "ERROR: .env file detected in repository!" >&2
+            exit 1
+          fi
+          rm -rf .git node_modules backup_before_fastapi tests backend/temp_storage __pycache__
+          rm -f *.md *.pdf *.png *.jpeg *.docx *.pptx *.xlsx
+
+      - name: Build custom FastAPI/Celery backend image
+        run: |
+          IMAGE="${REGISTRY}/${OWNER}/imagelover-backend:${BACKEND_TAG}"
+          docker build --platform linux/amd64 -t "${IMAGE}" .
+
+      - name: Verify custom FastAPI/Celery backend image
+        run: |
+          IMAGE="${REGISTRY}/${OWNER}/imagelover-backend:${BACKEND_TAG}"
+          docker run --rm --entrypoint sh "${IMAGE}" -c 'test ! -e /app/.env && python3 -c "import fastapi, uvicorn, celery, redis, fitz, pikepdf, PIL; print(\"BACKEND_IMAGE_OK\")"'
+
+      - name: Push custom FastAPI/Celery backend image
+        run: |
+          IMAGE="${REGISTRY}/${OWNER}/imagelover-backend:${BACKEND_TAG}"
           docker push "${IMAGE}"
-          echo "REDIS_IMAGE=${IMAGE}" >> "$GITHUB_ENV"
-
-      - name: Verify pushed manifests in GHCR
-        run: |
-          for img in "${BACKEND_IMAGE}" "${NGINX_IMAGE}" "${STIRLING_IMAGE}" "${REDIS_IMAGE}"; do
-            echo "=== Verify ${img} ==="
-            docker manifest inspect "${img}" | head -n 12
-          done
+          docker manifest inspect "${IMAGE}" | head -n 12
