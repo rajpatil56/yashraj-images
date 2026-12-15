@@ -15,20 +15,55 @@ permissions:
   packages: write
 
 jobs:
-  publish-images:
+  publish-proxy-and-stirling:
+    runs-on: ubuntu-latest
+    env:
+      REGISTRY: ghcr.io
+      OWNER: rajpatil56
+      NGINX_TAG: 1.31.11-v1
+      STIRLING_TAG: 3.6.1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push custom Nginx reverse-proxy image
+        run: |
+          IMAGE="${REGISTRY}/${OWNER}/imagelover-nginx:${NGINX_TAG}"
+          mkdir -p /tmp/nginx-ctx
+          tr -d '\r' < nginx.conf > /tmp/nginx-ctx/nginx.conf
+          printf "FROM nginx:1.31.11-alpine\nCOPY nginx.conf /etc/nginx/nginx.conf\nEXPOSE 80\n" > /tmp/nginx-ctx/Dockerfile
+          docker build --platform linux/amd64 -t "${IMAGE}" /tmp/nginx-ctx
+          docker run --rm --entrypoint sh "${IMAGE}" -c "grep -q 'proxy_pass http://web:8000;' /etc/nginx/nginx.conf && echo NGINX_IMAGE_OK"
+          docker push "${IMAGE}"
+          docker manifest inspect "${IMAGE}" | head -n 10
+
+      - name: Mirror and push Stirling-PDF 3.6.1
+        run: |
+          IMAGE="${REGISTRY}/${OWNER}/imagelover-stirling-pdf:${STIRLING_TAG}"
+          docker pull --platform linux/amd64 "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}"
+          docker tag "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}" "${IMAGE}"
+          docker push "${IMAGE}"
+          docker manifest inspect "${IMAGE}" | head -n 10
+
+  publish-backend:
     runs-on: ubuntu-latest
     env:
       REGISTRY: ghcr.io
       OWNER: rajpatil56
       BACKEND_TAG: v2.0.0
-      NGINX_TAG: 1.31.11-v1
-      STIRLING_TAG: 3.6.1
-      REDIS_TAG: 7.4.12-alpine
 
     steps:
-      - name: Free runner disk space
+      - name: Free runner disk space quickly
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
           df -h
 
       - name: Checkout repository
@@ -40,38 +75,6 @@ jobs:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Mirror and push Redis 7.4.12-alpine
-        run: |
-          IMAGE="${REGISTRY}/${OWNER}/imagelover-redis:${REDIS_TAG}"
-          docker pull --platform linux/amd64 "docker.io/library/redis:${REDIS_TAG}"
-          docker tag "docker.io/library/redis:${REDIS_TAG}" "${IMAGE}"
-          docker push "${IMAGE}"
-          docker rmi "docker.io/library/redis:${REDIS_TAG}" "${IMAGE}" || true
-
-      - name: Build and push custom Nginx reverse-proxy image
-        run: |
-          IMAGE="${REGISTRY}/${OWNER}/imagelover-nginx:${NGINX_TAG}"
-          mkdir -p /tmp/nginx-ctx
-          cp nginx.conf /tmp/nginx-ctx/nginx.conf
-          cat > /tmp/nginx-ctx/Dockerfile <<'EOF'
-          FROM nginx:1.31.11-alpine
-          COPY nginx.conf /etc/nginx/nginx.conf
-          EXPOSE 80
-          EOF
-          docker build --platform linux/amd64 -t "${IMAGE}" /tmp/nginx-ctx
-          docker run --rm --entrypoint sh "${IMAGE}" -c "grep -q 'proxy_pass http://web:8000;' /etc/nginx/nginx.conf && echo NGINX_IMAGE_OK"
-          docker push "${IMAGE}"
-          docker rmi "${IMAGE}" nginx:1.31.11-alpine || true
-
-      - name: Mirror and push Stirling-PDF 3.6.1
-        run: |
-          IMAGE="${REGISTRY}/${OWNER}/imagelover-stirling-pdf:${STIRLING_TAG}"
-          docker pull --platform linux/amd64 "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}"
-          docker tag "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}" "${IMAGE}"
-          docker push "${IMAGE}"
-          docker rmi "docker.io/stirlingtools/stirling-pdf:${STIRLING_TAG}" "${IMAGE}" || true
-          df -h
 
       - name: Clean non-runtime artifacts from build context
         run: |
@@ -90,7 +93,7 @@ jobs:
       - name: Verify custom FastAPI/Celery backend image
         run: |
           IMAGE="${REGISTRY}/${OWNER}/imagelover-backend:${BACKEND_TAG}"
-          docker run --rm --entrypoint sh "${IMAGE}" -c 'test ! -e /app/.env && python3 -c "import fastapi, uvicorn, celery, redis, fitz, pikepdf, PIL; print(\"BACKEND_IMAGE_OK\")"'
+          docker run --rm --entrypoint sh "${IMAGE}" -c "test ! -e /app/.env && python3 -c 'import fastapi, uvicorn, celery, redis, fitz, pikepdf, PIL; print(123)'"
 
       - name: Push custom FastAPI/Celery backend image
         run: |
