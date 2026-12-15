@@ -5,7 +5,7 @@
 
 var ApiClient = window.ApiClient = (() => {
   // Single centralized backend API base URL (Instabox Docker backend via Cloudflare HTTPS tunnel)
-  const DEFAULT_API_BASE_URL = 'https://venues-greater-registrar-lisa.trycloudflare.com';
+  const DEFAULT_API_BASE_URL = 'https://behind-gone-classification-whilst.trycloudflare.com';
   const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB (matches Nginx & FastAPI limits)
   const LARGE_ASYNC_THRESHOLD_BYTES = 10 * 1024 * 1024; // 10 MB -> use Celery async jobs
   const HEALTH_CACHE_TTL_MS = 30000;
@@ -126,7 +126,7 @@ var ApiClient = window.ApiClient = (() => {
     }
     try {
       const ctrl = new AbortController();
-      const tid = setTimeout(() => ctrl.abort(), 6000);
+      const tid = setTimeout(() => ctrl.abort(), 15000);
       const res = await fetch(buildUrl('/api/health'), { method: 'GET', signal: ctrl.signal });
       clearTimeout(tid);
       if (res.ok) {
