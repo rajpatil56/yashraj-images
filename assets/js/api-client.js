@@ -4,8 +4,8 @@
  */
 
 var ApiClient = window.ApiClient = (() => {
-  // Single centralized backend API base URL (Instabox Docker backend via Cloudflare HTTPS tunnel)
-  const DEFAULT_API_BASE_URL = 'https://hidden-leaving-anime-motels.trycloudflare.com';
+  // Single centralized backend API base URL (Instabox Docker backend via permanent Tailscale Funnel HTTPS)
+  const DEFAULT_API_BASE_URL = 'https://instabox-raj.tail9d56b7.ts.net';
   const MAX_UPLOAD_BYTES = 100 * 1024 * 1024; // 100 MB (matches Nginx & FastAPI limits)
   const LARGE_ASYNC_THRESHOLD_BYTES = 10 * 1024 * 1024; // 10 MB -> use Celery async jobs
   const HEALTH_CACHE_TTL_MS = 30000;
